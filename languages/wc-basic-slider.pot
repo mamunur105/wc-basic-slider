@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T11:47:46+00:00\n"
+"POT-Creation-Date: 2026-12-01T12:19:08+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wc-basic-slider\n"
@@ -414,25 +414,25 @@ msgid "Category Slider for WooCommerce: built assets are missing."
 msgstr ""
 
 #. translators: %s: source file of a build entry.
-#: lib/Common/Vite_Assets.php:179
+#: lib/Common/Vite_Assets.php:190
 #, php-format
 msgid "The build manifest has no entry for %s; rebuild the plugin assets."
 msgstr ""
 
 #. translators: %s: built file path.
-#: lib/Common/Vite_Assets.php:185
+#: lib/Common/Vite_Assets.php:196
 #, php-format
 msgid "The built file %s does not exist; rebuild the plugin assets."
 msgstr ""
 
 #. translators: %s: manifest path.
-#: lib/Common/Vite_Assets.php:205
+#: lib/Common/Vite_Assets.php:216
 #, php-format
 msgid "%s was not found. Run \"bun install\" and \"bun run build\" in the plugin directory, or install a packaged release."
 msgstr ""
 
 #. translators: %s: manifest path.
-#: lib/Common/Vite_Assets.php:211
+#: lib/Common/Vite_Assets.php:222
 #, php-format
 msgid "%s could not be read; rebuild the plugin assets."
 msgstr ""

@@ -41,14 +41,21 @@
 	function double_row_slider(){
 		var $catSLider_2 = $(".category_slider_2");
 		if ($catSLider_2.elExists()) {
-			var slidesPerView = $catSLider_2.attr("data-slidesPerView"); 
+			// Swiper 12 does math with slidesPerView ("5" + 1 would concatenate): use a number.
+			var slidesPerView = Number($catSLider_2.attr("data-slidesPerView"));
 			// console.log(slidesPerView);
 			if (!slidesPerView) {
 				slidesPerView = 4 ;
 			}
-			var swiper = new Swiper($catSLider_2.get(), {
+			// Swiper 12 takes one element per instance (Swiper 6 created one per element of an array).
+			$catSLider_2.each(function() {
+			new Swiper(this, {
 				slidesPerView: slidesPerView,
-				slidesPerColumn: 2,
+				// Swiper 7+ replaced slidesPerColumn/slidesPerColumnFill with the Grid module.
+				grid: {
+					rows: 2,
+					fill: 'column'
+				},
 				spaceBetween: 30,
 				pagination: {
 					el: '.swiper-pagination',
@@ -76,6 +83,7 @@
 					}
 				}
 
+			});
 			});
 
 		}
@@ -111,7 +119,9 @@
 			keyboardControl: true,
 			disableOnInteraction: true,
 			autoplay: {
-				delay: 7000
+				delay: 7000,
+				// Swiper 9+ defaults to false; Swiper 6 stopped autoplay after user interaction.
+				disableOnInteraction: true
 			},
 			navigation: {
 				nextEl: ".swiper-arrow.next.slide",
@@ -140,7 +150,7 @@
 						swiper.slides[i].style.transition = "";
 					}
 				},
-				// Swiper 6+ passes the instance first: (swiper, duration).
+				// Swiper 6+ (including 12) passes the instance first: (swiper, duration).
 				setTransition: function(instance, speed) {
 					var swiper = this;
 					for (var i = 0; i < swiper.slides.length; i++) {
@@ -157,17 +167,20 @@
 				}
 			}
 		};
-		var swiper = new Swiper($pSlider.get(), swiperOptions);
+		$pSlider.each(function() {
+			new Swiper(this, swiperOptions);
+		});
 	}
 
 	var $catSLider_1 = $(".category_slider_1");
 	if ($catSLider_1.elExists()) {
-		var slidesPerView = $catSLider_1.attr("data-slidesPerView"); 
+		var slidesPerView = Number($catSLider_1.attr("data-slidesPerView"));
 		// console.log(slidesPerView);
 		if (!slidesPerView) {
 			slidesPerView = 4 ;
 		}
-		var swiper = new Swiper($catSLider_1.get(), {
+		$catSLider_1.each(function() {
+		new Swiper(this, {
 			slidesPerView: slidesPerView,
 			spaceBetween: 30,
 			// slidesPerColumn: 2,
@@ -203,15 +216,17 @@
 				}
 			}
 		});
+		});
 	}
 	var $related_product = $(".related_product");
 	if ($related_product.elExists()) {
-		var slidesPerView = $related_product.attr("data-slidesPerView");
+		var slidesPerView = Number($related_product.attr("data-slidesPerView"));
 		// console.log(slidesPerView);
 		if (!slidesPerView) {
 			slidesPerView = 4 ;
 		}
-		var swiper = new Swiper($related_product.get(), {
+		$related_product.each(function() {
+		new Swiper(this, {
 			slidesPerView: slidesPerView,
 			spaceBetween: 30,
 			navigation: {
@@ -240,6 +255,7 @@
 					slidesPerView: slidesPerView
 				}
 			}
+		});
 		});
 	}
 

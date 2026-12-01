@@ -170,7 +170,7 @@ class Shortcodes {
 					}
 				</style>
 				<?php $parent_class = apply_filters( 'bsfw_primary_slider_parent_class', 'slider-wrapper-class' ); ?>
-				<div class="primary_slider swiper-container slider-type-1
+				<div class="primary_slider swiper swiper-container slider-type-1
 				<?php echo esc_attr( $parent_class ); ?>">
 						<!-- Slides -->
 						<div class="swiper-wrapper">
@@ -264,7 +264,7 @@ class Shortcodes {
 
 				$class = implode( ' ', $classes );
 				?>
-					<div class="<?php echo esc_attr( $class ); ?> swiper-container content-align " data-slidesPerView="<?php echo esc_attr( $data['category_slidesperview'] ); ?>"  >
+					<div class="<?php echo esc_attr( $class ); ?> swiper swiper-container content-align " data-slidesPerView="<?php echo esc_attr( $data['category_slidesperview'] ); ?>"  >
 
 						<div class="swiper-wrapper">
 							<?php
