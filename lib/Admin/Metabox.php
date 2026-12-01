@@ -14,6 +14,7 @@ namespace BSFW\Slider\Admin;
 use Carbon_Fields\Container;
 use Carbon_Fields\Field;
 use BSFW\Slider\Common\Helpers;
+use BSFW\Slider\Data\Slider_Repository;
 
 /**
  * Undocumented class
@@ -405,7 +406,7 @@ class Metabox {
 	 */
 	public function shortcode_meta_box_callback( $post ) {
 
-		$slider_type     = carbon_get_post_meta( $post->ID, 'select_slider_type' );
+		$slider_type     = ( new Slider_Repository() )->get_compat( $post->ID, 'select_slider_type' );
 		$shortcode_by_id = '';
 		if ( 'main_slider' === $slider_type ) {
 			$shortcode_by_id = '[bs_slider slider_id="' . $post->ID . '"]';

@@ -46,7 +46,7 @@
       if (!slidesPerView) {
         slidesPerView = 4;
       }
-      var swiper = new Swiper($catSLider_2, {
+      var swiper = new Swiper($catSLider_2.get(), {
         slidesPerView: slidesPerView,
         slidesPerColumn: 2,
         spaceBetween: 30,
@@ -134,7 +134,8 @@
             swiper.slides[i].style.transition = "";
           }
         },
-        setTransition: function setTransition(speed) {
+        // Swiper 6+ passes the instance first: (swiper, duration).
+        setTransition: function setTransition(instance, speed) {
           var swiper = this;
           for (var i = 0; i < swiper.slides.length; i++) {
             swiper.slides[i].style.transition = speed + "ms";
@@ -149,7 +150,7 @@
         }
       }
     };
-    var swiper = new Swiper($pSlider, swiperOptions);
+    var swiper = new Swiper($pSlider.get(), swiperOptions);
   }
   var $catSLider_1 = $(".category_slider_1");
   if ($catSLider_1.elExists()) {
@@ -158,7 +159,7 @@
     if (!slidesPerView) {
       slidesPerView = 4;
     }
-    var swiper = new Swiper($catSLider_1, {
+    var swiper = new Swiper($catSLider_1.get(), {
       slidesPerView: slidesPerView,
       spaceBetween: 30,
       // slidesPerColumn: 2,
@@ -201,7 +202,7 @@
     if (!slidesPerView) {
       slidesPerView = 4;
     }
-    var swiper = new Swiper($related_product, {
+    var swiper = new Swiper($related_product.get(), {
       slidesPerView: slidesPerView,
       spaceBetween: 30,
       navigation: {

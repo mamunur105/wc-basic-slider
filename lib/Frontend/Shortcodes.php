@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use BSFW\Slider\Common\Helpers;
+use BSFW\Slider\Data\Slider_Repository;
 
 /**
  * Redister shortcode
@@ -39,12 +40,48 @@ class Shortcodes {
 	private $version;
 
 	/**
+	 * Slider metadata reader.
+	 *
+	 * @var Slider_Repository
+	 */
+	private $repository;
+
+	/**
 	 * Class constructor.
 	 *
 	 * @access public
 	 * @since  1.0
 	 */
 	public function __construct() {
+		$this->repository = new Slider_Repository();
+	}
+
+	/**
+	 * Read a field of the slider in the current loop, formatted exactly as Carbon Fields returned it.
+	 *
+	 * @param string $name Field name.
+	 *
+	 * @return mixed
+	 */
+	private function meta( $name ) {
+		return $this->repository->get_compat( get_the_ID(), $name );
+	}
+
+	/**
+	 * Enqueue the slider assets.
+	 *
+	 * The former `deactive_js` / `deactive_css` theme options have had no registered field since 2021,
+	 * so they always read as empty and the Swiper assets were always loaded; that behaviour is kept.
+	 *
+	 * @return void
+	 */
+	private function enqueue_assets() {
+		wp_enqueue_script( 'swiper-slider-script' );
+		wp_enqueue_script( 'swiper-animation-script' );
+		wp_enqueue_style( 'swiper-style' );
+		wp_enqueue_style( 'animate-style' );
+		wp_enqueue_script( 'activation-script' );
+		wp_enqueue_style( 'bs-frontend-style' );
 	}
 	/**
 	 * SHortcode Function Registered here
@@ -81,20 +118,8 @@ class Shortcodes {
 		if ( ! $data['slider_id'] ) {
 			return;
 		}
-		$slider_id  = $data['slider_id'];
-		$swiper_js  = carbon_get_theme_option( 'deactive_js' );
-		$swiper_css = carbon_get_theme_option( 'deactive_css' );
-
-		if ( ! $swiper_js ) {
-			wp_enqueue_script( 'swiper-slider-script' );
-			wp_enqueue_script( 'swiper-animation-script' );
-		}
-		if ( ! $swiper_css ) {
-			wp_enqueue_style( 'swiper-style' );
-			wp_enqueue_style( 'animate-style' );
-		}
-		wp_enqueue_script( 'activation-script' );
-		wp_enqueue_style( 'bs-frontend-style' );
+		$slider_id = $data['slider_id'];
+		$this->enqueue_assets();
 
 		$result = '';
 		ob_start();
@@ -109,16 +134,16 @@ class Shortcodes {
 			while ( $slider_loop->have_posts() ) {
 				$slider_loop->the_post();
 
-				$slider_item       = carbon_get_the_post_meta( 'slider_item' );
-				$show_pagination   = carbon_get_the_post_meta( 'slider_pagination' );
-				$show_arrow        = carbon_get_the_post_meta( 'slider_arrow' );
-				$select_image_size = carbon_get_the_post_meta( 'select_image_size' );
+				$slider_item       = $this->meta( 'slider_item' );
+				$show_pagination   = $this->meta( 'slider_pagination' );
+				$show_arrow        = $this->meta( 'slider_arrow' );
+				$select_image_size = $this->meta( 'select_image_size' );
 
-				$height_for_min_1200 = carbon_get_the_post_meta( 'height_for_min_1200' );
-				$height_for_min_992  = carbon_get_the_post_meta( 'height_for_min_992' );
-				$height_for_min_768  = carbon_get_the_post_meta( 'height_for_min_768' );
-				$height_for_min_600  = carbon_get_the_post_meta( 'height_for_min_600' );
-				$height_for_min_320  = carbon_get_the_post_meta( 'height_for_min_320' );
+				$height_for_min_1200 = $this->meta( 'height_for_min_1200' );
+				$height_for_min_992  = $this->meta( 'height_for_min_992' );
+				$height_for_min_768  = $this->meta( 'height_for_min_768' );
+				$height_for_min_600  = $this->meta( 'height_for_min_600' );
+				$height_for_min_320  = $this->meta( 'height_for_min_320' );
 
 				$height_for_min_320  = $height_for_min_320 ? $height_for_min_320 : '500px';
 				$height_for_min_600  = $height_for_min_600 ? $height_for_min_600 : $height_for_min_320;
@@ -214,16 +239,16 @@ class Shortcodes {
 		if ( $cat_slider_loop->have_posts() ) {
 			while ( $cat_slider_loop->have_posts() ) {
 				$cat_slider_loop->the_post();
-				$data['category_slider']        = carbon_get_the_post_meta( 'category_slider' );
-				$data['show_pagination']        = carbon_get_the_post_meta( 'slider_pagination' );
-				$data['button_text']            = carbon_get_the_post_meta( 'category_button_text' );
-				$data['show_arrow']             = carbon_get_the_post_meta( 'slider_arrow' );
-				$data['category_layout']        = carbon_get_the_post_meta( 'category_layout' );
-				$data['category_slidesperview'] = carbon_get_the_post_meta( 'select_perview' );
-				$data['content_position']       = carbon_get_the_post_meta( 'category_content_position' );
-				$data['hide_title']             = carbon_get_the_post_meta( 'hide_title' );
-				$data['hide_button']            = carbon_get_the_post_meta( 'hide_button' );
-				$data['select_image_size']      = carbon_get_the_post_meta( 'select_image_size' );
+				$data['category_slider']        = $this->meta( 'category_slider' );
+				$data['show_pagination']        = $this->meta( 'slider_pagination' );
+				$data['button_text']            = $this->meta( 'category_button_text' );
+				$data['show_arrow']             = $this->meta( 'slider_arrow' );
+				$data['category_layout']        = $this->meta( 'category_layout' );
+				$data['category_slidesperview'] = $this->meta( 'select_perview' );
+				$data['content_position']       = $this->meta( 'category_content_position' );
+				$data['hide_title']             = $this->meta( 'hide_title' );
+				$data['hide_button']            = $this->meta( 'hide_button' );
+				$data['select_image_size']      = $this->meta( 'select_image_size' );
 				$classes                = array();
 				if ( $data['show_pagination'] ) {
 					$classes[] = 'cat-slider-pagination';
@@ -282,20 +307,7 @@ class Shortcodes {
 			}
 		} wp_reset_postdata();
 
-		$swiper_js  = carbon_get_theme_option( 'deactive_js' );
-		$swiper_css = carbon_get_theme_option( 'deactive_css' );
-
-		if ( ! $swiper_js ) {
-			wp_enqueue_script( 'swiper-slider-script' );
-			wp_enqueue_script( 'swiper-animation-script' );
-		}
-		if ( ! $swiper_css ) {
-			wp_enqueue_style( 'swiper-style' );
-			wp_enqueue_style( 'animate-style' );
-		}
-
-		wp_enqueue_script( 'activation-script' );
-		wp_enqueue_style( 'bs-frontend-style' );
+		$this->enqueue_assets();
 
 		$result .= ob_get_clean();
 		return $result;

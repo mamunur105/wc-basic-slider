@@ -11,6 +11,8 @@
 
 namespace BSFW\Slider\Admin;
 
+use BSFW\Slider\Data\Slider_Repository;
+
 /**
  * The admin class
  */
@@ -102,7 +104,7 @@ class Custom_Post_Type {
 	 * @param int    $post_id post id.
 	 */
 	public function shortocode_column_data( $column, $post_id ) {
-		$slider_type  = carbon_get_post_meta( $post_id, 'select_slider_type' );
+		$slider_type  = ( new Slider_Repository() )->get_compat( $post_id, 'select_slider_type' );
 		$shortcode_id = '';
 		if ( 'main_slider' === $slider_type ) {
 			$shortcode_id = '[bs_slider slider_id="' . $post_id . '"]';

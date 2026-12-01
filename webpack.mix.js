@@ -18,6 +18,27 @@ mix.options({
 	processCssUrls: false,
 });
 
+// Slider editor: TypeScript through one ts-loader rule (mix.ts() would add a second Babel pass to every bundle),
+// with the WordPress script globals as externals (loaded through the script dependencies, never bundled).
+mix.webpackConfig({
+	externals: {
+		"@wordpress/element": ["wp", "element"],
+		"@wordpress/i18n": ["wp", "i18n"],
+	},
+	resolve: {
+		extensions: [".ts", ".tsx"],
+	},
+	module: {
+		rules: [
+			{
+				test: /\.tsx?$/,
+				loader: "ts-loader",
+				exclude: /node_modules/,
+			},
+		],
+	},
+});
+
 if (process.env.npm_config_package) {
 	mix.then(function () {
 		const copyTo = path.resolve(`${temDirectory}/${package_slug}`);
@@ -87,6 +108,8 @@ if (
 			// Backend JS
 			.js("src/scripts/admin.js", "assets/scripts/")
 			.js("src/scripts/frontend.js", "assets/scripts/")
+			// Slider settings editor (React + TypeScript on the WordPress-provided wp.element)
+			.js("src/scripts/slider-editor/index.tsx", "assets/scripts/slider-editor.js")
 			// Backend CSS
 			.sass('src/styles/admin.scss', 'assets/styles/')
 			.sass('src/styles/frontend.scss', 'assets/styles/')
@@ -99,6 +122,8 @@ if (
 			// Backend JS
 			.js("src/scripts/admin.js", "assets/scripts/")
 			.js("src/scripts/frontend.js", "assets/scripts/")
+			// Slider settings editor (React + TypeScript on the WordPress-provided wp.element)
+			.js("src/scripts/slider-editor/index.tsx", "assets/scripts/slider-editor.js")
 			// Backend CSS
 			.sass('src/styles/admin.scss', 'assets/styles/')
 			.sass('src/styles/frontend.scss', 'assets/styles/');

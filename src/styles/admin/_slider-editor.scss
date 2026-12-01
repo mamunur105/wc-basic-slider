@@ -1,0 +1,149 @@
+// Slider Settings editor (React).
+.bsfw-editor {
+	.bsfw-tabs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+		border-bottom: 1px solid #c3c4c7;
+		margin: 0 0 12px;
+	}
+	.bsfw-tab {
+		background: #f6f7f7;
+		border: 1px solid #c3c4c7;
+		border-bottom: 0;
+		padding: 8px 14px;
+		cursor: pointer;
+		font-size: 14px;
+		margin-bottom: -1px;
+		&.is-active {
+			background: #fff;
+			font-weight: 600;
+			border-bottom: 1px solid #fff;
+		}
+		&:focus {
+			outline: 2px solid #2271b1;
+			outline-offset: -2px;
+		}
+	}
+	.bsfw-tab__errors {
+		color: #b32d2e;
+	}
+	.bsfw-panels {
+		border: 0;
+		margin: 0;
+		padding: 0;
+		min-width: 0;
+	}
+	.bsfw-field {
+		margin: 0 0 16px;
+		max-width: 760px;
+		select,
+		input[type="text"],
+		textarea {
+			display: block;
+			max-width: 100%;
+		}
+	}
+	.bsfw-label {
+		display: block;
+		font-weight: 600;
+		margin: 0 0 6px;
+		padding: 0;
+	}
+	.bsfw-choices {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+	.bsfw-choice {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 4px;
+		padding: 6px;
+		border: 2px solid transparent;
+		cursor: pointer;
+		img {
+			max-width: 160px;
+			height: auto;
+		}
+		&.is-selected {
+			border-color: #2271b1;
+		}
+		input:focus-visible + img {
+			outline: 2px solid #2271b1;
+		}
+	}
+	.bsfw-repeater {
+		border: 1px solid #dcdcde;
+		padding: 12px;
+		margin: 0 0 16px;
+		min-width: 0;
+		> legend {
+			padding: 0 4px;
+		}
+	}
+	.bsfw-repeater__rows {
+		list-style: none;
+		margin: 0 0 12px;
+		padding: 0;
+	}
+	.bsfw-row {
+		border: 1px solid #c3c4c7;
+		background: #fff;
+		margin: 0 0 10px;
+	}
+	.bsfw-row__header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+		padding: 8px 10px;
+		background: #f6f7f7;
+		border-bottom: 1px solid #dcdcde;
+	}
+	.bsfw-row__badge {
+		font-style: italic;
+		color: #50575e;
+	}
+	.bsfw-row__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+		margin-left: auto;
+	}
+	.bsfw-row__body {
+		padding: 10px;
+	}
+	.bsfw-image__preview {
+		display: block;
+		max-width: 220px;
+		max-height: 160px;
+		margin: 0 0 8px;
+	}
+	.bsfw-warning {
+		color: #8a4b00;
+	}
+	.bsfw-error {
+		color: #b32d2e;
+		p {
+			margin: 4px 0;
+		}
+	}
+	.has-error {
+		> select,
+		> input[type="text"],
+		> textarea {
+			border-color: #b32d2e;
+		}
+	}
+	.bsfw-result {
+		margin: 0 0 12px;
+		&:focus {
+			outline: 2px solid #2271b1;
+		}
+	}
+	.bsfw-heading {
+		margin: 0 0 12px;
+	}
+}

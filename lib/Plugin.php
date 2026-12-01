@@ -19,6 +19,10 @@ use BSFW\Slider\Admin\Metabox;
 use BSFW\Slider\Admin\Dependencies;
 use BSFW\Slider\Frontend\Shortcodes;
 use BSFW\Slider\Admin\Custom_Post_Type;
+use BSFW\Slider\Admin\Slider_Save_Handler;
+use BSFW\Slider\Admin\Slider_Editor;
+use BSFW\Slider\Common\Carbon_Fields_Rest_Guard;
+use BSFW\Slider\Data\Slider_Schema;
 
 /**
  * The core plugin class.
@@ -99,6 +103,9 @@ class Plugin {
 		$dependencies = new Dependencies();
 		$metabox      = new Metabox();
 		$post_type    = new Custom_Post_Type();
+		$save_handler = new Slider_Save_Handler();
+		$editor       = new Slider_Editor();
+		$rest_guard   = new Carbon_Fields_Rest_Guard();
 		$this->loader->add_filter( 'plugin_action_links_' . BSFW_BASENAME, $plugin_admin, 'plugins_setting_links' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue' );
 		$this->loader->add_action( 'after_setup_theme', $plugin_admin, 'boot' );
@@ -109,7 +116,14 @@ class Plugin {
 		$this->loader->add_filter( 'manage_' . $post_type->slug . '_posts_columns', $post_type, 'set_shortocode_column' );
 		$this->loader->add_action( 'manage_' . $post_type->slug . '_posts_custom_column', $post_type, 'shortocode_column_data', 10, 2 );
 		$this->loader->add_action( 'carbon_fields_register_fields', $metabox, 'register_metabox' );
+		$this->loader->add_action( 'carbon_fields_register_fields', Slider_Schema::class, 'capture_options' );
 		$this->loader->add_action( 'add_meta_boxes', $metabox, 'shortcode_register_meta_box' );
+		$this->loader->add_action( 'save_post_' . $post_type->slug, $save_handler, 'save' );
+		$this->loader->add_filter( 'redirect_post_location', $save_handler, 'redirect_location', 10, 2 );
+		$this->loader->add_filter( 'carbon_fields_container_is_valid_attach', $editor, 'detach_carbon_container', 10, 2 );
+		$this->loader->add_filter( 'rest_endpoints', $rest_guard, 'guard' );
+		$this->loader->add_action( 'add_meta_boxes', $editor, 'add_meta_box' );
+		$this->loader->add_action( 'admin_enqueue_scripts', $editor, 'enqueue' );
 
 	}
 	/**
