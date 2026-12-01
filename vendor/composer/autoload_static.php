@@ -7,22 +7,22 @@ namespace Composer\Autoload;
 class ComposerStaticInit37c005a903a26758e32c54d5254f3763
 {
     public static $prefixLengthsPsr4 = array (
-        'C' => 
+        'C' =>
         array (
             'Carbon_Fields\\' => 14,
         ),
-        'B' => 
+        'B' =>
         array (
             'BSFW\\Slider\\' => 12,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'Carbon_Fields\\' => 
+        'Carbon_Fields\\' =>
         array (
             0 => __DIR__ . '/..' . '/htmlburger/carbon-fields/core',
         ),
-        'BSFW\\Slider\\' => 
+        'BSFW\\Slider\\' =>
         array (
             0 => __DIR__ . '/../..' . '/lib',
         ),
@@ -36,11 +36,19 @@ class ComposerStaticInit37c005a903a26758e32c54d5254f3763
         'BSFW\\Slider\\Admin\\Metabox' => __DIR__ . '/../..' . '/lib/Admin/Metabox.php',
         'BSFW\\Slider\\Admin\\Notice' => __DIR__ . '/../..' . '/lib/Admin/Notice.php',
         'BSFW\\Slider\\Admin\\Settings' => __DIR__ . '/../..' . '/lib/Admin/Settings.php',
+        'BSFW\\Slider\\Admin\\Slider_Editor' => __DIR__ . '/../..' . '/lib/Admin/Slider_Editor.php',
+        'BSFW\\Slider\\Admin\\Slider_Save_Handler' => __DIR__ . '/../..' . '/lib/Admin/Slider_Save_Handler.php',
+        'BSFW\\Slider\\Common\\Carbon_Fields_Rest_Guard' => __DIR__ . '/../..' . '/lib/Common/Carbon_Fields_Rest_Guard.php',
         'BSFW\\Slider\\Common\\Helpers' => __DIR__ . '/../..' . '/lib/Common/Helpers.php',
+        'BSFW\\Slider\\Common\\Vite_Assets' => __DIR__ . '/../..' . '/lib/Common/Vite_Assets.php',
+        'BSFW\\Slider\\Data\\Carbon_Key_Codec' => __DIR__ . '/../..' . '/lib/Data/Carbon_Key_Codec.php',
+        'BSFW\\Slider\\Data\\Slider_Normalizer' => __DIR__ . '/../..' . '/lib/Data/Slider_Normalizer.php',
+        'BSFW\\Slider\\Data\\Slider_Repository' => __DIR__ . '/../..' . '/lib/Data/Slider_Repository.php',
+        'BSFW\\Slider\\Data\\Slider_Schema' => __DIR__ . '/../..' . '/lib/Data/Slider_Schema.php',
+        'BSFW\\Slider\\Data\\Slider_Writer' => __DIR__ . '/../..' . '/lib/Data/Slider_Writer.php',
         'BSFW\\Slider\\Deactivator' => __DIR__ . '/../..' . '/lib/Deactivator.php',
         'BSFW\\Slider\\Frontend' => __DIR__ . '/../..' . '/lib/Frontend.php',
         'BSFW\\Slider\\Frontend\\Shortcodes' => __DIR__ . '/../..' . '/lib/Frontend/Shortcodes.php',
-        'BSFW\\Slider\\I18n' => __DIR__ . '/../..' . '/lib/I18n.php',
         'BSFW\\Slider\\Loader' => __DIR__ . '/../..' . '/lib/Loader.php',
         'BSFW\\Slider\\Plugin' => __DIR__ . '/../..' . '/lib/Plugin.php',
         'Carbon_Fields\\Block' => __DIR__ . '/..' . '/htmlburger/carbon-fields/core/Block.php',
