@@ -11,6 +11,7 @@
 
 namespace BSFW\Slider\Admin;
 
+use BSFW\Slider\Common\Vite_Assets;
 use BSFW\Slider\Data\Slider_Repository;
 use BSFW\Slider\Data\Slider_Schema;
 
@@ -123,13 +124,10 @@ class Slider_Editor {
 		}
 		$post = get_post();
 		wp_enqueue_media( $post ? array( 'post' => $post->ID ) : array() );
-		wp_enqueue_script(
-			self::SCRIPT_HANDLE,
-			plugin_dir_url( dirname( __DIR__ ) ) . 'assets/scripts/slider-editor.js',
-			array( 'wp-element', 'wp-i18n' ),
-			defined( 'BSFW_VERSION' ) ? BSFW_VERSION : false,
-			true
-		);
+		if ( ! Vite_Assets::register_script( self::SCRIPT_HANDLE, 'src/scripts/slider-editor/index.tsx', array( 'wp-element', 'wp-i18n' ) ) ) {
+			return;
+		}
+		wp_enqueue_script( self::SCRIPT_HANDLE );
 		wp_set_script_translations( self::SCRIPT_HANDLE, 'wc-basic-slider' );
 	}
 

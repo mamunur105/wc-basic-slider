@@ -11,6 +11,8 @@
 
 namespace BSFW\Slider;
 
+use BSFW\Slider\Common\Vite_Assets;
+
 /**
  * The public-facing functionality of the plugin.
  *
@@ -71,17 +73,13 @@ class Frontend {
 		 * hooks and the functions defined in this class.
 		 */
 		$css_list = array(
-			'swiper-style'      => array(
+			'swiper-style'  => array(
 				'src'     => BSFW_ASSETS . '/vendors/swiper.min.css',
 				'version' => filemtime( BSFW_PLUGIN_DIR . '/assets/vendors/swiper.min.css' ),
 			),
-			'animate-style'     => array(
+			'animate-style' => array(
 				'src'     => BSFW_ASSETS . '/vendors/animate.min.css',
 				'version' => filemtime( BSFW_PLUGIN_DIR . '/assets/vendors/animate.min.css' ),
-			),
-			'bs-frontend-style' => array(
-				'src'     => BSFW_ASSETS . '/styles/frontend.css',
-				'version' => filemtime( BSFW_PLUGIN_DIR . '/assets/styles/frontend.css' ),
 			),
 		);
 
@@ -89,6 +87,7 @@ class Frontend {
 			$deps = isset( $style['deps'] ) ? $style['deps'] : false;
 			wp_register_style( $handle, $style['src'], $deps, $style['version'] );
 		}
+		Vite_Assets::register_style( 'bs-frontend-style', 'src/styles/frontend.scss' );
 
 	}
 
@@ -121,17 +120,13 @@ class Frontend {
 				'version' => filemtime( BSFW_PLUGIN_DIR . '/assets/vendors/swiper-animation.min.js' ),
 				'deps'    => array( 'jquery' ),
 			),
-			'activation-script'       => array(
-				'src'     => BSFW_ASSETS . '/scripts/frontend.js',
-				'version' => filemtime( BSFW_PLUGIN_DIR . '/assets/scripts/frontend.js' ),
-				'deps'    => array( 'jquery' ),
-			),
 		);
 
 		foreach ( $js_list as $handle => $script ) {
 			$deps = isset( $script['deps'] ) ? $script['deps'] : false;
 			wp_register_script( $handle, $script['src'], $deps, $script['version'], true );
 		}
+		Vite_Assets::register_script( 'activation-script', 'src/scripts/frontend.js', array( 'jquery', 'swiper-slider-script', 'swiper-animation-script' ) );
 		wp_set_script_translations(
 			$this->plugin->get_plugin_name(),
 			'wc-basic-slider',

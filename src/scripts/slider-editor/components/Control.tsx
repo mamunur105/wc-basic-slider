@@ -125,10 +125,12 @@ export function FieldControl(props: ControlProps) {
 	if (schema.type === 'select') {
 		const options = schema.options || [];
 		const unavailable = value !== '' && !options.some((option) => option.value === value);
+		/* translators: %s: slug of a product category that is no longer available. @preserve */
+		const unavailableLabel = sprintf(__('%s (unavailable)', 'wc-basic-slider'), value as string);
 		control = (
 			<Fragment>
 				<select id={id} value={value as string} onChange={(e) => onChange(e.target.value)} aria-describedby={[describedBy, unavailable ? `${id}-unavailable` : ''].filter(Boolean).join(' ') || undefined} aria-invalid={invalid || undefined}>
-					{unavailable ? <option value={value as string}>{sprintf(__('%s (unavailable)', 'wc-basic-slider'), value as string)}</option> : null}
+					{unavailable ? <option value={value as string}>{unavailableLabel}</option> : null}
 					{options.map((option) => (
 						<option key={option.value} value={option.value}>
 							{option.label}
@@ -183,6 +185,8 @@ function Repeater({ item, schema, rows, path, ctx, onChange, moveTargets, onMove
 	const children = item.children || [];
 	const errors = ctx.errors[path] || [];
 	const id = controlId(path);
+	/* translators: %s: type of row to add, e.g. "Slide". @preserve */
+	const addLabel = sprintf(__('Add %s', 'wc-basic-slider'), rowLabel);
 
 	return (
 		<fieldset className={`bsfw-repeater${errors.length ? ' has-error' : ''}`} id={id} aria-describedby={errors.length ? `${id}-error` : undefined}>
@@ -192,6 +196,14 @@ function Repeater({ item, schema, rows, path, ctx, onChange, moveTargets, onMove
 			<ol className="bsfw-repeater__rows">
 				{rows.map((row, index) => {
 					const title = sprintf('%s %d', rowLabel, index + 1);
+					/* translators: %s: row title, e.g. "Slide 2". @preserve */
+					const moveUpLabel = sprintf(__('Move %s up', 'wc-basic-slider'), title);
+					/* translators: %s: row title, e.g. "Slide 2". @preserve */
+					const moveDownLabel = sprintf(__('Move %s down', 'wc-basic-slider'), title);
+					/* translators: %s: row title, e.g. "Layer 2". @preserve */
+					const moveToLabel = sprintf(__('Move %s to', 'wc-basic-slider'), title);
+					/* translators: %s: row title, e.g. "Slide 2". @preserve */
+					const removeLabel = sprintf(__('Remove %s', 'wc-basic-slider'), title);
 					const rowPath = `${path}.${index}`;
 					const update = (child: string, value: Value) => onChange(replaceRow(rows, { ...row, values: { ...row.values, [child]: value } }));
 					const nestedTargets = rows.filter((other) => other.key !== row.key).map((other) => ({ key: other.key, label: sprintf('%s %d', rowLabel, rows.indexOf(other) + 1) }));
@@ -201,10 +213,10 @@ function Repeater({ item, schema, rows, path, ctx, onChange, moveTargets, onMove
 								<strong className="bsfw-row__title">{title}</strong>
 								<span className="bsfw-row__badge">{row.source === null ? __('new', 'wc-basic-slider') : ''}</span>
 								<span className="bsfw-row__actions">
-									<button type="button" className="button button-small" onClick={() => onChange(moveRow(rows, row.key, -1))} disabled={ctx.blocked || index === 0} aria-label={sprintf(__('Move %s up', 'wc-basic-slider'), title)}>
+									<button type="button" className="button button-small" onClick={() => onChange(moveRow(rows, row.key, -1))} disabled={ctx.blocked || index === 0} aria-label={moveUpLabel}>
 										↑
 									</button>
-									<button type="button" className="button button-small" onClick={() => onChange(moveRow(rows, row.key, 1))} disabled={ctx.blocked || index === rows.length - 1} aria-label={sprintf(__('Move %s down', 'wc-basic-slider'), title)}>
+									<button type="button" className="button button-small" onClick={() => onChange(moveRow(rows, row.key, 1))} disabled={ctx.blocked || index === rows.length - 1} aria-label={moveDownLabel}>
 										↓
 									</button>
 									<button type="button" className="button button-small" onClick={() => onChange(duplicateRow(rows, row.key))} disabled={ctx.blocked}>
@@ -215,7 +227,7 @@ function Repeater({ item, schema, rows, path, ctx, onChange, moveTargets, onMove
 											className="bsfw-row__move"
 											value=""
 											disabled={ctx.blocked}
-											aria-label={sprintf(__('Move %s to', 'wc-basic-slider'), title)}
+											aria-label={moveToLabel}
 											onChange={(e) => e.target.value && onMoveTo(row.key, e.target.value)}
 										>
 											<option value="">{__('Move to…', 'wc-basic-slider')}</option>
@@ -227,7 +239,7 @@ function Repeater({ item, schema, rows, path, ctx, onChange, moveTargets, onMove
 										</select>
 									) : null}
 									<button type="button" className="button button-small button-link-delete" onClick={() => onChange(removeRow(rows, row.key))} disabled={ctx.blocked}>
-										{sprintf(__('Remove %s', 'wc-basic-slider'), title)}
+										{removeLabel}
 									</button>
 								</span>
 							</div>
@@ -258,7 +270,7 @@ function Repeater({ item, schema, rows, path, ctx, onChange, moveTargets, onMove
 				})}
 			</ol>
 			<button type="button" className="button" onClick={() => onChange([...rows, newRow(schema)])} disabled={ctx.blocked}>
-				{sprintf(__('Add %s', 'wc-basic-slider'), rowLabel)}
+				{addLabel}
 			</button>
 		</fieldset>
 	);

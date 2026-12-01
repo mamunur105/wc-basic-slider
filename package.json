@@ -6,35 +6,26 @@
   "author": "Mamunur Rashid <30565480+mamunur105@users.noreply.github.com>",
   "license": "MIT",
   "scripts": {
-    "dev": "npm run development",
-    "development": "mix",
-    "watch": "mix watch",
-    "watch-poll": "mix watch -- --watch-options-poll=1000",
-    "hot": "mix watch --hot",
+    "dev": "vite",
+    "build": "vite build",
+    "watch": "vite build --watch",
+    "clean": "rimraf dist",
+    "clean:pot": "rimraf languages/wc-basic-slider.pot",
+    "make-pot": "bun run clean:pot && wp i18n make-pot . languages/wc-basic-slider.pot --domain=wc-basic-slider --exclude=node_modules,vendor,src,tests,docs,assets,dist/wc-basic-slider",
+    "package": "bun run clean && bun run build && bun run make-pot && cross-env NODE_ENV=package node build.js",
+    "zip": "bun run clean && bun run build && bun run make-pot && cross-env NODE_ENV=zip node build.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test:js": "tsc -p tests/js/tsconfig.json && node --test tests/js/.build/tests/js/",
-    "prod": "npm run production && npm run cleanmap",
-    "production": "mix --production",
-    "package": "npm run clean && npm run dev && npm run prod && cross-env npm_config_package=true npm run dev",
-    "clean": "rm -rf dist/*",
-    "cleanmap": "rm -rf assets/**/**/*.map",
-    "zip": "npm run package && cross-env npm_config_zip=true npm run dev "
+    "test:js": "tsc -p tests/js/tsconfig.json && node --test tests/js/.build/tests/js/"
   },
   "devDependencies": {
-    "@babel/preset-react": "^7.18.6",
+    "@types/node": "~26.6.11",
     "@types/react": "~18.3.27",
     "archiver": "^5.3.1",
-    "cli-color": "^2.0.3",
     "cross-env": "^10.1.0",
-    "emojic": "^1.1.17",
     "fs-extra": "^10.1.0",
-    "laravel-mix": "^6.0.49",
-    "postcss": "^8.3.1",
+    "rimraf": "~6.1.4",
     "sass": "^1.54.0",
-    "sass-loader": "^12.1.0",
-    "ts-loader": "~9.5.4",
     "typescript": "~5.9.3",
-    "webpack": "~5.105.4",
-    "wp-pot": "^1.10.2"
+    "vite": "~8.4.0"
   }
 }

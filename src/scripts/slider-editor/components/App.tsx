@@ -227,6 +227,8 @@ export function App({ data }: { data: Bootstrap }) {
 			<div className="bsfw-tabs" role="tablist" aria-label={__('Slider settings', 'wc-basic-slider')}>
 				{data.tabs.map((item, index) => {
 					const count = tabErrors(item.fields);
+					/* translators: %d: number of fields with errors on this tab. @preserve */
+					const errorLabel = sprintf(_n('%d error', '%d errors', count, 'wc-basic-slider'), count);
 					return (
 						<button
 							key={item.id}
@@ -244,7 +246,7 @@ export function App({ data }: { data: Bootstrap }) {
 							onKeyDown={(event) => onTabKey(event, index)}
 						>
 							{item.label}
-							{count ? <span className="bsfw-tab__errors"> ({sprintf(_n('%d error', '%d errors', count, 'wc-basic-slider'), count)})</span> : null}
+							{count ? <span className="bsfw-tab__errors"> ({errorLabel})</span> : null}
 						</button>
 					);
 				})}

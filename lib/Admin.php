@@ -11,6 +11,8 @@
 
 namespace BSFW\Slider;
 
+use BSFW\Slider\Common\Vite_Assets;
+
 /**
  * The dashboard-specific functionality of the plugin.
  *
@@ -106,13 +108,9 @@ class Admin {
 		 * class.
 		 */
 
-		\wp_enqueue_style(
-			$this->plugin->get_plugin_name(),
-			\plugin_dir_url( __DIR__ ) . 'assets/styles/admin.css',
-			[],
-			$this->plugin->get_version(),
-			'all'
-		);
+		if ( Vite_Assets::register_style( $this->plugin->get_plugin_name(), 'src/styles/admin.scss' ) ) {
+			\wp_enqueue_style( $this->plugin->get_plugin_name() );
+		}
 		return $this;
 	}
 
@@ -135,13 +133,10 @@ class Admin {
 		 * class.
 		 */
 
-		\wp_enqueue_script(
-			$this->plugin->get_plugin_name(),
-			\plugin_dir_url( __DIR__ ) . 'assets/scripts/admin.js',
-			[ 'jquery' ],
-			$this->plugin->get_version(),
-			false
-		);
+		if ( ! Vite_Assets::register_script( $this->plugin->get_plugin_name(), 'src/scripts/admin.js', [ 'jquery' ], false ) ) {
+			return;
+		}
+		\wp_enqueue_script( $this->plugin->get_plugin_name() );
 		wp_localize_script(
 			$this->plugin->get_plugin_name(),
 			'bsfw_script',

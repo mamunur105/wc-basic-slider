@@ -12,8 +12,12 @@
 .distignore
 .gitignore
 readme.md
-webpack.mix.js
+vite.config.mjs
+build.js
+tsconfig.json
 package.json
-package-lock.json
+bun.lock
 yarn.lock
-mix-manifest.json
+/dist/wc-basic-slider
+/dist/*.zip
+*.map

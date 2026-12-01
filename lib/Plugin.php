@@ -22,6 +22,7 @@ use BSFW\Slider\Admin\Custom_Post_Type;
 use BSFW\Slider\Admin\Slider_Save_Handler;
 use BSFW\Slider\Admin\Slider_Editor;
 use BSFW\Slider\Common\Carbon_Fields_Rest_Guard;
+use BSFW\Slider\Common\Vite_Assets;
 use BSFW\Slider\Data\Slider_Schema;
 
 /**
@@ -122,6 +123,8 @@ class Plugin {
 		$this->loader->add_filter( 'redirect_post_location', $save_handler, 'redirect_location', 10, 2 );
 		$this->loader->add_filter( 'carbon_fields_container_is_valid_attach', $editor, 'detach_carbon_container', 10, 2 );
 		$this->loader->add_filter( 'rest_endpoints', $rest_guard, 'guard' );
+		$this->loader->add_filter( 'script_loader_tag', Vite_Assets::class, 'module_tag', 10, 2 );
+		$this->loader->add_action( 'admin_notices', Vite_Assets::class, 'admin_notice' );
 		$this->loader->add_action( 'add_meta_boxes', $editor, 'add_meta_box' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $editor, 'enqueue' );
 

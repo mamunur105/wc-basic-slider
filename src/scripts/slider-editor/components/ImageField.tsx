@@ -22,6 +22,10 @@ interface Props {
  */
 export function ImageField({ id, label, value, describedBy, ctx, onChange }: Props) {
 	const info = value ? ctx.images[value] : undefined;
+	/* translators: %s: attachment ID. @preserve */
+	const restricted = sprintf(__('Image #%s (you cannot preview this image).', 'wc-basic-slider'), value);
+	/* translators: %s: attachment ID. @preserve */
+	const missing = sprintf(__('Image #%s no longer exists. It is kept until you remove or replace it.', 'wc-basic-slider'), value);
 
 	const open = () => {
 		const media = window.wp && window.wp.media;
@@ -48,12 +52,12 @@ export function ImageField({ id, label, value, describedBy, ctx, onChange }: Pro
 	if (value && info && info.status === 'ok') {
 		preview = <img className="bsfw-image__preview" src={info.url} alt={info.alt || info.title || ''} />;
 	} else if (value && info && info.status === 'restricted') {
-		preview = <p className="bsfw-image__note">{sprintf(__('Image #%s (you cannot preview this image).', 'wc-basic-slider'), value)}</p>;
+		preview = <p className="bsfw-image__note">{restricted}</p>;
 	} else if (value) {
 		preview = (
 			<p className="bsfw-image__note bsfw-warning">
 				<span className="bsfw-warning__icon" aria-hidden="true">⚠ </span>
-				{sprintf(__('Image #%s no longer exists. It is kept until you remove or replace it.', 'wc-basic-slider'), value)}
+				{missing}
 			</p>
 		);
 	}
