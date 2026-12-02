@@ -251,7 +251,7 @@ class Slider_Editor {
 					$this->heading( __( 'Slider type', 'wc-basic-slider' ), __( 'Show product categories or your own promotional slides.', 'wc-basic-slider' ) ),
 					$this->item(
 						'select_slider_type',
-						__( 'Select Type', 'wc-basic-slider' ),
+						__( 'Choose a slider type', 'wc-basic-slider' ),
 						'',
 						null,
 						$this->images_for(
@@ -261,11 +261,11 @@ class Slider_Editor {
 							)
 						)
 					),
-					$this->heading( __( 'Category layout', 'wc-basic-slider' ), __( 'How the categories are arranged and where their titles appear.', 'wc-basic-slider' ), $category ),
+					$this->heading( __( 'Category layout', 'wc-basic-slider' ), __( 'How the categories are arranged and where their title and button appear.', 'wc-basic-slider' ), $category ),
 					$this->item(
 						'category_layout',
-						__( 'Select Layout', 'wc-basic-slider' ),
-						'',
+						__( 'Layout', 'wc-basic-slider' ),
+						__( 'Show the categories in a sliding row or as a grid.', 'wc-basic-slider' ),
 						$category,
 						$this->images_for(
 							array(
@@ -276,8 +276,8 @@ class Slider_Editor {
 					),
 					$this->item(
 						'category_content_position',
-						__( 'Content Position', 'wc-basic-slider' ),
-						'',
+						__( 'Content position', 'wc-basic-slider' ),
+						__( 'Where the category title and button are shown.', 'wc-basic-slider' ),
 						$category,
 						$this->images_for(
 							array(
@@ -293,15 +293,15 @@ class Slider_Editor {
 				'label'  => __( 'Slider Items', 'wc-basic-slider' ),
 				'fields' => array(
 					array_merge(
-						$this->item( 'category_slider', __( 'Category slider', 'wc-basic-slider' ), '', $category ),
+						$this->item( 'category_slider', __( 'Categories', 'wc-basic-slider' ), '', $category ),
 						array(
 							'rowLabel' => __( 'Category', 'wc-basic-slider' ),
 							'children' => array(
-								$this->item( 'select_category', __( 'Choose One Category', 'wc-basic-slider' ), __( 'Note: Empty category are hidden', 'wc-basic-slider' ) ),
+								$this->item( 'select_category', __( 'Category', 'wc-basic-slider' ), __( 'Only categories that contain products are listed.', 'wc-basic-slider' ) ),
 								$this->item(
 									'category_image',
-									__( 'Category Image', 'wc-basic-slider' ),
-									__( 'Leave empty for default image', 'wc-basic-slider' ),
+									__( 'Category image', 'wc-basic-slider' ),
+									__( 'Leave empty to use the image of the category.', 'wc-basic-slider' ),
 									array(
 										'field'   => 'select_category',
 										'value'   => '',
@@ -312,20 +312,20 @@ class Slider_Editor {
 						)
 					),
 					array_merge(
-						$this->item( 'slider_item', __( 'Add Slider Items', 'wc-basic-slider' ), '', $main ),
+						$this->item( 'slider_item', __( 'Slides', 'wc-basic-slider' ), '', $main ),
 						array(
 							'rowLabel' => __( 'Slide', 'wc-basic-slider' ),
 							'children' => array(
-								$this->item( 'main_slider_image', __( 'Slider Image', 'wc-basic-slider' ) ),
+								$this->item( 'main_slider_image', __( 'Slide image', 'wc-basic-slider' ) ),
 								array_merge(
-									$this->item( 'slider_title', __( 'Add more content', 'wc-basic-slider' ) ),
+									$this->item( 'slider_title', __( 'Text layers', 'wc-basic-slider' ) ),
 									array(
 										'rowLabel' => __( 'Layer', 'wc-basic-slider' ),
 										'children' => array(
-											$this->item( 'main_slider_title', __( 'Slide Content', 'wc-basic-slider' ), __( 'Enter text here', 'wc-basic-slider' ) ),
-											$this->item( 'animation_duration', __( 'Animation duration', 'wc-basic-slider' ), __( 'Animation duration Example: 0.5s', 'wc-basic-slider' ) ),
-											$this->item( 'animation_delay', __( 'Animation delay', 'wc-basic-slider' ), __( 'Animation delay Example: 0.5s', 'wc-basic-slider' ) ),
-											$this->item( 'select_slider_animation', __( 'Choose slider Animation', 'wc-basic-slider' ) ),
+											$this->item( 'main_slider_title', __( 'Text', 'wc-basic-slider' ), __( 'Text shown on the slide.', 'wc-basic-slider' ) ),
+											$this->item( 'animation_duration', __( 'Animation duration', 'wc-basic-slider' ), __( 'How long the animation runs, e.g. 0.5s or 500ms.', 'wc-basic-slider' ) ),
+											$this->item( 'animation_delay', __( 'Animation delay', 'wc-basic-slider' ), __( 'Wait before the animation starts, e.g. 0.3s.', 'wc-basic-slider' ) ),
+											$this->item( 'select_slider_animation', __( 'Animation', 'wc-basic-slider' ), __( 'How the text enters the slide.', 'wc-basic-slider' ) ),
 										),
 									)
 								),
@@ -339,17 +339,17 @@ class Slider_Editor {
 				'label'  => __( 'Additional', 'wc-basic-slider' ),
 				'fields' => array(
 					$this->heading( __( 'Display', 'wc-basic-slider' ), __( 'Navigation and content shown on the slider.', 'wc-basic-slider' ) ),
-					$this->item( 'select_perview', __( 'Slider per view', 'wc-basic-slider' ), '', $category ),
-					$this->item( 'slider_pagination', __( 'Show Pagination', 'wc-basic-slider' ) ),
-					$this->item( 'slider_arrow', __( 'Show Arrow', 'wc-basic-slider' ) ),
-					$this->item( 'hide_title', __( 'Hide Title', 'wc-basic-slider' ), '', $category ),
-					$this->item( 'hide_button', __( 'Hide Button', 'wc-basic-slider' ), '', $category ),
-					$this->item( 'category_button_text', __( 'Button Text', 'wc-basic-slider' ), __( 'Leave empty for the default text (Shop).', 'wc-basic-slider' ), $category ),
-					$this->heading( __( 'Image size', 'wc-basic-slider' ), __( 'Use a registered image size or set the dimensions yourself.', 'wc-basic-slider' ) ),
-					$this->item( 'use_default_image_size', __( 'Use Defined image size', 'wc-basic-slider' ) ),
+					$this->item( 'select_perview', __( 'Items per view', 'wc-basic-slider' ), __( 'Number of categories visible at once.', 'wc-basic-slider' ), $category ),
+					$this->item( 'slider_pagination', __( 'Show pagination', 'wc-basic-slider' ), __( 'Dots below the slider.', 'wc-basic-slider' ) ),
+					$this->item( 'slider_arrow', __( 'Show arrows', 'wc-basic-slider' ), __( 'Previous and next buttons.', 'wc-basic-slider' ) ),
+					$this->item( 'hide_title', __( 'Hide category title', 'wc-basic-slider' ), '', $category ),
+					$this->item( 'hide_button', __( 'Hide button', 'wc-basic-slider' ), '', $category ),
+					$this->item( 'category_button_text', __( 'Button text', 'wc-basic-slider' ), __( 'Leave empty for the default text (Shop).', 'wc-basic-slider' ), $category ),
+					$this->heading( __( 'Image size', 'wc-basic-slider' ), __( 'Size of the images shown in the slider.', 'wc-basic-slider' ) ),
+					$this->item( 'use_default_image_size', __( 'Use a registered image size', 'wc-basic-slider' ) ),
 					$this->item(
 						'select_image_size',
-						__( 'Choose Image size', 'wc-basic-slider' ),
+						__( 'Image size', 'wc-basic-slider' ),
 						'',
 						array(
 							'field' => 'use_default_image_size',
@@ -358,7 +358,7 @@ class Slider_Editor {
 					),
 					$this->item(
 						'image_width',
-						__( 'Image Width', 'wc-basic-slider' ),
+						__( 'Image width', 'wc-basic-slider' ),
 						'',
 						array(
 							'field' => 'use_default_image_size',
@@ -367,7 +367,7 @@ class Slider_Editor {
 					),
 					$this->item(
 						'image_height',
-						__( 'Image Height', 'wc-basic-slider' ),
+						__( 'Image height', 'wc-basic-slider' ),
 						'',
 						array(
 							'field' => 'use_default_image_size',
@@ -380,13 +380,13 @@ class Slider_Editor {
 				'id'     => 'responsive',
 				'label'  => __( 'Responsive', 'wc-basic-slider' ),
 				'fields' => array(
-					$this->heading( __( 'Responsive Slider Height', 'wc-basic-slider' ), __( 'Slider height per screen width. Leave a value empty to use the next larger one.', 'wc-basic-slider' ), $main ),
-					$this->item( 'height_for_min_1200', __( 'Device min width: 1200px', 'wc-basic-slider' ), __( 'Example: 750px', 'wc-basic-slider' ), $main ),
-					$this->item( 'height_for_min_992', __( 'Device min width:992px', 'wc-basic-slider' ), __( 'Example: 700px', 'wc-basic-slider' ), $main ),
-					$this->item( 'height_for_min_768', __( 'Device min width:768px', 'wc-basic-slider' ), __( 'Example: 600px', 'wc-basic-slider' ), $main ),
-					$this->item( 'height_for_min_600', __( 'Device min width:600px', 'wc-basic-slider' ), __( 'Example: 500px', 'wc-basic-slider' ), $main ),
-					$this->item( 'height_for_min_320', __( 'Device more small', 'wc-basic-slider' ), __( 'Example: 400px', 'wc-basic-slider' ), $main ),
-					$this->heading( __( 'Responsive Setting Is not available For Category Slider', 'wc-basic-slider' ), __( 'Category sliders adapt their height to the category images.', 'wc-basic-slider' ), $category ),
+					$this->heading( __( 'Slider height', 'wc-basic-slider' ), __( 'Height per screen width, e.g. 750px. An empty value uses the next smaller screen size (500px if all are empty).', 'wc-basic-slider' ), $main ),
+					$this->item( 'height_for_min_1200', __( 'Large desktops', 'wc-basic-slider' ), __( 'Screens 1200px and wider.', 'wc-basic-slider' ), $main ),
+					$this->item( 'height_for_min_992', __( 'Desktops', 'wc-basic-slider' ), __( 'Screens 992px and wider.', 'wc-basic-slider' ), $main ),
+					$this->item( 'height_for_min_768', __( 'Tablets', 'wc-basic-slider' ), __( 'Screens 768px and wider.', 'wc-basic-slider' ), $main ),
+					$this->item( 'height_for_min_600', __( 'Large phones', 'wc-basic-slider' ), __( 'Screens 600px and wider.', 'wc-basic-slider' ), $main ),
+					$this->item( 'height_for_min_320', __( 'Small phones', 'wc-basic-slider' ), __( 'Screens narrower than 600px.', 'wc-basic-slider' ), $main ),
+					$this->heading( __( 'Slider height', 'wc-basic-slider' ), __( 'Height settings apply to promotional sliders only.', 'wc-basic-slider' ), $category ),
 				),
 			),
 		);

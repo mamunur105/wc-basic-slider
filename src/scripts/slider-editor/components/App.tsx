@@ -32,7 +32,7 @@ function inlineErrors(data: Bootstrap, record: ResultRecord | null): Record<stri
 }
 
 /**
- * Readable name of an error path, e.g. "Add Slider Items › Slide 2 › Add more content › Layer 1 › Animation delay".
+ * Readable name of an error path, e.g. "Slides › Slide 2 › Text layers › Layer 1 › Animation delay".
  *
  * @param tabs Tabs.
  * @param path Error path.
@@ -273,8 +273,7 @@ export function App({ data }: { data: Bootstrap }) {
 			<div className="bsfw-shell">
 				<nav className="bsfw-sidebar">
 					<p className="bsfw-brand">
-						<strong>{__('Slider', 'wc-basic-slider')}</strong>
-						{__('Settings', 'wc-basic-slider')}
+						<strong>{__('Slider', 'wc-basic-slider')}</strong> {__('Settings', 'wc-basic-slider')}
 					</p>
 					<div className="bsfw-tabs" role="tablist" aria-orientation="vertical" aria-label={__('Slider settings', 'wc-basic-slider')}>
 				{data.tabs.map((item, index) => {

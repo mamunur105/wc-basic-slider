@@ -247,9 +247,12 @@ $bsfw-ease: 0.15s ease;
 		grid-template-columns: minmax(0, 1fr) auto;
 	}
 	// Title above, control full width.
-	.bsfw-field--wide .bsfw-field__control,
-	.bsfw-field--choices .bsfw-choices {
+	.bsfw-field--wide .bsfw-field__control {
 		margin-top: 12px;
+	}
+	// Padding, not margin: the tiles clear the floated legend, and clearance swallows a top margin.
+	.bsfw-field--choices .bsfw-choices {
+		padding-top: 14px;
 	}
 
 	// Switch (native checkbox).
