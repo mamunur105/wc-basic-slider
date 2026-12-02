@@ -38,48 +38,81 @@
 
 	var swiperAnimation = new SwiperAnimation();
 
+	/**
+	 * Items per view of a category slider: the desktop value and the per-screen values from its data attributes.
+	 * An empty per-screen value keeps the automatic breakpoint passed as fallback.
+	 *
+	 * @param {Element} el       Slider element.
+	 * @param {Object}  fallback Automatic values: { 768, 450, 320 } as functions of the desktop value.
+	 * @return {Object} { desktop, 768, 450, 320 } as numbers.
+	 */
+	function categoryPerView(el, fallback) {
+		// Swiper 12 does math with slidesPerView ("5" + 1 would concatenate): use numbers.
+		var desktop = Number(el.getAttribute('data-slidesPerView')) || 4;
+		var read = function(width) {
+			return Number(el.getAttribute('data-perview-' + width)) || fallback[width](desktop);
+		};
+		return { desktop: desktop, 768: read(768), 450: read(450), 320: read(320) };
+	}
+
+	/**
+	 * Navigation and pagination options from the slider's own direct child controls. Never global selectors:
+	 * Swiper falls back to any matching element on the page, so sliders with different arrow/dot settings (or
+	 * different slider types) would drive each other. A missing control disables that module for this slider.
+	 *
+	 * @param {Element} el Slider element.
+	 * @return {Object} { navigation, pagination } Swiper options.
+	 */
+	function ownControls(el) {
+		var child = function(selector) {
+			return el.querySelector(':scope > ' + selector);
+		};
+		var next = child('.swiper-arrow.next');
+		var prev = child('.swiper-arrow.prev');
+		var dots = child('.swiper-pagination');
+		return {
+			navigation: next || prev ? { nextEl: next, prevEl: prev } : false,
+			pagination: dots ? { el: dots, clickable: true } : false
+		};
+	}
+
 	function double_row_slider(){
 		var $catSLider_2 = $(".category_slider_2");
 		if ($catSLider_2.elExists()) {
-			// Swiper 12 does math with slidesPerView ("5" + 1 would concatenate): use a number.
-			var slidesPerView = Number($catSLider_2.attr("data-slidesPerView"));
-			// console.log(slidesPerView);
-			if (!slidesPerView) {
-				slidesPerView = 4 ;
-			}
 			// Swiper 12 takes one element per instance (Swiper 6 created one per element of an array).
 			$catSLider_2.each(function() {
+			var perView = categoryPerView(this, {
+				768: function(n) { return n - 1; },
+				450: function() { return 2; },
+				320: function() { return 2; }
+			});
+			var controls = ownControls(this);
 			new Swiper(this, {
-				slidesPerView: slidesPerView,
+				slidesPerView: perView.desktop,
 				// Swiper 7+ replaced slidesPerColumn/slidesPerColumnFill with the Grid module.
 				grid: {
 					rows: 2,
 					fill: 'column'
 				},
 				spaceBetween: 30,
-				pagination: {
-					el: '.swiper-pagination',
-					clickable: true,
-				},
-				navigation: {
-					nextEl: ".swiper-arrow.next",
-					prevEl: ".swiper-arrow.prev"
-				},
+				pagination: controls.pagination,
+				navigation: controls.navigation,
 				breakpoints: {
 					320: {
-						slidesPerView: 2
+						slidesPerView: perView[320]
 					},
 					450: {
-						slidesPerView: 2
+						slidesPerView: perView[450]
 					},
 					600: {
-						slidesPerView: 2
+						slidesPerView: perView[450]
 					},
-					767: {
-						slidesPerView: slidesPerView - 1 
+					// Same tablet threshold as the stylesheet and the editor ("768px and wider").
+					768: {
+						slidesPerView: perView[768]
 					},
 					992: {
-						slidesPerView: slidesPerView
+						slidesPerView: perView.desktop
 					}
 				}
 
@@ -89,12 +122,20 @@
 		}
 	}
 	double_row_slider();
-	$(window).on('load resize',function(){
-		var content_height = 30 + ( $('.category_slider_2 .swiper-slide').outerHeight() * 2 );
-		console.log(content_height);
-		$('.category_slider_2.swiper-container').height(content_height);
 
-	});
+	/**
+	 * Fit every double-row slider to two rows of its own slides (sliders on one page can differ).
+	 */
+	function double_row_height() {
+		$('.category_slider_2').each(function() {
+			var $slider = $(this);
+			var slideHeight = $slider.find('.swiper-slide').outerHeight();
+			if (slideHeight) {
+				$slider.height(30 + (slideHeight * 2));
+			}
+		});
+	}
+	$(window).on('load resize', double_row_height);
 
 	/************************************************************
 	Primary Slider Settings
@@ -122,14 +163,6 @@
 				delay: 7000,
 				// Swiper 9+ defaults to false; Swiper 6 stopped autoplay after user interaction.
 				disableOnInteraction: true
-			},
-			navigation: {
-				nextEl: ".swiper-arrow.next.slide",
-				prevEl: ".swiper-arrow.prev.slide"
-			},
-			pagination: {
-				el: '.swiper-pagination',
-				clickable: true
 			},
 			// Giving slider a background parallax sliding effect
 			on: {
@@ -168,50 +201,45 @@
 			}
 		};
 		$pSlider.each(function() {
-			new Swiper(this, swiperOptions);
+			// Shared options plus this slider's own navigation and pagination.
+			new Swiper(this, Object.assign({}, swiperOptions, ownControls(this)));
 		});
 	}
 
 	var $catSLider_1 = $(".category_slider_1");
 	if ($catSLider_1.elExists()) {
-		var slidesPerView = Number($catSLider_1.attr("data-slidesPerView"));
-		// console.log(slidesPerView);
-		if (!slidesPerView) {
-			slidesPerView = 4 ;
-		}
 		$catSLider_1.each(function() {
+		var perView = categoryPerView(this, {
+			768: function(n) { return n - 1; },
+			450: function() { return 2; },
+			320: function() { return 1; }
+		});
+		var controls = ownControls(this);
 		new Swiper(this, {
-			slidesPerView: slidesPerView,
+			slidesPerView: perView.desktop,
 			spaceBetween: 30,
-			// slidesPerColumn: 2,
-			navigation: {
-				nextEl: ".swiper-arrow.next",
-				prevEl: ".swiper-arrow.prev"
-			},
-			pagination: {
-				el: '.swiper-pagination',
-				clickable: true,
-			},
+			navigation: controls.navigation,
+			pagination: controls.pagination,
 			// Responsive breakpoints
 			breakpoints: {
 				// when window width is >= 320px
 				320: {
-					slidesPerView: 1,
+					slidesPerView: perView[320],
 					spaceBetween: 30
 				},
-				// when window width is >= 480px
+				// when window width is >= 450px
 				450: {
-					slidesPerView: 2,
+					slidesPerView: perView[450],
 					spaceBetween: 30
 				},
-				// when window width is >= 640px
+				// when window width is >= 768px
 				768: {
-					slidesPerView: slidesPerView - 1,
+					slidesPerView: perView[768],
 					spaceBetween: 30
 				},
 
 				992: {
-					slidesPerView: slidesPerView,
+					slidesPerView: perView.desktop,
 					spaceBetween: 30
 				}
 			}
@@ -220,23 +248,15 @@
 	}
 	var $related_product = $(".related_product");
 	if ($related_product.elExists()) {
-		var slidesPerView = Number($related_product.attr("data-slidesPerView"));
-		// console.log(slidesPerView);
-		if (!slidesPerView) {
-			slidesPerView = 4 ;
-		}
 		$related_product.each(function() {
+		// Each slider reads its own items per view (4 when missing).
+		var slidesPerView = Number(this.getAttribute('data-slidesPerView')) || 4;
+		var controls = ownControls(this);
 		new Swiper(this, {
 			slidesPerView: slidesPerView,
 			spaceBetween: 30,
-			navigation: {
-				nextEl: ".swiper-arrow.next",
-				prevEl: ".swiper-arrow.prev"
-			},
-			pagination: {
-				el: '.swiper-pagination',
-				clickable: true,
-			},
+			navigation: controls.navigation,
+			pagination: controls.pagination,
 			// Responsive breakpoints
 			breakpoints: {
 				// when window width is >= 320px
