@@ -7,26 +7,31 @@
 			return this.length > 0;
 		};
 		/**
-		 * Copy a slider shortcode (Clipboard API, with a hidden-textarea fallback) and confirm it for two seconds.
+		 * Copy a slider shortcode (Clipboard API, with a hidden-textarea fallback) and show the result for two seconds.
+		 * Success is shown only when a copy really succeeded; on failure the shortcode is selected for a manual copy.
+		 * The original label is stored once, so repeated clicks always restore it.
 		 */
 		$(document).on('click', '.bsfw-shortcode__copy', function() {
 			const button = this;
 			const text = button.getAttribute('data-shortcode') || '';
 			const label = button.querySelector('.bsfw-shortcode__label');
 			const status = button.parentNode.querySelector('[role="status"]');
-			const copied = button.getAttribute('data-copied') || '';
-			const done = function() {
-				const original = label ? label.textContent : '';
-				button.classList.add('is-copied');
+			if (label && !button.hasAttribute('data-label')) {
+				button.setAttribute('data-label', label.textContent);
+			}
+			const original = button.getAttribute('data-label') || '';
+			const show = function(message, state) {
+				button.classList.remove('is-copied', 'is-copy-failed');
+				button.classList.add(state);
 				if (label) {
-					label.textContent = copied;
+					label.textContent = message;
 				}
 				if (status) {
-					status.textContent = copied;
+					status.textContent = message;
 				}
 				window.clearTimeout(button.bsfwTimer);
 				button.bsfwTimer = window.setTimeout(function() {
-					button.classList.remove('is-copied');
+					button.classList.remove(state);
 					if (label) {
 						label.textContent = original;
 					}
@@ -35,19 +40,43 @@
 					}
 				}, 2000);
 			};
+			const done = function() {
+				show(button.getAttribute('data-copied') || original, 'is-copied');
+			};
+			const failed = function() {
+				show(button.getAttribute('data-failed') || original, 'is-copy-failed');
+				const code = button.parentNode.querySelector('.bsfw-shortcode__code');
+				if (code && window.getSelection && document.createRange) {
+					const range = document.createRange();
+					range.selectNodeContents(code);
+					const selection = window.getSelection();
+					selection.removeAllRanges();
+					selection.addRange(range);
+				}
+			};
 			const fallback = function() {
 				const field = document.createElement('textarea');
+				let copiedOk = false;
 				field.value = text;
 				field.setAttribute('readonly', '');
 				field.style.position = 'absolute';
 				field.style.left = '-9999px';
 				document.body.appendChild(field);
 				field.select();
-				document.execCommand('copy');
+				try {
+					copiedOk = true === document.execCommand('copy');
+				} catch (error) {
+					copiedOk = false;
+				}
 				document.body.removeChild(field);
-				done();
+				if (copiedOk) {
+					done();
+				} else {
+					failed();
+				}
 			};
 			if (navigator.clipboard && window.isSecureContext) {
+				// A rejected promise (permission denied, unfocused document) tries the fallback before failing.
 				navigator.clipboard.writeText(text).then(done, fallback);
 			} else {
 				fallback();

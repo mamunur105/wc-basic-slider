@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Category Slider for WooCommerce 2.2.1-rc-2\n"
+"Project-Id-Version: Category Slider for WooCommerce 2.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wc-basic-slider\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T12:19:08+00:00\n"
+"POT-Creation-Date: 2026-12-02T11:50:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wc-basic-slider\n"
@@ -40,150 +40,144 @@ msgid "https://profiles.wordpress.org/mamunur105/"
 msgstr ""
 
 #: lib/Admin.php:63
-#: lib/Admin/Slider_Editor.php:261
+#: lib/Admin/Slider_Editor.php:258
+#: dist/js/slider-editor-AsB0R3uD.js:942
 msgid "Settings"
 msgstr ""
 
-#: lib/Admin/Custom_Post_Type.php:45
+#: lib/Admin/Custom_Post_Type.php:43
 msgctxt "post type general name"
 msgid "Wc Slider"
 msgstr ""
 
-#: lib/Admin/Custom_Post_Type.php:46
+#: lib/Admin/Custom_Post_Type.php:44
 msgctxt "post type singular name"
 msgid "Wc Slider"
 msgstr ""
 
-#: lib/Admin/Custom_Post_Type.php:47
+#: lib/Admin/Custom_Post_Type.php:45
 msgctxt "admin menu"
 msgid "Wc Slider"
 msgstr ""
 
-#: lib/Admin/Custom_Post_Type.php:48
+#: lib/Admin/Custom_Post_Type.php:46
 msgctxt "add new on admin bar"
 msgid "Wc Slider"
 msgstr ""
 
-#: lib/Admin/Custom_Post_Type.php:49
+#: lib/Admin/Custom_Post_Type.php:47
 msgctxt "book"
 msgid "Add New"
 msgstr ""
 
-#: lib/Admin/Custom_Post_Type.php:50
+#: lib/Admin/Custom_Post_Type.php:48
 msgid "Add New Slider"
 msgstr ""
 
-#: lib/Admin/Custom_Post_Type.php:51
+#: lib/Admin/Custom_Post_Type.php:49
 msgid "New Slider"
 msgstr ""
 
-#: lib/Admin/Custom_Post_Type.php:52
+#: lib/Admin/Custom_Post_Type.php:50
 msgid "Edit Slider"
 msgstr ""
 
-#: lib/Admin/Custom_Post_Type.php:53
+#: lib/Admin/Custom_Post_Type.php:51
 msgid "View Slider"
 msgstr ""
 
-#: lib/Admin/Custom_Post_Type.php:54
+#: lib/Admin/Custom_Post_Type.php:52
 msgid "All Sliders"
 msgstr ""
 
-#: lib/Admin/Custom_Post_Type.php:55
+#: lib/Admin/Custom_Post_Type.php:53
 msgid "Search Slider"
 msgstr ""
 
-#: lib/Admin/Custom_Post_Type.php:56
+#: lib/Admin/Custom_Post_Type.php:54
 msgid "Parent Slider:"
 msgstr ""
 
-#: lib/Admin/Custom_Post_Type.php:57
+#: lib/Admin/Custom_Post_Type.php:55
 msgid "No Slider found."
 msgstr ""
 
-#: lib/Admin/Custom_Post_Type.php:58
+#: lib/Admin/Custom_Post_Type.php:56
 msgid "No Slider found in Trash."
 msgstr ""
 
-#: lib/Admin/Custom_Post_Type.php:63
+#: lib/Admin/Custom_Post_Type.php:61
 msgid "Description."
 msgstr ""
 
-#: lib/Admin/Custom_Post_Type.php:95
-#: lib/Admin/Metabox.php:391
+#: lib/Admin/Custom_Post_Type.php:93
+#: lib/Admin/Metabox.php:29
+#: lib/Admin/Shortcode_Field.php:69
 msgid "Shortcode"
 msgstr ""
 
-#: lib/Admin/Custom_Post_Type.php:96
+#: lib/Admin/Custom_Post_Type.php:94
 msgid "Date"
 msgstr ""
 
-#: lib/Admin/Dependencies.php:57
-#: lib/Admin/Dependencies.php:67
+#: lib/Admin/Dependencies.php:62
+#: lib/Admin/Dependencies.php:72
 msgid "requires"
 msgstr ""
 
-#: lib/Admin/Dependencies.php:58
-#: lib/Admin/Dependencies.php:68
+#: lib/Admin/Dependencies.php:63
+#: lib/Admin/Dependencies.php:73
 msgid "WooCommerce"
 msgstr ""
 
-#: lib/Admin/Dependencies.php:59
+#: lib/Admin/Dependencies.php:64
 msgid "plugin to be active. Please activate WooCommerce to continue."
 msgstr ""
 
-#: lib/Admin/Dependencies.php:61
+#: lib/Admin/Dependencies.php:66
 msgid "Activate WooCommerce"
 msgstr ""
 
-#: lib/Admin/Dependencies.php:69
+#: lib/Admin/Dependencies.php:74
 msgid "plugin to be installed and activated. Please install WooCommerce to continue."
 msgstr ""
 
-#: lib/Admin/Dependencies.php:71
+#: lib/Admin/Dependencies.php:76
 msgid "Install WooCommerce"
 msgstr ""
 
 #. translators: 1: Plugin name 2: PHP 3: Required PHP version
-#: lib/Admin/Dependencies.php:104
+#: lib/Admin/Dependencies.php:109
 #, php-format
 msgid "\"%1$s\" requires \"%2$s\" version %3$s or greater."
 msgstr ""
 
-#: lib/Admin/Dependencies.php:105
+#: lib/Admin/Dependencies.php:110
 msgid "Custom Post Type Woocommerce Integration"
 msgstr ""
 
-#: lib/Admin/Dependencies.php:106
+#: lib/Admin/Dependencies.php:111
 msgid "PHP"
 msgstr ""
 
-#: lib/Admin/Dependencies.php:124
+#: lib/Admin/Dependencies.php:129
 msgid "and"
 msgstr ""
 
-#: lib/Admin/Metabox.php:117
-#: lib/Admin/Slider_Editor.php:209
-msgid "3 Items"
+#: lib/Admin/Dependencies.php:211
+msgid "WooCommerce could not be activated. Reload the page and try again."
 msgstr ""
 
-#: lib/Admin/Metabox.php:118
-#: lib/Admin/Slider_Editor.php:210
-msgid "4 Items"
+#: lib/Admin/Dependencies.php:339
+msgid "The request could not be verified. Reload the page and try again."
 msgstr ""
 
-#: lib/Admin/Metabox.php:119
-#: lib/Admin/Slider_Editor.php:211
-msgid "5 Items"
+#: lib/Admin/Dependencies.php:342
+msgid "You are not allowed to activate plugins."
 msgstr ""
 
-#: lib/Admin/Metabox.php:120
-#: lib/Admin/Slider_Editor.php:212
-msgid "6 Items"
-msgstr ""
-
-#: lib/Admin/Metabox.php:303
-msgid "--Select One--"
+#: lib/Admin/Dependencies.php:349
+msgid "Only WooCommerce can be activated here."
 msgstr ""
 
 #. translators: %1$s: For using time
@@ -208,205 +202,336 @@ msgstr ""
 msgid "I already did"
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:110
+#: lib/Admin/Shortcode_Field.php:52
+msgid "Copied"
+msgstr ""
+
+#: lib/Admin/Shortcode_Field.php:53
+msgid "Copy"
+msgstr ""
+
+#: lib/Admin/Shortcode_Field.php:54
+msgid "Copy failed: select the shortcode and copy it manually"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:86
 msgid "Slider Settings"
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:146
+#: lib/Admin/Slider_Editor.php:122
 msgid "Loading slider settings…"
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:150
+#: lib/Admin/Slider_Editor.php:126
 msgid "JavaScript is required to edit slider settings."
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:265
-msgid "Select Type"
-msgstr ""
-
-#: lib/Admin/Slider_Editor.php:277
-msgid "Select Layout"
-msgstr ""
-
-#: lib/Admin/Slider_Editor.php:289
-msgid "Content Posotion"
-msgstr ""
-
-#: lib/Admin/Slider_Editor.php:303
-msgid "Slider Items"
-msgstr ""
-
-#: lib/Admin/Slider_Editor.php:306
+#: lib/Admin/Slider_Editor.php:185
 msgid "Category slider"
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:308
+#: lib/Admin/Slider_Editor.php:186
+msgid "Promotional slider"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:189
+msgid "Carousel"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:190
+msgid "Grid"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:193
+msgid "Below the image"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:194
+msgid "Over the image"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:197
+msgid "Automatic"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:198
+msgid "1 Item"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:199
+msgid "2 Items"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:200
+#: lib/Admin/Slider_Editor.php:206
+msgid "3 Items"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:201
+#: lib/Admin/Slider_Editor.php:207
+msgid "4 Items"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:202
+#: lib/Admin/Slider_Editor.php:208
+msgid "5 Items"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:203
+#: lib/Admin/Slider_Editor.php:209
+msgid "6 Items"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:260
+msgid "Slider type"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:260
+msgid "Show product categories or your own promotional slides."
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:263
+msgid "Choose a slider type"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:273
+msgid "Category layout"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:273
+msgid "How the categories are arranged and where their title and button appear."
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:276
+msgid "Layout"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:277
+msgid "Show the categories in a sliding row or as a grid."
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:288
+msgid "Content position"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:289
+msgid "Where the category title and button are shown."
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:302
+msgid "Slider Items"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:305
+msgid "Categories"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:307
+#: lib/Admin/Slider_Editor.php:309
 msgid "Category"
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:310
-msgid "Choose One Category"
+#: lib/Admin/Slider_Editor.php:309
+msgid "Only categories that contain products are listed."
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:310
-msgid "Note: Empty category are hidden"
+#: lib/Admin/Slider_Editor.php:312
+msgid "Category image"
 msgstr ""
 
 #: lib/Admin/Slider_Editor.php:313
-msgid "Category Image"
+msgid "Leave empty to use the image of the category."
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:314
-#: lib/Admin/Slider_Editor.php:384
-msgid "Leave empty for default image"
+#: lib/Admin/Slider_Editor.php:324
+msgid "Slides"
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:325
-msgid "Add Slider Items"
-msgstr ""
-
-#: lib/Admin/Slider_Editor.php:327
+#: lib/Admin/Slider_Editor.php:326
 msgid "Slide"
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:329
-msgid "Slider Image"
+#: lib/Admin/Slider_Editor.php:328
+msgid "Slide image"
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:331
-msgid "Add more content"
+#: lib/Admin/Slider_Editor.php:330
+msgid "Text layers"
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:333
+#: lib/Admin/Slider_Editor.php:332
 msgid "Layer"
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:335
-msgid "Slide Content"
+#: lib/Admin/Slider_Editor.php:334
+msgid "Text"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:334
+msgid "Text shown on the slide."
 msgstr ""
 
 #: lib/Admin/Slider_Editor.php:335
-msgid "Enter text here"
-msgstr ""
-
-#: lib/Admin/Slider_Editor.php:336
 msgid "Animation duration"
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:336
-msgid "Animation duration Example: 0.5s"
+#: lib/Admin/Slider_Editor.php:335
+msgid "How long the animation runs, e.g. 0.5s or 500ms."
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:337
+#: lib/Admin/Slider_Editor.php:336
 msgid "Animation delay"
 msgstr ""
 
+#: lib/Admin/Slider_Editor.php:336
+msgid "Wait before the animation starts, e.g. 0.3s."
+msgstr ""
+
 #: lib/Admin/Slider_Editor.php:337
-msgid "Animation delay Example: 0.5s"
+msgid "Animation"
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:338
-msgid "Choose slider Animation"
+#: lib/Admin/Slider_Editor.php:337
+msgid "How the text enters the slide."
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:349
+#: lib/Admin/Slider_Editor.php:348
 msgid "Additional"
 msgstr ""
 
+#: lib/Admin/Slider_Editor.php:350
+msgid "Display"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:350
+msgid "Navigation and content shown on the slider."
+msgstr ""
+
 #: lib/Admin/Slider_Editor.php:351
-msgid "Slider per view"
+msgid "Show pagination"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:351
+msgid "Dots below the slider."
 msgstr ""
 
 #: lib/Admin/Slider_Editor.php:352
-msgid "Use Defined image size"
+msgid "Show arrows"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:352
+msgid "Previous and next buttons."
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:353
+msgid "Hide category title"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:354
+msgid "Hide button"
 msgstr ""
 
 #: lib/Admin/Slider_Editor.php:355
-msgid "Choose Image size"
+msgid "Button text"
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:364
-msgid "Image Width"
+#: lib/Admin/Slider_Editor.php:355
+msgid "Leave empty for the default text (Shop)."
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:373
-msgid "Image Height"
+#: lib/Admin/Slider_Editor.php:356
+#: lib/Admin/Slider_Editor.php:360
+msgid "Image size"
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:380
-msgid "Show Pagination"
+#: lib/Admin/Slider_Editor.php:356
+msgid "Size of the images shown in the slider."
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:381
-msgid "Show Arrow"
+#: lib/Admin/Slider_Editor.php:357
+msgid "Use a registered image size"
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:382
-msgid "Hide Title"
+#: lib/Admin/Slider_Editor.php:369
+msgid "Image width"
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:383
-msgid "Hide Button"
-msgstr ""
-
-#: lib/Admin/Slider_Editor.php:384
-msgid "Button Text"
+#: lib/Admin/Slider_Editor.php:378
+msgid "Image height"
 msgstr ""
 
 #: lib/Admin/Slider_Editor.php:389
 msgid "Responsive"
 msgstr ""
 
+#: lib/Admin/Slider_Editor.php:391
+msgid "Slider height"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:391
+msgid "Height per screen width, e.g. 750px. An empty value uses the next smaller screen size (500px if all are empty)."
+msgstr ""
+
 #: lib/Admin/Slider_Editor.php:392
-msgid "Responsive Slider Height"
+msgid "Large desktops"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:392
+msgid "Screens 1200px and wider."
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:393
+#: lib/Admin/Slider_Editor.php:398
+msgid "Desktops"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:393
+#: lib/Admin/Slider_Editor.php:398
+msgid "Screens 992px and wider."
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:394
+#: lib/Admin/Slider_Editor.php:399
+msgid "Tablets"
+msgstr ""
+
+#: lib/Admin/Slider_Editor.php:394
+#: lib/Admin/Slider_Editor.php:399
+msgid "Screens 768px and wider."
 msgstr ""
 
 #: lib/Admin/Slider_Editor.php:395
-msgid "Device min width: 1200px"
+#: lib/Admin/Slider_Editor.php:400
+msgid "Large phones"
 msgstr ""
 
 #: lib/Admin/Slider_Editor.php:395
-msgid "Example: 750px"
+msgid "Screens 600px and wider."
 msgstr ""
 
 #: lib/Admin/Slider_Editor.php:396
-msgid "Device min width:992px"
+#: lib/Admin/Slider_Editor.php:401
+msgid "Small phones"
 msgstr ""
 
 #: lib/Admin/Slider_Editor.php:396
-msgid "Example: 700px"
+msgid "Screens narrower than 600px."
 msgstr ""
 
 #: lib/Admin/Slider_Editor.php:397
-msgid "Device min width:768px"
+msgid "Items per view"
 msgstr ""
 
 #: lib/Admin/Slider_Editor.php:397
-msgid "Example: 600px"
+msgid "Number of categories visible at once on each screen size. Automatic uses one less than desktops on tablets and 2 or 1 on phones."
 msgstr ""
 
-#: lib/Admin/Slider_Editor.php:398
-msgid "Device min width:600px"
-msgstr ""
-
-#: lib/Admin/Slider_Editor.php:398
-msgid "Example: 500px"
-msgstr ""
-
-#: lib/Admin/Slider_Editor.php:399
-msgid "Device more small"
-msgstr ""
-
-#: lib/Admin/Slider_Editor.php:399
-msgid "Example: 400px"
+#: lib/Admin/Slider_Editor.php:400
+msgid "Screens 450px and wider."
 msgstr ""
 
 #: lib/Admin/Slider_Editor.php:401
-msgid "Responsive Setting Is not available For Category Slider"
-msgstr ""
-
-#: lib/Common/Carbon_Fields_Rest_Guard.php:110
-msgid "Sorry, you are not allowed to view this attachment."
+msgid "Screens narrower than 450px."
 msgstr ""
 
 #: lib/Common/Vite_Assets.php:161
@@ -437,286 +562,299 @@ msgstr ""
 msgid "%s could not be read; rebuild the plugin assets."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:14
+#: dist/js/slider-editor-AsB0R3uD.js:14
 msgid "This field is not recognised and was ignored."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:15
+#: dist/js/slider-editor-AsB0R3uD.js:15
 msgid "The value has an invalid type. The saved value was kept."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:16
+#: dist/js/slider-editor-AsB0R3uD.js:16
 msgid "The value is not allowed. The saved value was kept."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:17
+#: dist/js/slider-editor-AsB0R3uD.js:17
 msgid "Choose one of the listed options. The saved value was kept."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:18
+#: dist/js/slider-editor-AsB0R3uD.js:18
 msgid "The format is not valid. The saved value was kept."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:19
+#: dist/js/slider-editor-AsB0R3uD.js:19
 msgid "The text contains invalid characters. The saved value was kept."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:20
+#: dist/js/slider-editor-AsB0R3uD.js:20
 msgid "The selected file is not an existing image. The saved image was kept."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:21
+#: dist/js/slider-editor-AsB0R3uD.js:21
 msgid "You are not allowed to use this image. The saved image was kept."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:22
+#: dist/js/slider-editor-AsB0R3uD.js:22
 msgid "A row could not be read. This list was not saved."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:23
+#: dist/js/slider-editor-AsB0R3uD.js:23
 msgid "A row refers to an item that no longer exists. This list was not saved."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:24
+#: dist/js/slider-editor-AsB0R3uD.js:24
 msgid "The same saved row was submitted twice. This list was not saved."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:25
-#: dist/js/slider-editor-ByTeX8PP.js:26
+#: dist/js/slider-editor-AsB0R3uD.js:25
+#: dist/js/slider-editor-AsB0R3uD.js:26
 msgid "The list could not be verified. This list was not saved."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:27
+#: dist/js/slider-editor-AsB0R3uD.js:27
 msgid "This list was changed elsewhere (another tab or user) after you opened it. Your changes to it were not saved; the current version is shown."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:28
+#: dist/js/slider-editor-AsB0R3uD.js:28
 msgid "This value cannot be stored. The saved value was kept."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:29
+#: dist/js/slider-editor-AsB0R3uD.js:29
 msgid "The submitted settings could not be read."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:30
+#: dist/js/slider-editor-AsB0R3uD.js:30
 msgid "Saving failed while removing old values. This field may not be saved."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:31
+#: dist/js/slider-editor-AsB0R3uD.js:31
 msgid "Saving failed while writing values. This field may be incomplete."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:32
+#: dist/js/slider-editor-AsB0R3uD.js:32
 msgid "The saved values could not be verified. This field may be incomplete."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:33
+#: dist/js/slider-editor-AsB0R3uD.js:33
 msgid "Not saved because an earlier field failed."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:34
+#: dist/js/slider-editor-AsB0R3uD.js:34
 msgid "The settings were submitted twice by two editors. Nothing was saved."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:35
+#: dist/js/slider-editor-AsB0R3uD.js:35
 msgid "The slider could not be found. Nothing was saved."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:36
+#: dist/js/slider-editor-AsB0R3uD.js:36
 msgid "Autosaves do not save slider settings."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:37
+#: dist/js/slider-editor-AsB0R3uD.js:37
 msgid "Revisions do not save slider settings."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:38
+#: dist/js/slider-editor-AsB0R3uD.js:38
 msgid "This is not a slider. Nothing was saved."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:39
+#: dist/js/slider-editor-AsB0R3uD.js:39
 msgid "The form belongs to another slider. Nothing was saved."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:40
+#: dist/js/slider-editor-AsB0R3uD.js:40
 msgid "Your session expired. Nothing was saved."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:41
+#: dist/js/slider-editor-AsB0R3uD.js:41
 msgid "You are not allowed to edit this slider. Nothing was saved."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:42
+#: dist/js/slider-editor-AsB0R3uD.js:42
 msgid "The submitted settings could not be read. Nothing was saved."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:43
+#: dist/js/slider-editor-AsB0R3uD.js:43
 msgid "The editor is out of date. Reload the page. Nothing was saved."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:44
+#: dist/js/slider-editor-AsB0R3uD.js:44
 msgid "The value could not be saved."
 msgstr ""
 
 #. translators: %s: attachment ID. @preserve
-#: dist/js/slider-editor-ByTeX8PP.js:362
+#: dist/js/slider-editor-AsB0R3uD.js:362
 #, js-format
 msgid "Image #%s (you cannot preview this image)."
 msgstr ""
 
 #. translators: %s: attachment ID. @preserve
-#: dist/js/slider-editor-ByTeX8PP.js:364
+#: dist/js/slider-editor-AsB0R3uD.js:364
 #, js-format
 msgid "Image #%s no longer exists. It is kept until you remove or replace it."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:371
+#: dist/js/slider-editor-AsB0R3uD.js:371
 msgid "Use this image"
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:410
+#: dist/js/slider-editor-AsB0R3uD.js:413
 msgid "Replace image"
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:410
+#: dist/js/slider-editor-AsB0R3uD.js:413
 msgid "Select image"
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:410
+#: dist/js/slider-editor-AsB0R3uD.js:413
 msgid "The media library is not available."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:415
+#: dist/js/slider-editor-AsB0R3uD.js:418
 msgid "Remove image"
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:451
+#: dist/js/slider-editor-AsB0R3uD.js:454
 msgid "Error:"
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:462
+#: dist/js/slider-editor-AsB0R3uD.js:465
 msgid "This format will be rejected when saving; the saved value would be kept."
 msgstr ""
 
 #. translators: %s: slug of a product category that is no longer available. @preserve
-#: dist/js/slider-editor-ByTeX8PP.js:511
+#: dist/js/slider-editor-AsB0R3uD.js:528
 #, js-format
 msgid "%s (unavailable)"
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:524
+#: dist/js/slider-editor-AsB0R3uD.js:541
 msgid "This category is currently unavailable (deleted or without products). It is kept until you choose another one."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:570
-#: dist/js/slider-editor-ByTeX8PP.js:697
+#: dist/js/slider-editor-AsB0R3uD.js:588
+#: dist/js/slider-editor-AsB0R3uD.js:739
 msgid "Row"
 msgstr ""
 
 #. translators: %s: type of row to add, e.g. "Slide". @preserve
-#: dist/js/slider-editor-ByTeX8PP.js:575
+#: dist/js/slider-editor-AsB0R3uD.js:593
 #, js-format
 msgid "Add %s"
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:583
+#. translators: %d: number of rows in a repeater. @preserve
+#: dist/js/slider-editor-AsB0R3uD.js:595
+#, js-format
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: dist/js/slider-editor-AsB0R3uD.js:603
 msgid "No items yet."
 msgstr ""
 
 #. translators: %s: row title, e.g. "Slide 2". @preserve
-#: dist/js/slider-editor-ByTeX8PP.js:586
+#: dist/js/slider-editor-AsB0R3uD.js:606
 #, js-format
 msgid "Move %s up"
 msgstr ""
 
 #. translators: %s: row title, e.g. "Slide 2". @preserve
-#: dist/js/slider-editor-ByTeX8PP.js:588
+#: dist/js/slider-editor-AsB0R3uD.js:608
 #, js-format
 msgid "Move %s down"
 msgstr ""
 
 #. translators: %s: row title, e.g. "Layer 2". @preserve
-#: dist/js/slider-editor-ByTeX8PP.js:590
+#: dist/js/slider-editor-AsB0R3uD.js:610
 #, js-format
 msgid "Move %s to"
 msgstr ""
 
 #. translators: %s: row title, e.g. "Slide 2". @preserve
-#: dist/js/slider-editor-ByTeX8PP.js:592
+#: dist/js/slider-editor-AsB0R3uD.js:612
 #, js-format
 msgid "Remove %s"
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:609
+#: dist/js/slider-editor-AsB0R3uD.js:632
 msgid "new"
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:626
+#: dist/js/slider-editor-AsB0R3uD.js:657
+#: dist/js/slider-editor-AsB0R3uD.js:661
 msgid "Duplicate"
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:632
+#: dist/js/slider-editor-AsB0R3uD.js:667
 msgid "Move to…"
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:710
+#: dist/js/slider-editor-AsB0R3uD.js:752
 msgid "Slider settings saved."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:715
+#: dist/js/slider-editor-AsB0R3uD.js:757
 msgid "Slider settings were partly saved."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:716
+#: dist/js/slider-editor-AsB0R3uD.js:758
 msgid "The settings below were not saved; their previous values were kept."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:720
+#: dist/js/slider-editor-AsB0R3uD.js:762
 msgid "Slider settings were not saved."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:721
+#: dist/js/slider-editor-AsB0R3uD.js:763
 msgid "Nothing in the slider settings was changed."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:725
+#: dist/js/slider-editor-AsB0R3uD.js:767
 msgid "Saving slider settings failed part-way."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:726
+#: dist/js/slider-editor-AsB0R3uD.js:768
 msgid "Some changes may have been saved and others not. Reload the editor and review the settings before saving again."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:730
+#: dist/js/slider-editor-AsB0R3uD.js:772
 msgid "The last save did not complete."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:731
+#: dist/js/slider-editor-AsB0R3uD.js:773
 msgid "It is unknown which slider settings were saved. Reload the editor and review the settings before saving again."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:735
+#: dist/js/slider-editor-AsB0R3uD.js:777
 msgid "The result of the last save is unknown."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:736
+#: dist/js/slider-editor-AsB0R3uD.js:778
 msgid "It may already have been shown or may have expired. The settings below are what is currently stored."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:757
+#: dist/js/slider-editor-AsB0R3uD.js:799
 msgid "The “Post updated” message above refers to the post itself, not to these settings."
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:761
+#: dist/js/slider-editor-AsB0R3uD.js:803
 msgid "Reload editor"
 msgstr ""
 
-#: dist/js/slider-editor-ByTeX8PP.js:863
+#: dist/js/slider-editor-AsB0R3uD.js:942
+msgid "Slider"
+msgstr ""
+
+#: dist/js/slider-editor-AsB0R3uD.js:946
 msgid "Slider settings"
 msgstr ""
 
 #. translators: %d: number of fields with errors on this tab. @preserve
-#: dist/js/slider-editor-ByTeX8PP.js:867
+#: dist/js/slider-editor-AsB0R3uD.js:950
 #, js-format
 msgid "%d error"
 msgid_plural "%d errors"

@@ -3,7 +3,7 @@ Contributors: mamunur105
 Tags: Slider, product category slider, Promotional Product slider
 Donate link: #
 Requires at least: 5.0
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 2.2.1
 License: GPLv2
@@ -48,6 +48,15 @@ Use Shortcode for display the slider.
 
 = 2.2.1 =
 Update: Update Packages
+Update: Carbon Fields removed; slider settings are read and saved by the plugin itself, existing slider data stays compatible
+Update: Swiper upgraded from 6.8.4 to 12.2.0
+Update: New slider settings editor
+New: Shortcode field with a copy button in the slider editor and the sliders list
+New: Category sliders can set items per view for tablets, large phones and small phones
+Security: Hardened the WooCommerce dependency activation
+Fixed: Several double-row and related-product sliders on one page are sized independently
+Fixed: Arrows and dots of several sliders on one page no longer control each other
+Update: Minimum PHP version is 7.4
 
 = 2.2.0 =
 Fixed: Error Fix

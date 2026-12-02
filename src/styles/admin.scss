@@ -2,5 +2,5 @@
  * All of the CSS for your dashboard-specific functionality should be
  * included in this file.
  */
-@import "admin/bs-admin";
-@import "admin/slider-editor";
+@use "admin/bs-admin";
+@use "admin/slider-editor";

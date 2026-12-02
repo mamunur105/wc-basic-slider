@@ -50,8 +50,9 @@ export default defineConfig(({ mode }) => ({
 		strictPort: true,
 		origin: 'http://localhost:5173',
 	},
-	css: {
-		devSourcemap: true,
+	dev: {
+		// Replaces the deprecated `css.devSourcemap`; `js: true` keeps Vite's default.
+		sourcemap: { js: true, css: true },
 	},
 	build: {
 		outDir: 'dist',

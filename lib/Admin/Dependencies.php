@@ -18,6 +18,11 @@ class Dependencies {
 
 	const MINIMUM_PHP_VERSION = '7.4';
 
+	/**
+	 * The only plugin the AJAX activation endpoint may activate.
+	 */
+	const WOOCOMMERCE_FILE = 'woocommerce/woocommerce.php';
+
 	private $missing = [];
 	/**
 	 * @var bool
@@ -153,11 +158,19 @@ class Dependencies {
 	 */
 	public static function notice() {
 		add_action( 'admin_enqueue_scripts', function () {
+			if ( ! current_user_can( 'activate_plugins' ) ) {
+				return;
+			}
 			wp_enqueue_script( 'jquery' );
 			wp_enqueue_script( 'updates' );
 		} );
 
-		add_action( 'admin_footer', function () { ?>
+		add_action( 'admin_footer', function () {
+			// The activation nonce and script are only for users who may activate plugins.
+			if ( ! current_user_can( 'activate_plugins' ) ) {
+				return;
+			}
+			?>
             <style>
                 .wp-core-ui .plugin-install-by-ajax {
                     display: inline-flex;
@@ -195,6 +208,25 @@ class Dependencies {
             <script type="text/javascript">
                 (function ($) {
 
+                    var genericError = '<?php echo esc_js( __( 'WooCommerce could not be activated. Reload the page and try again.', 'wc-basic-slider' ) ); ?>';
+
+                    // Server message of a failed request (wp_send_json_error data), or the generic one.
+                    function errorMessage( json ){
+                        var message = json && json.data && json.data.message;
+                        return 'string' === typeof message && message ? message : genericError;
+                    }
+
+                    // Restore the button label and show the message as text below the button.
+                    function activationFailed( that, message ){
+                        var $notice = that.closest('.notice_error');
+                        var $error = $notice.find('.bsfw-activation-error');
+                        that.html( that.data('bsfwLabel') );
+                        if ( ! $error.length ) {
+                            $error = $('<p class="bsfw-activation-error"></p>').appendTo( $notice.length ? $notice : that.parent() );
+                        }
+                        $error.text( message || genericError );
+                    }
+
                     function ajaxActive( that, plugin ){
 
                         if( that.attr("disabled") ){
@@ -202,23 +234,29 @@ class Dependencies {
                         }
 
                         $.ajax({
-                            url: '<?php echo admin_url( 'admin-ajax.php' ); ?>',
+                            url: '<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>',
                             data: {
                                 action: 'bsfw_plugin_activation',
                                 plugin_slug: plugin.slug ? plugin.slug : null,
                                 activation_file: plugin.file_name,
-                                bsfw_wpnonce: '<?php echo wp_create_nonce( Helpers::$nonceId ); ?>',
+                                bsfw_wpnonce: '<?php echo esc_js( wp_create_nonce( Helpers::$nonceId ) ); ?>',
                             },
                             type: 'POST',
                             beforeSend() {
                                 that.html( 'Activation Prosses Running... <div class="bsfw-loader"></div>' );
                             },
                             success(response) {
+                                if ( ! response || ! response.success ) {
+                                    activationFailed( that, errorMessage( response ) );
+                                    return;
+                                }
                                 that.html( 'Activation Prosses Done' );
                                 that.removeClass('plugin-install-by-ajax');
                                 that.attr('disabled','disabled');
                             },
-                            error(e) {},
+                            error(xhr) {
+                                activationFailed( that, errorMessage( xhr && xhr.responseJSON ) );
+                            },
                         });
                     }
                     setTimeout(function () {
@@ -229,6 +267,10 @@ class Dependencies {
                                 if( that.attr("disabled") ){
                                     return;
                                 }
+                                if ( undefined === that.data('bsfwLabel') ) {
+                                    that.data( 'bsfwLabel', that.html() );
+                                }
+                                that.closest('.notice_error').find('.bsfw-activation-error').remove();
                                 var plugin =  $(this).data('plugin') ;
                                 console.log( plugin.file_name )
                                 if ( plugin.slug ) {
@@ -239,10 +281,12 @@ class Dependencies {
                                             if ( pluginData.activateUrl ) {
                                                 that.html( 'Activation Prosses Running... <div class="bsfw-loader"></div>' );
                                                 ajaxActive(that, plugin );
+                                            } else {
+                                                activationFailed( that, genericError );
                                             }
                                         },
                                         error: function (error) {
-                                            console.log( 'An error occurred: ' + error.statusText );
+                                            activationFailed( that, error && 'string' === typeof error.errorMessage && error.errorMessage ? error.errorMessage : genericError );
                                         },
                                         installing: function () {
                                             that.html( 'Installing plugin... <div class="bsfw-loader"></div>' );
@@ -263,23 +307,66 @@ class Dependencies {
 		} );
 	}
 
+	/**
+	 * AJAX `bsfw_plugin_activation`: activate WooCommerce for a user allowed to activate plugins.
+	 *
+	 * @return void
+	 */
 	public static function activate_plugin() {
-		$return = [
-			'success' => false,
+		$result = self::handle_activation_request();
+		if ( is_wp_error( $result ) ) {
+			$data = $result->get_error_data();
+			wp_send_json_error(
+				[
+					'success' => false,
+					'code'    => $result->get_error_code(),
+					'message' => $result->get_error_message(),
+				],
+				isset( $data['status'] ) ? (int) $data['status'] : 400
+			);
+		}
+		wp_send_json_success( $result );
+	}
+
+	/**
+	 * Validate and run an activation request from `$_REQUEST`: nonce, capability, then the WooCommerce file only.
+	 * An already active WooCommerce is a success (idempotent), reported only after those checks.
+	 *
+	 * @return array|\WP_Error `[ 'success' => true, 'already_active' => bool ]`, or the reason for refusing.
+	 */
+	public static function handle_activation_request() {
+		if ( ! check_ajax_referer( Helpers::$nonceId, Helpers::$nonceId, false ) ) {
+			return new \WP_Error( 'invalid_nonce', __( 'The request could not be verified. Reload the page and try again.', 'wc-basic-slider' ), [ 'status' => 403 ] );
+		}
+		if ( ! current_user_can( 'activate_plugins' ) ) {
+			return new \WP_Error( 'forbidden', __( 'You are not allowed to activate plugins.', 'wc-basic-slider' ), [ 'status' => 403 ] );
+		}
+		if ( ! function_exists( 'activate_plugin' ) ) {
+			include_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+		$file = isset( $_REQUEST['activation_file'] ) && is_string( $_REQUEST['activation_file'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['activation_file'] ) ) : '';
+		if ( self::WOOCOMMERCE_FILE !== $file ) {
+			return new \WP_Error( 'invalid_plugin', __( 'Only WooCommerce can be activated here.', 'wc-basic-slider' ), [ 'status' => 400 ] );
+		}
+		$valid = validate_plugin( $file );
+		if ( is_wp_error( $valid ) ) {
+			return new \WP_Error( 'invalid_plugin', $valid->get_error_message(), [ 'status' => 400 ] );
+		}
+		if ( ! is_plugin_inactive( $file ) ) {
+			return [
+				'success'        => true,
+				'already_active' => true,
+			];
+		}
+		$activated = activate_plugin( $file );
+		if ( is_wp_error( $activated ) ) {
+			return new \WP_Error( 'activation_failed', $activated->get_error_message(), [ 'status' => 500 ] );
+		}
+
+		return [
+			'success'        => true,
+			'already_active' => false,
 		];
-		if ( ! Helpers::verify_nonce() ) {
-			wp_send_json_error($return);
-		}
-		if ( ! empty( $_REQUEST['activation_file'] ) && is_plugin_inactive( $_REQUEST['activation_file'] )) {
-			activate_plugin( sanitize_text_field( $_REQUEST['activation_file'] ) );
-			$return['success'] = true;
-		}
-        if( $return['success'] ){
-		    return wp_send_json_success( $return );
-        } else {
-	        wp_send_json_error( $return );
-        }
-		wp_die();
 	}
 
 

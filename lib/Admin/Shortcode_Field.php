@@ -45,12 +45,13 @@ class Shortcode_Field {
 	public static function render( $post_id, $modifier = 'box' ) {
 		$shortcode = self::shortcode( $post_id );
 		printf(
-			'<div class="bsfw-shortcode bsfw-shortcode--%1$s"><code class="bsfw-shortcode__code">%2$s</code><button type="button" class="bsfw-shortcode__copy" data-shortcode="%3$s" data-copied="%4$s"><span class="dashicons dashicons-admin-page" aria-hidden="true"></span><span class="bsfw-shortcode__label">%5$s</span></button><span class="screen-reader-text" role="status" aria-live="polite"></span></div>',
+			'<div class="bsfw-shortcode bsfw-shortcode--%1$s"><code class="bsfw-shortcode__code">%2$s</code><button type="button" class="bsfw-shortcode__copy" data-shortcode="%3$s" data-copied="%4$s" data-failed="%6$s"><span class="dashicons dashicons-admin-page" aria-hidden="true"></span><span class="bsfw-shortcode__label">%5$s</span></button><span class="screen-reader-text" role="status" aria-live="polite"></span></div>',
 			esc_attr( $modifier ),
 			esc_html( $shortcode ),
 			esc_attr( $shortcode ),
 			esc_attr__( 'Copied', 'wc-basic-slider' ),
-			esc_html__( 'Copy', 'wc-basic-slider' )
+			esc_html__( 'Copy', 'wc-basic-slider' ),
+			esc_attr__( 'Copy failed: select the shortcode and copy it manually', 'wc-basic-slider' )
 		);
 	}
 
