@@ -76,18 +76,58 @@
 		};
 	}
 
-	function double_row_slider(){
-		var $catSLider_2 = $(".category_slider_2");
-		if ($catSLider_2.elExists()) {
-			// Swiper 12 takes one element per instance (Swiper 6 created one per element of an array).
-			$catSLider_2.each(function() {
+	/**
+	 * Slider elements that own a Swiper created by this script.
+	 */
+	var instances = [];
+
+	/**
+	 * Create one Swiper per element, once: an element that already has one (ours or another script's) is skipped,
+	 * so repeated initialisation (page load plus Elementor's element_ready) never duplicates instances.
+	 *
+	 * @param {Element} el      Slider element.
+	 * @param {Object}  options Swiper options.
+	 */
+	function create(el, options) {
+		if (el.bsfwSwiper || el.swiper) {
+			return;
+		}
+		el.bsfwSwiper = new Swiper(el, options);
+		instances.push(el);
+	}
+
+	/**
+	 * Destroy the Swipers of sliders that were removed from the page (Elementor replaces a widget's markup when it
+	 * re-renders it), so their window listeners and observers do not outlive them.
+	 */
+	function cleanup() {
+		instances = instances.filter(function(el) {
+			if (false !== el.isConnected) {
+				return true;
+			}
+			if (el.bsfwSwiper && 'function' === typeof el.bsfwSwiper.destroy) {
+				el.bsfwSwiper.destroy(true, true);
+			}
+			el.bsfwSwiper = null;
+			return false;
+		});
+	}
+
+	/**
+	 * Double-row (grid) category sliders inside a scope.
+	 *
+	 * @param {Element|Document} scope Container to search.
+	 */
+	function double_row_slider(scope){
+		// Swiper 12 takes one element per instance (Swiper 6 created one per element of an array).
+		$(scope).find(".category_slider_2").each(function() {
 			var perView = categoryPerView(this, {
 				768: function(n) { return n - 1; },
 				450: function() { return 2; },
 				320: function() { return 2; }
 			});
 			var controls = ownControls(this);
-			new Swiper(this, {
+			create(this, {
 				slidesPerView: perView.desktop,
 				// Swiper 7+ replaced slidesPerColumn/slidesPerColumnFill with the Grid module.
 				grid: {
@@ -117,17 +157,16 @@
 				}
 
 			});
-			});
-
-		}
+		});
 	}
-	double_row_slider();
 
 	/**
 	 * Fit every double-row slider to two rows of its own slides (sliders on one page can differ).
+	 *
+	 * @param {Element|Document} scope Container to search (the whole page when omitted).
 	 */
-	function double_row_height() {
-		$('.category_slider_2').each(function() {
+	function double_row_height(scope) {
+		$(scope && scope.nodeType ? scope : document).find('.category_slider_2').each(function() {
 			var $slider = $(this);
 			var slideHeight = $slider.find('.swiper-slide').outerHeight();
 			if (slideHeight) {
@@ -135,87 +174,97 @@
 			}
 		});
 	}
-	$(window).on('load resize', double_row_height);
+	$(window).on('load resize', function() {
+		double_row_height(document);
+	});
 
 	/************************************************************
 	Primary Slider Settings
 	*************************************************************/
 
-	var $pSlider = $(".primary_slider");
-	if ($pSlider.elExists()) {
+	var interleaveOffset = 0.5;
 
-		var interleaveOffset = 0.5;
+	if(navigator.userAgent.toLowerCase().indexOf('firefox') > -1){
+		// Firefox-related activities
+		interleaveOffset = 0;
+	}
 
-		if(navigator.userAgent.toLowerCase().indexOf('firefox') > -1){
-			// Firefox-related activities
-			var interleaveOffset = 0;
-		}
-
-		var swiperOptions = {
-			loop: true,
-			speed: 1000,
-			effect: (navigator.userAgent.toLowerCase().indexOf('firefox') > -1) ? 'fade' : 'slide', // Show fade effect instead of parallax slide in Firefox
-			watchSlidesProgress: true,
-			mousewheelControl: true,
-			keyboardControl: true,
-			disableOnInteraction: true,
-			autoplay: {
-				delay: 7000,
-				// Swiper 9+ defaults to false; Swiper 6 stopped autoplay after user interaction.
-				disableOnInteraction: true
-			},
-			// Giving slider a background parallax sliding effect
-			on: {
-				progress: function() {
-					var swiper = this;
-					// console.log(swiper.slides.length);
-					for (var i = 0; i < swiper.slides.length; i++) {
-						var slideProgress = swiper.slides[i].progress;
-						var innerOffset = swiper.width * interleaveOffset;
-						var innerTranslate = slideProgress * innerOffset;
-						swiper.slides[i].querySelector(".slide-inner").style.transform =
-							"translate3d(" + innerTranslate + "px, 0, 0)";
-					}
-				},
-				touchStart: function() {
-					var swiper = this;
-					for (var i = 0; i < swiper.slides.length; i++) {
-						swiper.slides[i].style.transition = "";
-					}
-				},
-				// Swiper 6+ (including 12) passes the instance first: (swiper, duration).
-				setTransition: function(instance, speed) {
-					var swiper = this;
-					for (var i = 0; i < swiper.slides.length; i++) {
-						swiper.slides[i].style.transition = speed + "ms";
-						swiper.slides[i].querySelector(".slide-inner").style.transition =
-							speed + "ms";
-					}
-				},
-				init: function () {
-					swiperAnimation.init(this).animate();
-				},
-				slideChange: function () {
-					swiperAnimation.init(this).animate();
+	var swiperOptions = {
+		loop: true,
+		speed: 1000,
+		effect: (navigator.userAgent.toLowerCase().indexOf('firefox') > -1) ? 'fade' : 'slide', // Show fade effect instead of parallax slide in Firefox
+		watchSlidesProgress: true,
+		mousewheelControl: true,
+		keyboardControl: true,
+		disableOnInteraction: true,
+		autoplay: {
+			delay: 7000,
+			// Swiper 9+ defaults to false; Swiper 6 stopped autoplay after user interaction.
+			disableOnInteraction: true
+		},
+		// Giving slider a background parallax sliding effect
+		on: {
+			progress: function() {
+				var swiper = this;
+				// console.log(swiper.slides.length);
+				for (var i = 0; i < swiper.slides.length; i++) {
+					var slideProgress = swiper.slides[i].progress;
+					var innerOffset = swiper.width * interleaveOffset;
+					var innerTranslate = slideProgress * innerOffset;
+					swiper.slides[i].querySelector(".slide-inner").style.transform =
+						"translate3d(" + innerTranslate + "px, 0, 0)";
 				}
+			},
+			touchStart: function() {
+				var swiper = this;
+				for (var i = 0; i < swiper.slides.length; i++) {
+					swiper.slides[i].style.transition = "";
+				}
+			},
+			// Swiper 6+ (including 12) passes the instance first: (swiper, duration).
+			setTransition: function(instance, speed) {
+				var swiper = this;
+				for (var i = 0; i < swiper.slides.length; i++) {
+					swiper.slides[i].style.transition = speed + "ms";
+					swiper.slides[i].querySelector(".slide-inner").style.transition =
+						speed + "ms";
+				}
+			},
+			init: function () {
+				swiperAnimation.init(this).animate();
+			},
+			slideChange: function () {
+				swiperAnimation.init(this).animate();
 			}
-		};
-		$pSlider.each(function() {
+		}
+	};
+
+	/**
+	 * Primary (promotional) sliders inside a scope.
+	 *
+	 * @param {Element|Document} scope Container to search.
+	 */
+	function primary_slider(scope) {
+		$(scope).find(".primary_slider").each(function() {
 			// Shared options plus this slider's own navigation and pagination.
-			new Swiper(this, Object.assign({}, swiperOptions, ownControls(this)));
+			create(this, Object.assign({}, swiperOptions, ownControls(this)));
 		});
 	}
 
-	var $catSLider_1 = $(".category_slider_1");
-	if ($catSLider_1.elExists()) {
-		$catSLider_1.each(function() {
+	/**
+	 * Single-row category sliders inside a scope.
+	 *
+	 * @param {Element|Document} scope Container to search.
+	 */
+	function category_slider(scope) {
+		$(scope).find(".category_slider_1").each(function() {
 		var perView = categoryPerView(this, {
 			768: function(n) { return n - 1; },
 			450: function() { return 2; },
 			320: function() { return 1; }
 		});
 		var controls = ownControls(this);
-		new Swiper(this, {
+		create(this, {
 			slidesPerView: perView.desktop,
 			spaceBetween: 30,
 			navigation: controls.navigation,
@@ -246,13 +295,18 @@
 		});
 		});
 	}
-	var $related_product = $(".related_product");
-	if ($related_product.elExists()) {
-		$related_product.each(function() {
+
+	/**
+	 * Related-product sliders inside a scope.
+	 *
+	 * @param {Element|Document} scope Container to search.
+	 */
+	function related_product_slider(scope) {
+		$(scope).find(".related_product").each(function() {
 		// Each slider reads its own items per view (4 when missing).
 		var slidesPerView = Number(this.getAttribute('data-slidesPerView')) || 4;
 		var controls = ownControls(this);
-		new Swiper(this, {
+		create(this, {
 			slidesPerView: slidesPerView,
 			spaceBetween: 30,
 			navigation: controls.navigation,
@@ -278,5 +332,41 @@
 		});
 		});
 	}
+
+	/**
+	 * Initialise every slider inside a scope that has no Swiper yet; safe to call repeatedly.
+	 *
+	 * @param {Element|Document} scope Container to search.
+	 */
+	function initSliders(scope) {
+		cleanup();
+		double_row_slider(scope);
+		primary_slider(scope);
+		category_slider(scope);
+		related_product_slider(scope);
+		double_row_height(scope);
+	}
+
+	/**
+	 * Elementor (optional): sliders rendered or re-rendered in the editor preview (and widgets Elementor renders
+	 * later on the frontend) are initialised when Elementor reports the element as ready.
+	 */
+	function bindElementor() {
+		var frontend = window.elementorFrontend;
+		if (bindElementor.bound || !frontend || !frontend.hooks || 'function' !== typeof frontend.hooks.addAction) {
+			return;
+		}
+		bindElementor.bound = true;
+		frontend.hooks.addAction('frontend/element_ready/global', function($scope) {
+			var scope = $scope && $scope.jquery ? $scope[0] : $scope;
+			if (scope && scope.nodeType) {
+				initSliders(scope);
+			}
+		});
+	}
+
+	initSliders(document);
+	bindElementor();
+	$(window).on('elementor/frontend/init', bindElementor);
 
 })(jQuery);

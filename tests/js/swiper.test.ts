@@ -55,6 +55,29 @@ interface Created {
 	options: Record<string, any>;
 }
 
+/** Slider element stub. */
+interface Slider {
+	id: string;
+	nodeType: 1;
+	isConnected: boolean;
+	slideHeight?: number;
+	swiper?: unknown;
+	getAttribute: (name: string) => string | null;
+	querySelector: (selector: string) => { id: string } | null;
+}
+
+/** Container rendered later (e.g. an Elementor widget): sliders per selector. */
+interface Scope {
+	nodeType: 1;
+	contents: Record<string, Slider[]>;
+}
+
+/** Options for runFrontend() beyond the page sliders. */
+interface Env {
+	/** `present`: elementorFrontend exists when the script runs; `late`: it appears later (frontend/init event). */
+	elementor?: 'present' | 'late';
+}
+
 /**
  * Execute src/scripts/frontend.js against a jQuery stub and a recording Swiper stub.
  *
@@ -64,74 +87,125 @@ interface Created {
  * @param attrs     Extra attributes per selector and element index (they override `perView` for that element).
  * @param slideHeights Height of the first slide per selector and element index (no slide when missing).
  * @param controls  Own arrows/dots per selector and element index (both present when missing).
- * @return Created sliders, animations, heights set per element ID, window event handlers and console.log calls.
+ * @param env       Elementor presence.
+ * @return Recorded calls plus helpers to render scopes and drive Elementor.
  */
-function runFrontend(counts: Record<string, number>, perView: Record<string, string> = {}, userAgent = 'Mozilla/5.0 Chrome', attrs: Record<string, Array<Record<string, string>>> = {}, slideHeights: Record<string, number[]> = {}, controls: Record<string, Array<{ arrows?: boolean; dots?: boolean }>> = {}): { created: Created[]; animations: unknown[]; heights: Record<string, unknown>; windowEvents: Record<string, () => void>; logs: unknown[][] } {
+function runFrontend(counts: Record<string, number>, perView: Record<string, string> = {}, userAgent = 'Mozilla/5.0 Chrome', attrs: Record<string, Array<Record<string, string>>> = {}, slideHeights: Record<string, number[]> = {}, controls: Record<string, Array<{ arrows?: boolean; dots?: boolean }>> = {}, env: Env = {}) {
 	const created: Created[] = [];
+	const destroyed: string[] = [];
 	const animations: unknown[] = [];
 	const heights: Record<string, unknown> = {};
 	const windowEvents: Record<string, () => void> = {};
 	const logs: unknown[][] = [];
-	const win = {};
-	const elements: Record<string, Array<{ id: string; slideHeight?: number; getAttribute: (name: string) => string | null; querySelector: (selector: string) => { id: string } | null }>> = {};
-	const jq: any = (selector: any) => {
-		if (selector === win) {
-			return {
-				on: (events: string, handler: () => void) => events.split(' ').forEach((event) => (windowEvents[event] = handler)),
+	const elementorActions: Record<string, Array<(...args: unknown[]) => void>> = {};
+	const elementorFrontend = { hooks: { addAction: (name: string, callback: (...args: unknown[]) => void) => (elementorActions[name] = elementorActions[name] || []).push(callback) } };
+	const win: Record<string, unknown> = 'present' === env.elementor ? { elementorFrontend } : {};
+	const doc = { nodeType: 9 };
+	const scopes: Scope[] = [];
+	const elements: Record<string, Slider[]> = {};
+	const makeSlider = (selector: string, i: number, id: string, own: { attrs?: Record<string, string>; slideHeight?: number; arrows?: boolean; dots?: boolean } = {}): Slider => ({
+		id,
+		nodeType: 1,
+		isConnected: true,
+		slideHeight: own.slideHeight,
+		// Only direct-child lookups resolve: the script must never search the page or nested markup.
+		querySelector: (query: string) => {
+			const has = { arrows: true, dots: true, ...((controls[selector] || [])[i] || {}), ...('arrows' in own ? { arrows: own.arrows } : {}), ...('dots' in own ? { dots: own.dots } : {}) };
+			const names: Record<string, [boolean, string]> = {
+				':scope > .swiper-arrow.next': [has.arrows, 'next'],
+				':scope > .swiper-arrow.prev': [has.arrows, 'prev'],
+				':scope > .swiper-pagination': [has.dots, 'dots'],
 			};
+			const hit = names[query];
+			return hit && hit[0] ? { id: `${id}>${hit[1]}` } : null;
+		},
+		getAttribute: (name: string) => {
+			const values = { ...((attrs[selector] || [])[i] || {}), ...(own.attrs || {}) };
+			if (name in values) {
+				return values[name];
+			}
+			return name === 'data-slidesPerView' && selector in perView ? perView[selector] : null;
+		},
+	});
+	const wrap = (list: any[]): any => ({
+		length: list.length,
+		jquery: '3.7.1',
+		0: list[0],
+		elExists: () => list.length > 0,
+		each: (callback: (this: unknown, i: number) => void) => list.forEach((element, i) => callback.call(element, i)),
+		get: () => list,
+		on: () => undefined,
+		find: (child: string) => {
+			if (child === '.swiper-slide') {
+				return { outerHeight: () => (list.length ? list[0].slideHeight : undefined) };
+			}
+			return wrap(
+				list.flatMap((node) => {
+					if (node === doc) {
+						return [...(elements[child] || []), ...scopes.flatMap((scope) => (scope.contents[child] || []).filter((el) => el.isConnected))];
+					}
+					return node.contents ? node.contents[child] || [] : [];
+				})
+			);
+		},
+		outerHeight: () => 100,
+		height: (value: unknown) => list.forEach((element) => (heights[element.id] = value)),
+	});
+	const jq: any = (target: any) => {
+		if (target === win) {
+			return { on: (events: string, handler: () => void) => events.split(' ').forEach((event) => (windowEvents[event] = handler)) };
 		}
-		const list = typeof selector === 'string' ? elements[selector] || [] : selector && selector.id ? [selector] : [];
-		return {
-			length: list.length,
-			elExists: () => list.length > 0,
-			attr: (name: string) => (name === 'data-slidesPerView' && list.length ? perView[selector] : undefined),
-			each: (callback: (this: unknown, i: number) => void) => list.forEach((element, i) => callback.call(element, i)),
-			get: () => list,
-			on: () => undefined,
-			find: (child: string) => ({ outerHeight: () => (child === '.swiper-slide' && list.length ? list[0].slideHeight : undefined) }),
-			outerHeight: () => 100,
-			height: (value: unknown) => list.forEach((element) => (heights[element.id] = value)),
-		};
+		return wrap(typeof target === 'string' ? elements[target] || [] : target ? [target] : []);
 	};
 	jq.fn = {};
 	Object.entries(counts).forEach(([selector, n]) => {
-		elements[selector] = Array.from({ length: n }, (_, i) => ({
-			id: `${selector}#${i}`,
-			slideHeight: (slideHeights[selector] || [])[i],
-			// Only direct-child lookups resolve: the script must never search the page or nested markup.
-			querySelector: (query: string) => {
-				const own = { arrows: true, dots: true, ...((controls[selector] || [])[i] || {}) };
-				const names: Record<string, [boolean, string]> = {
-					':scope > .swiper-arrow.next': [own.arrows, 'next'],
-					':scope > .swiper-arrow.prev': [own.arrows, 'prev'],
-					':scope > .swiper-pagination': [own.dots, 'dots'],
-				};
-				const hit = names[query];
-				return hit && hit[0] ? { id: `${selector}#${i}>${hit[1]}` } : null;
-			},
-			getAttribute: (name: string) => {
-				const own = (attrs[selector] || [])[i] || {};
-				if (name in own) {
-					return own[name];
-				}
-				return name === 'data-slidesPerView' && selector in perView ? perView[selector] : null;
-			},
-		}));
+		elements[selector] = Array.from({ length: n }, (_, i) => makeSlider(selector, i, `${selector}#${i}`, { slideHeight: (slideHeights[selector] || [])[i] }));
 	});
 	const context = createContext({
 		jQuery: jq,
 		window: win,
+		document: doc,
 		navigator: { userAgent },
 		console: { log: (...args: unknown[]) => logs.push(args) },
-		Swiper: function Swiper(this: unknown, el: unknown, options: Record<string, any>) {
+		Swiper: function Swiper(this: any, el: Slider, options: Record<string, any>) {
 			created.push({ el, options });
+			el.swiper = this;
+			this.destroy = () => destroyed.push(el.id);
 		},
 		SwiperAnimation: function SwiperAnimation() {
 			return { init: (swiper: unknown) => ({ animate: () => animations.push(swiper) }) };
 		},
 	});
 	runInContext(read('src/scripts/frontend.js'), context);
-	return { created, animations, heights, windowEvents, logs };
+	return {
+		created,
+		destroyed,
+		animations,
+		heights,
+		windowEvents,
+		logs,
+		elementorActions,
+		/** Add a container with new sliders to the page (not initialised until something asks). */
+		render: (name: string, sliders: Record<string, Array<{ attrs?: Record<string, string>; slideHeight?: number; arrows?: boolean; dots?: boolean }>>): Scope => {
+			const scope: Scope = { nodeType: 1, contents: {} };
+			Object.entries(sliders).forEach(([selector, list]) => {
+				scope.contents[selector] = list.map((own, i) => makeSlider(selector, i, `${name}${selector}#${i}`, own));
+			});
+			scopes.push(scope);
+			return scope;
+		},
+		/** Remove a rendered container (Elementor replacing a widget's markup). */
+		remove: (scope: Scope) => Object.values(scope.contents).forEach((list) => list.forEach((el) => (el.isConnected = false))),
+		/** Elementor appears after the script ran and fires its init event on window. */
+		elementorInit: () => {
+			win.elementorFrontend = elementorFrontend;
+			if (windowEvents['elementor/frontend/init']) {
+				windowEvents['elementor/frontend/init']();
+			}
+		},
+		/** Elementor runReadyTrigger(): every element_ready/global callback with the jQuery-wrapped scope. */
+		elementReady: (scope: Scope) => (elementorActions['frontend/element_ready/global'] || []).forEach((callback) => callback(jq(scope), jq)),
+	};
 }
 
 test('one Swiper per element: elements, never arrays (Swiper 12 cannot take a jQuery .get() array)', () => {
@@ -180,7 +254,7 @@ test('category sliders: each slider uses its own items per view (not the first s
 
 test('double-row sliders: each one is sized from its own slides on load and resize', () => {
 	const run = runFrontend({ '.category_slider_2': 3 }, { '.category_slider_2': '4' }, undefined, {}, { '.category_slider_2': [100, 250] });
-	assert.deepEqual(Object.keys(run.windowEvents).sort(), ['load', 'resize']);
+	assert.deepEqual(Object.keys(run.windowEvents).sort(), ['elementor/frontend/init', 'load', 'resize']);
 	run.windowEvents.load();
 	assert.deepEqual(run.heights, { '.category_slider_2#0': 230, '.category_slider_2#1': 530 }, 'slider without slides is left alone');
 	run.heights['.category_slider_2#0'] = 0;
@@ -253,6 +327,89 @@ test('controls isolation keeps the other slider options and does not share optio
 	});
 	const src = read('src/scripts/frontend.js').replace(/\/\/.*$/gm, '');
 	assert.doesNotMatch(src, /(nextEl|prevEl|el)\s*:\s*['"]/, 'no string selectors for controls');
+});
+
+test('normal frontend without Elementor: every page slider initialised once at load, no Elementor needed', () => {
+	const run = runFrontend({ '.primary_slider': 1, '.category_slider_1': 1, '.category_slider_2': 1, '.related_product': 1 });
+	assert.equal(run.created.length, 4);
+	assert.deepEqual(run.elementorActions, {}, 'no Elementor hooks registered');
+	run.windowEvents['elementor/frontend/init']();
+	assert.deepEqual(run.elementorActions, {}, 'init event without elementorFrontend is ignored');
+	run.windowEvents.load();
+	run.windowEvents.resize();
+	assert.equal(run.created.length, 4, 'load and resize never re-initialise');
+});
+
+test('Elementor already loaded: element_ready/global initialises only the newly rendered sliders, each once', () => {
+	const run = runFrontend({ '.primary_slider': 1 }, {}, undefined, {}, {}, {}, { elementor: 'present' });
+	assert.equal(run.created.length, 1, 'page slider at load');
+	assert.equal(run.elementorActions['frontend/element_ready/global'].length, 1, 'one handler');
+	const widget = run.render('w1', { '.category_slider_1': [{ attrs: { 'data-slidesPerView': '3' } }], '.related_product': [{ attrs: { 'data-slidesPerView': '5' } }] });
+	run.elementReady(widget);
+	assert.deepEqual(run.created.map((item) => (item.el as Slider).id), ['.primary_slider#0', 'w1.category_slider_1#0', 'w1.related_product#0']);
+	assert.equal(run.created[1].options.slidesPerView, 3, 'configuration preserved');
+	assert.equal(run.created[2].options.slidesPerView, 5);
+	run.elementReady(widget);
+	run.elementReady(widget);
+	run.windowEvents['elementor/frontend/init']();
+	run.elementReady(widget);
+	assert.equal(run.created.length, 3, 'repeated element_ready and init never duplicate instances');
+	assert.equal(run.elementorActions['frontend/element_ready/global'].length, 1, 'handler bound once');
+});
+
+test('Elementor loaded after the script: binds on elementor/frontend/init, then initialises rendered widgets', () => {
+	const run = runFrontend({}, {}, undefined, {}, {}, {}, { elementor: 'late' });
+	assert.deepEqual(run.elementorActions, {});
+	run.elementorInit();
+	run.elementorInit();
+	assert.equal(run.elementorActions['frontend/element_ready/global'].length, 1, 'bound once');
+	const widget = run.render('w', { '.category_slider_2': [{ slideHeight: 120 }] });
+	run.elementReady(widget);
+	assert.equal(run.created.length, 1);
+	assert.deepEqual(plain(run.created[0].options.grid), { rows: 2, fill: 'column' });
+	assert.equal(run.heights['w.category_slider_2#0'], 270, 'double-row height computed for the new slider');
+});
+
+test('Elementor re-render: obsolete instances are destroyed, the replacement gets exactly one new Swiper', () => {
+	const run = runFrontend({}, {}, undefined, {}, {}, {}, { elementor: 'present' });
+	const first = run.render('v1', { '.primary_slider': [{}] });
+	run.elementReady(first);
+	run.remove(first);
+	const second = run.render('v2', { '.primary_slider': [{ dots: false }] });
+	run.elementReady(second);
+	assert.deepEqual(run.destroyed, ['v1.primary_slider#0'], 'removed slider destroyed');
+	assert.deepEqual(run.created.map((item) => (item.el as Slider).id), ['v1.primary_slider#0', 'v2.primary_slider#0']);
+	assert.equal(run.created[1].options.pagination, false, 'new settings applied');
+	run.elementReady(second);
+	assert.deepEqual(run.destroyed, ['v1.primary_slider#0'], 'nothing destroyed twice');
+});
+
+test('Elementor: several sliders in one page and widget keep their own controls and options', () => {
+	const run = runFrontend({}, {}, undefined, {}, {}, {}, { elementor: 'present' });
+	const a = run.render('a', { '.primary_slider': [{ arrows: false }], '.category_slider_1': [{ attrs: { 'data-slidesPerView': '2' } }, { dots: false, attrs: { 'data-slidesPerView': '6' } }] });
+	const b = run.render('b', { '.category_slider_2': [{ arrows: false }], '.related_product': [{}] });
+	run.elementReady(a);
+	run.elementReady(b);
+	const byId = Object.fromEntries(run.created.map((item) => [(item.el as Slider).id, item.options]));
+	assert.equal(Object.keys(byId).length, 5);
+	assert.equal(byId['a.primary_slider#0'].navigation, false);
+	assert.deepEqual(plain(byId['a.primary_slider#0'].pagination), { el: { id: 'a.primary_slider#0>dots' }, clickable: true });
+	assert.equal(byId['a.category_slider_1#0'].slidesPerView, 2);
+	assert.equal(byId['a.category_slider_1#1'].slidesPerView, 6);
+	assert.equal(byId['a.category_slider_1#1'].pagination, false);
+	assert.deepEqual(plain(byId['a.category_slider_1#1'].navigation), { nextEl: { id: 'a.category_slider_1#1>next' }, prevEl: { id: 'a.category_slider_1#1>prev' } });
+	assert.equal(byId['b.category_slider_2#0'].navigation, false);
+	assert.deepEqual(plain(byId['b.related_product#0'].navigation), { nextEl: { id: 'b.related_product#0>next' }, prevEl: { id: 'b.related_product#0>prev' } });
+	run.elementReady(a);
+	assert.equal(run.created.length, 5, 'scope re-run does not touch other widgets or duplicate');
+});
+
+test('a slider initialised by another script (el.swiper already set) is left alone', () => {
+	const run = runFrontend({}, {}, undefined, {}, {}, {}, { elementor: 'present' });
+	const widget = run.render('x', { '.primary_slider': [{}] });
+	widget.contents['.primary_slider'][0].swiper = { existing: true };
+	run.elementReady(widget);
+	assert.equal(run.created.length, 0);
 });
 
 test('primary slider: loop, speed, autoplay keeps Swiper 6 behaviour, effect per browser', () => {

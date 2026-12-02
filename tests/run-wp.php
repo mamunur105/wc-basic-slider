@@ -31,6 +31,7 @@ require __DIR__ . '/Wp/Contract_Test.php';
 require __DIR__ . '/Wp/Editor_Test.php';
 require __DIR__ . '/Wp/Vite_Assets_Test.php';
 require __DIR__ . '/Wp/Dependencies_Test.php';
+require __DIR__ . '/Wp/Elementor_Test.php';
 if ( file_exists( __DIR__ . '/Wp/Consumers_Test.php' ) ) {
 	require __DIR__ . '/Wp/Consumers_Test.php';
 }
@@ -55,6 +56,7 @@ $bsfw_cases = array(
 	new \BSFW\Slider\Tests\Wp\Editor_Test(),
 	new \BSFW\Slider\Tests\Wp\Vite_Assets_Test(),
 	new \BSFW\Slider\Tests\Wp\Dependencies_Test(),
+	new \BSFW\Slider\Tests\Wp\Elementor_Test(),
 );
 if ( class_exists( '\BSFW\Slider\Tests\Wp\Consumers_Test' ) ) {
 	$bsfw_cases[] = new \BSFW\Slider\Tests\Wp\Consumers_Test();

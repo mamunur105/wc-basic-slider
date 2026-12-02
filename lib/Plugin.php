@@ -137,6 +137,7 @@ class Plugin {
 		$plugin_frontend = new Frontend( $this );
 		$wc_shortcode    = new Shortcodes();
 		$this->loader->add_action( 'init', $wc_shortcode, 'shortcode_list' );
+		$this->loader->add_action( 'elementor/preview/enqueue_scripts', $wc_shortcode, 'enqueue_preview_assets' );
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_frontend, 'enqueue_styles' );
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_frontend, 'enqueue_scripts' );
 	}

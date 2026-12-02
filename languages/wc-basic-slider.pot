@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T11:50:19+00:00\n"
+"POT-Creation-Date: 2026-12-02T12:16:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wc-basic-slider\n"
@@ -41,7 +41,7 @@ msgstr ""
 
 #: lib/Admin.php:63
 #: lib/Admin/Slider_Editor.php:258
-#: dist/js/slider-editor-AsB0R3uD.js:942
+#: assets/build/js/slider-editor-AsB0R3uD.js:942
 msgid "Settings"
 msgstr ""
 
@@ -562,299 +562,299 @@ msgstr ""
 msgid "%s could not be read; rebuild the plugin assets."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:14
+#: assets/build/js/slider-editor-AsB0R3uD.js:14
 msgid "This field is not recognised and was ignored."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:15
+#: assets/build/js/slider-editor-AsB0R3uD.js:15
 msgid "The value has an invalid type. The saved value was kept."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:16
+#: assets/build/js/slider-editor-AsB0R3uD.js:16
 msgid "The value is not allowed. The saved value was kept."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:17
+#: assets/build/js/slider-editor-AsB0R3uD.js:17
 msgid "Choose one of the listed options. The saved value was kept."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:18
+#: assets/build/js/slider-editor-AsB0R3uD.js:18
 msgid "The format is not valid. The saved value was kept."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:19
+#: assets/build/js/slider-editor-AsB0R3uD.js:19
 msgid "The text contains invalid characters. The saved value was kept."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:20
+#: assets/build/js/slider-editor-AsB0R3uD.js:20
 msgid "The selected file is not an existing image. The saved image was kept."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:21
+#: assets/build/js/slider-editor-AsB0R3uD.js:21
 msgid "You are not allowed to use this image. The saved image was kept."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:22
+#: assets/build/js/slider-editor-AsB0R3uD.js:22
 msgid "A row could not be read. This list was not saved."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:23
+#: assets/build/js/slider-editor-AsB0R3uD.js:23
 msgid "A row refers to an item that no longer exists. This list was not saved."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:24
+#: assets/build/js/slider-editor-AsB0R3uD.js:24
 msgid "The same saved row was submitted twice. This list was not saved."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:25
-#: dist/js/slider-editor-AsB0R3uD.js:26
+#: assets/build/js/slider-editor-AsB0R3uD.js:25
+#: assets/build/js/slider-editor-AsB0R3uD.js:26
 msgid "The list could not be verified. This list was not saved."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:27
+#: assets/build/js/slider-editor-AsB0R3uD.js:27
 msgid "This list was changed elsewhere (another tab or user) after you opened it. Your changes to it were not saved; the current version is shown."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:28
+#: assets/build/js/slider-editor-AsB0R3uD.js:28
 msgid "This value cannot be stored. The saved value was kept."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:29
+#: assets/build/js/slider-editor-AsB0R3uD.js:29
 msgid "The submitted settings could not be read."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:30
+#: assets/build/js/slider-editor-AsB0R3uD.js:30
 msgid "Saving failed while removing old values. This field may not be saved."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:31
+#: assets/build/js/slider-editor-AsB0R3uD.js:31
 msgid "Saving failed while writing values. This field may be incomplete."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:32
+#: assets/build/js/slider-editor-AsB0R3uD.js:32
 msgid "The saved values could not be verified. This field may be incomplete."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:33
+#: assets/build/js/slider-editor-AsB0R3uD.js:33
 msgid "Not saved because an earlier field failed."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:34
+#: assets/build/js/slider-editor-AsB0R3uD.js:34
 msgid "The settings were submitted twice by two editors. Nothing was saved."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:35
+#: assets/build/js/slider-editor-AsB0R3uD.js:35
 msgid "The slider could not be found. Nothing was saved."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:36
+#: assets/build/js/slider-editor-AsB0R3uD.js:36
 msgid "Autosaves do not save slider settings."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:37
+#: assets/build/js/slider-editor-AsB0R3uD.js:37
 msgid "Revisions do not save slider settings."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:38
+#: assets/build/js/slider-editor-AsB0R3uD.js:38
 msgid "This is not a slider. Nothing was saved."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:39
+#: assets/build/js/slider-editor-AsB0R3uD.js:39
 msgid "The form belongs to another slider. Nothing was saved."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:40
+#: assets/build/js/slider-editor-AsB0R3uD.js:40
 msgid "Your session expired. Nothing was saved."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:41
+#: assets/build/js/slider-editor-AsB0R3uD.js:41
 msgid "You are not allowed to edit this slider. Nothing was saved."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:42
+#: assets/build/js/slider-editor-AsB0R3uD.js:42
 msgid "The submitted settings could not be read. Nothing was saved."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:43
+#: assets/build/js/slider-editor-AsB0R3uD.js:43
 msgid "The editor is out of date. Reload the page. Nothing was saved."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:44
+#: assets/build/js/slider-editor-AsB0R3uD.js:44
 msgid "The value could not be saved."
 msgstr ""
 
 #. translators: %s: attachment ID. @preserve
-#: dist/js/slider-editor-AsB0R3uD.js:362
+#: assets/build/js/slider-editor-AsB0R3uD.js:362
 #, js-format
 msgid "Image #%s (you cannot preview this image)."
 msgstr ""
 
 #. translators: %s: attachment ID. @preserve
-#: dist/js/slider-editor-AsB0R3uD.js:364
+#: assets/build/js/slider-editor-AsB0R3uD.js:364
 #, js-format
 msgid "Image #%s no longer exists. It is kept until you remove or replace it."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:371
+#: assets/build/js/slider-editor-AsB0R3uD.js:371
 msgid "Use this image"
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:413
+#: assets/build/js/slider-editor-AsB0R3uD.js:413
 msgid "Replace image"
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:413
+#: assets/build/js/slider-editor-AsB0R3uD.js:413
 msgid "Select image"
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:413
+#: assets/build/js/slider-editor-AsB0R3uD.js:413
 msgid "The media library is not available."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:418
+#: assets/build/js/slider-editor-AsB0R3uD.js:418
 msgid "Remove image"
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:454
+#: assets/build/js/slider-editor-AsB0R3uD.js:454
 msgid "Error:"
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:465
+#: assets/build/js/slider-editor-AsB0R3uD.js:465
 msgid "This format will be rejected when saving; the saved value would be kept."
 msgstr ""
 
 #. translators: %s: slug of a product category that is no longer available. @preserve
-#: dist/js/slider-editor-AsB0R3uD.js:528
+#: assets/build/js/slider-editor-AsB0R3uD.js:528
 #, js-format
 msgid "%s (unavailable)"
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:541
+#: assets/build/js/slider-editor-AsB0R3uD.js:541
 msgid "This category is currently unavailable (deleted or without products). It is kept until you choose another one."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:588
-#: dist/js/slider-editor-AsB0R3uD.js:739
+#: assets/build/js/slider-editor-AsB0R3uD.js:588
+#: assets/build/js/slider-editor-AsB0R3uD.js:739
 msgid "Row"
 msgstr ""
 
 #. translators: %s: type of row to add, e.g. "Slide". @preserve
-#: dist/js/slider-editor-AsB0R3uD.js:593
+#: assets/build/js/slider-editor-AsB0R3uD.js:593
 #, js-format
 msgid "Add %s"
 msgstr ""
 
 #. translators: %d: number of rows in a repeater. @preserve
-#: dist/js/slider-editor-AsB0R3uD.js:595
+#: assets/build/js/slider-editor-AsB0R3uD.js:595
 #, js-format
 msgid "%d item"
 msgid_plural "%d items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:603
+#: assets/build/js/slider-editor-AsB0R3uD.js:603
 msgid "No items yet."
 msgstr ""
 
 #. translators: %s: row title, e.g. "Slide 2". @preserve
-#: dist/js/slider-editor-AsB0R3uD.js:606
+#: assets/build/js/slider-editor-AsB0R3uD.js:606
 #, js-format
 msgid "Move %s up"
 msgstr ""
 
 #. translators: %s: row title, e.g. "Slide 2". @preserve
-#: dist/js/slider-editor-AsB0R3uD.js:608
+#: assets/build/js/slider-editor-AsB0R3uD.js:608
 #, js-format
 msgid "Move %s down"
 msgstr ""
 
 #. translators: %s: row title, e.g. "Layer 2". @preserve
-#: dist/js/slider-editor-AsB0R3uD.js:610
+#: assets/build/js/slider-editor-AsB0R3uD.js:610
 #, js-format
 msgid "Move %s to"
 msgstr ""
 
 #. translators: %s: row title, e.g. "Slide 2". @preserve
-#: dist/js/slider-editor-AsB0R3uD.js:612
+#: assets/build/js/slider-editor-AsB0R3uD.js:612
 #, js-format
 msgid "Remove %s"
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:632
+#: assets/build/js/slider-editor-AsB0R3uD.js:632
 msgid "new"
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:657
-#: dist/js/slider-editor-AsB0R3uD.js:661
+#: assets/build/js/slider-editor-AsB0R3uD.js:657
+#: assets/build/js/slider-editor-AsB0R3uD.js:661
 msgid "Duplicate"
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:667
+#: assets/build/js/slider-editor-AsB0R3uD.js:667
 msgid "Move to…"
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:752
+#: assets/build/js/slider-editor-AsB0R3uD.js:752
 msgid "Slider settings saved."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:757
+#: assets/build/js/slider-editor-AsB0R3uD.js:757
 msgid "Slider settings were partly saved."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:758
+#: assets/build/js/slider-editor-AsB0R3uD.js:758
 msgid "The settings below were not saved; their previous values were kept."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:762
+#: assets/build/js/slider-editor-AsB0R3uD.js:762
 msgid "Slider settings were not saved."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:763
+#: assets/build/js/slider-editor-AsB0R3uD.js:763
 msgid "Nothing in the slider settings was changed."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:767
+#: assets/build/js/slider-editor-AsB0R3uD.js:767
 msgid "Saving slider settings failed part-way."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:768
+#: assets/build/js/slider-editor-AsB0R3uD.js:768
 msgid "Some changes may have been saved and others not. Reload the editor and review the settings before saving again."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:772
+#: assets/build/js/slider-editor-AsB0R3uD.js:772
 msgid "The last save did not complete."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:773
+#: assets/build/js/slider-editor-AsB0R3uD.js:773
 msgid "It is unknown which slider settings were saved. Reload the editor and review the settings before saving again."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:777
+#: assets/build/js/slider-editor-AsB0R3uD.js:777
 msgid "The result of the last save is unknown."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:778
+#: assets/build/js/slider-editor-AsB0R3uD.js:778
 msgid "It may already have been shown or may have expired. The settings below are what is currently stored."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:799
+#: assets/build/js/slider-editor-AsB0R3uD.js:799
 msgid "The “Post updated” message above refers to the post itself, not to these settings."
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:803
+#: assets/build/js/slider-editor-AsB0R3uD.js:803
 msgid "Reload editor"
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:942
+#: assets/build/js/slider-editor-AsB0R3uD.js:942
 msgid "Slider"
 msgstr ""
 
-#: dist/js/slider-editor-AsB0R3uD.js:946
+#: assets/build/js/slider-editor-AsB0R3uD.js:946
 msgid "Slider settings"
 msgstr ""
 
 #. translators: %d: number of fields with errors on this tab. @preserve
-#: dist/js/slider-editor-AsB0R3uD.js:950
+#: assets/build/js/slider-editor-AsB0R3uD.js:950
 #, js-format
 msgid "%d error"
 msgid_plural "%d errors"

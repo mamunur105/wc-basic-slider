@@ -84,6 +84,19 @@ class Shortcodes {
 		wp_enqueue_style( 'bs-frontend-style' );
 	}
 	/**
+	 * `elementor/preview/enqueue_scripts` callback: load the slider assets in the Elementor editor preview.
+	 *
+	 * Widgets added or edited there are rendered over AJAX, where enqueueing from the shortcode prints nothing,
+	 * so a page without a slider at load time would never get Swiper or the initialisation script. The hook only
+	 * fires inside Elementor's preview; without Elementor it is never called.
+	 *
+	 * @return void
+	 */
+	public function enqueue_preview_assets() {
+		$this->enqueue_assets();
+	}
+
+	/**
 	 * SHortcode Function Registered here
 	 *
 	 * @return void
