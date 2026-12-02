@@ -1,8 +1,10 @@
 /**
  * Distribution builder (run after `vite build` and `make-pot`).
  *
+ * The compiled assets live in assets/build/ (Vite output); dist/ is only the packaging area and is emptied first.
  * NODE_ENV=package: copy the distributable files into dist/wc-basic-slider/.
- * NODE_ENV=zip:     the same, then dist/wc-basic-slider.<version>.zip (the folder is removed afterwards).
+ * NODE_ENV=zip:     the same, then dist/wc-basic-slider.<version>.zip; the staging folder is removed, so the ZIP
+ *                   is the only file left in dist/.
  */
 const fs = require('fs-extra');
 const path = require('path');
@@ -14,19 +16,16 @@ const distDir = path.join(root, 'dist');
 const target = path.join(distDir, slug);
 
 // Shipped files and folders; everything else (src, tests, node_modules, configs, lockfiles) stays out.
-const includes = ['assets', 'dist', 'languages', 'lib', 'templates', 'vendor', 'basic-slider.php', 'index.php', 'LICENSE.txt', 'readme.txt', 'uninstall.php'];
+const includes = ['assets', 'languages', 'lib', 'templates', 'vendor', 'basic-slider.php', 'index.php', 'LICENSE.txt', 'readme.txt', 'uninstall.php'];
 
 /**
- * Whether a path may be copied: no source maps, and never the package output itself.
+ * Whether a path may be copied: no source maps.
  *
  * @param {string} source Absolute source path.
  * @return {boolean} Whether to copy it.
  */
 function shouldCopy(source) {
-	if (source.endsWith('.map')) {
-		return false;
-	}
-	return !(source === target || source.startsWith(target + path.sep) || /^wc-basic-slider\..*\.zip$/.test(path.basename(source)));
+	return !source.endsWith('.map');
 }
 
 /**
@@ -43,27 +42,20 @@ function pluginVersion() {
 }
 
 /**
- * Copy the distributable files into dist/wc-basic-slider/.
+ * Empty dist/, then copy the distributable files into dist/wc-basic-slider/.
  */
 function copyPackage() {
-	if (!fs.existsSync(path.join(distDir, '.vite', 'manifest.json'))) {
-		throw new Error('dist/.vite/manifest.json is missing: run "bun run build" first.');
+	if (!fs.existsSync(path.join(root, 'assets', 'build', '.vite', 'manifest.json'))) {
+		throw new Error('assets/build/.vite/manifest.json is missing: run "bun run build" first.');
 	}
-	fs.removeSync(target);
+	fs.emptyDirSync(distDir);
 	fs.ensureDirSync(target);
 	includes.forEach((include) => {
 		const source = path.join(root, include);
 		if (!fs.existsSync(source)) {
 			return;
 		}
-		if ('dist' === include) {
-			// The package itself is written inside dist/, so copy the build output entry by entry.
-			fs.readdirSync(source).map((name) => path.join(source, name)).filter(shouldCopy).forEach((entry) => {
-				fs.copySync(entry, path.join(target, include, path.basename(entry)), { filter: shouldCopy });
-			});
-		} else {
-			fs.copySync(source, path.join(target, include), { filter: shouldCopy });
-		}
+		fs.copySync(source, path.join(target, include), { filter: shouldCopy });
 		console.log(`copied ${include}`);
 	});
 	console.log(`package: ${path.relative(root, target)}`);

@@ -11,7 +11,7 @@
     "watch": "vite build --watch",
     "clean": "rimraf dist",
     "clean:pot": "rimraf languages/wc-basic-slider.pot",
-    "make-pot": "bun run clean:pot && wp i18n make-pot . languages/wc-basic-slider.pot --domain=wc-basic-slider --exclude=node_modules,vendor,src,tests,docs,assets,dist/wc-basic-slider",
+    "make-pot": "bun run clean:pot && wp i18n make-pot . languages/wc-basic-slider.pot --domain=wc-basic-slider --exclude=node_modules,vendor,src,tests,docs,assets/images,assets/scripts,assets/styles,assets/vendors,dist",
     "package": "bun run clean && bun run build && bun run make-pot && cross-env NODE_ENV=package node build.js",
     "zip": "bun run clean && bun run build && bun run make-pot && cross-env NODE_ENV=zip node build.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",

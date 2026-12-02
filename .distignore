@@ -34,7 +34,6 @@ Thumbs.db
 /composer.lock
 
 # Build artefacts that must not ship
-/dist/wc-basic-slider
-/dist/*.zip
+/dist
 *.map
 *.log

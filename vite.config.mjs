@@ -1,8 +1,9 @@
 /**
  * Vite build for the plugin's scripts and styles.
  *
- * - `vite build`: production assets in `dist/` with hashed names and `dist/.vite/manifest.json`, which
- *   BSFW\Slider\Common\Vite_Assets reads to enqueue them (scripts load as ES modules).
+ * - `vite build`: production assets in `assets/build/` with hashed names and `assets/build/.vite/manifest.json`,
+ *   which BSFW\Slider\Common\Vite_Assets reads to enqueue them (scripts load as ES modules). Only `assets/build/`
+ *   is emptied; the rest of `assets/` (images, vendor libraries) is never touched. `dist/` holds only release ZIPs.
  * - `vite`: development server; WordPress loads from it only when `BSFW_VITE_DEV_SERVER` is defined.
  * - `@wordpress/*` imports resolve to the `wp.*` globals WordPress provides (never bundled).
  */
@@ -55,7 +56,7 @@ export default defineConfig(({ mode }) => ({
 		sourcemap: { js: true, css: true },
 	},
 	build: {
-		outDir: 'dist',
+		outDir: 'assets/build',
 		emptyOutDir: true,
 		manifest: true,
 		// JavaScript stays readable: WP-CLI extracts translations only from literal `__()`/`_n()`/`sprintf()`

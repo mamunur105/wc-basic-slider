@@ -33,6 +33,7 @@ dwsync.xml
 # Package management
 node_modules/
 dist
+/assets/build
 # Folders to ignore
 .hg
 .svn

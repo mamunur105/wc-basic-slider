@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Resolves source entries (e.g. `src/scripts/frontend.js`) to the hashed files listed in `dist/.vite/manifest.json`
+ * Resolves source entries (e.g. `src/scripts/frontend.js`) to the hashed files listed in `assets/build/.vite/manifest.json`
  * and registers them under normal WordPress handles. Scripts are loaded as ES modules.
  *
  * When `BSFW_VITE_DEV_SERVER` is defined (e.g. `http://localhost:5173`, development only), entries load from the
@@ -29,7 +29,7 @@ class Vite_Assets {
 	/**
 	 * Build directory, relative to the plugin root.
 	 */
-	const BUILD_DIR = 'dist';
+	const BUILD_DIR = 'assets/build';
 
 	/**
 	 * Manifest path, relative to the build directory.
