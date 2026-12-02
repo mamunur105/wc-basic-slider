@@ -256,8 +256,8 @@ class Slider_Editor {
 						null,
 						$this->images_for(
 							array(
-								'category_slider' => 'Category-slider.jpg',
-								'main_slider'     => 'Promotional-Slider.jpg',
+								'category_slider' => 'slider-type-category.svg',
+								'main_slider'     => 'slider-type-promotional.svg',
 							)
 						)
 					),
@@ -269,8 +269,8 @@ class Slider_Editor {
 						$category,
 						$this->images_for(
 							array(
-								'slider' => 'slider.png',
-								'grid'   => 'grid.png',
+								'slider' => 'layout-carousel.svg',
+								'grid'   => 'layout-grid.svg',
 							)
 						)
 					),
@@ -281,8 +281,8 @@ class Slider_Editor {
 						$category,
 						$this->images_for(
 							array(
-								'below-content'   => 'below-content.png',
-								'overlay-content' => 'overlay-content.png',
+								'below-content'   => 'content-below.svg',
+								'overlay-content' => 'content-overlay.svg',
 							)
 						)
 					),
