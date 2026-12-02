@@ -1,23 +1,40 @@
-/.wordpress-org
+# VCS / CI / editor
 /.git
 /.github
-/node_modules
-/src
-/tests
+/.wordpress-org
+/.claude
 /.vscode
-/.env
-/.env.example
-/.editorconfig
-/.gitattributes
+/.idea
+.DS_Store
+Thumbs.db
 .distignore
 .gitignore
-readme.md
-vite.config.mjs
-build.js
-tsconfig.json
-package.json
-bun.lock
-yarn.lock
+/.gitattributes
+/.editorconfig
+/.env
+/.env.example
+
+# Sources, tests, docs
+/src
+/tests
+/docs
+/README.md
+/readme.md
+
+# Build tooling and dependency manifests
+/node_modules
+/build.js
+/vite.config.mjs
+/tsconfig.json
+/package.json
+/bun.lock
+/yarn.lock
+/package-lock.json
+/composer.json
+/composer.lock
+
+# Build artefacts that must not ship
 /dist/wc-basic-slider
 /dist/*.zip
 *.map
+*.log
