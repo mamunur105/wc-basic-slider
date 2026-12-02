@@ -21,10 +21,7 @@
 			"BSFW\\Slider\\": "lib/"
 		}
 	},
-	"require": {
-		"htmlburger/carbon-fields": "^3.6"
-	},
-  "extra": {
+	"extra": {
     "installer-paths": {
       "./vendor/{$vendor}/{$name}/": ["type:wordpress-plugin"]
     }
