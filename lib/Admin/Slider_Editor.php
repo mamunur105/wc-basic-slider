@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Replaces the Carbon Fields "Slider Settings" meta box with the plugin's own editor.
+ * The plugin's slider settings editor (successor of the former Carbon Fields "Slider Settings" meta box).
  *
  * PHP prepares everything the editor shows (form state with fingerprints, labels, options, image previews and the
  * result of the save that led to this screen) as inert JSON; the editor only submits the `bsfw_slider_payload`
@@ -43,11 +43,6 @@ class Slider_Editor {
 	 * Script handle.
 	 */
 	const SCRIPT_HANDLE = 'bsfw-slider-editor';
-
-	/**
-	 * ID of the Carbon Fields container this editor replaces.
-	 */
-	const CARBON_CONTAINER_ID = 'carbon_fields_container_slider_settings';
 
 	/**
 	 * Accepted request ID form (wp_generate_uuid4()).
@@ -75,25 +70,6 @@ class Slider_Editor {
 	 */
 	public function __construct( $repository = null ) {
 		$this->repository = $repository instanceof Slider_Repository ? $repository : new Slider_Repository();
-	}
-
-	/**
-	 * `carbon_fields_container_is_valid_attach` filter: never attach the Carbon Fields "Slider Settings" container.
-	 *
-	 * Without it, Carbon Fields renders no meta box and outputs no nonce, so it never saves slider meta; the field
-	 * registration itself stays (option capture and compatibility reads).
-	 *
-	 * @param bool   $is_valid  Whether the container would attach.
-	 * @param object $container Carbon Fields container.
-	 *
-	 * @return bool
-	 */
-	public function detach_carbon_container( $is_valid, $container ) {
-		if ( is_object( $container ) && method_exists( $container, 'get_id' ) && self::CARBON_CONTAINER_ID === $container->get_id() ) {
-			return false;
-		}
-
-		return $is_valid;
 	}
 
 	/**

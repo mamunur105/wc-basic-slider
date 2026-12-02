@@ -53,8 +53,8 @@ class Writer_Test extends Test_Case {
 	}
 
 	/**
-	 * Every write case produces exactly the rows Carbon Fields 3.6.9 writes (golden fixtures, plus a live
-	 * carbon_set_post_meta() comparison while Carbon Fields is loaded), and reads back as Carbon Fields read them.
+	 * Every write case produces exactly the rows Carbon Fields 3.6.9 wrote (golden fixtures) and reads back as
+	 * Carbon Fields read them.
 	 *
 	 * @return void
 	 */
@@ -90,13 +90,6 @@ class Writer_Test extends Test_Case {
 			foreach ( $golden[ $label ]['read_after'] as $name => $value ) {
 				$expected = Golden_Codec::unmask_value( array( $name => Golden_Codec::decode( $value ) ), $ids )[ $name ];
 				$this->assert_same( $expected, $repo->get_compat( $ours, $name ), $label . ' ' . $name . ' reads back like Carbon Fields' );
-			}
-			if ( function_exists( 'carbon_set_post_meta' ) ) {
-				$carbon = Fixtures::slider( array() );
-				foreach ( $fields as $name => $value ) {
-					carbon_set_post_meta( $carbon, $name, Fixtures::carbon_value( $name, $value ) );
-				}
-				$this->assert_same( $rows, Fixtures::meta( $carbon ), $label . ' live Carbon Fields matches golden' );
 			}
 		}
 		$empty = Fixtures::slider( array() );

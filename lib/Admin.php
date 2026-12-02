@@ -148,14 +148,4 @@ class Admin {
 			]
 		);
 	}
-	/**
-	 * Carbon field metabox and settings page
-	 *
-	 * @return void
-	 */
-	public function boot() {
-		if ( class_exists( '\Carbon_Fields\Carbon_Fields' ) ) {
-			\Carbon_Fields\Carbon_Fields::boot();
-		}
-	}
 }

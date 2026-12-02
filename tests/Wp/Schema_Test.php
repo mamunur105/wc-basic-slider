@@ -1,6 +1,6 @@
 <?php
 /**
- * Schema tests, including a drift guard against the Carbon Fields 3.6.9 container (golden fixture, and live while loaded).
+ * Schema tests, including a drift guard against the Carbon Fields 3.6.9 container (golden fixture).
  *
  * @package bsfw_Plugin
  * @subpackage bsfw_Plugin/tests
@@ -39,8 +39,8 @@ class Schema_Test extends Test_Case {
 
 	/**
 	 * Every field the Carbon Fields 3.6.9 container registered (golden fixture) is described with the same type,
-	 * option keys, children and default; while Carbon Fields is loaded, the live registration too. Labels are
-	 * kept in the fixture for reference only: the schema stores keys, the editor owns its labels.
+	 * option keys, children and default. Labels are kept in the fixture for reference only: the schema stores
+	 * keys, the editor owns its labels.
 	 *
 	 * @return void
 	 */
@@ -51,7 +51,7 @@ class Schema_Test extends Test_Case {
 			$this->assert_true( false, $e->getMessage() );
 			return;
 		}
-		$this->assert_true( function_exists( 'WC' ), 'WooCommerce active (golden image size options include its sizes)' );
+		$this->assert_true( function_exists( 'WC' ), 'WooCommerce active (golden fixtures were captured with WooCommerce)' );
 		$extra = isset( $golden['@container_extra_fields']['fields'] ) ? $golden['@container_extra_fields']['fields'] : null;
 		unset( $golden['@container_extra_fields'] );
 		$this->assert_same( self::NON_DATA_FIELDS, $extra, 'container fields outside the schema hold no data' );
@@ -62,9 +62,6 @@ class Schema_Test extends Test_Case {
 		$this->assert_same( $names, $keys, 'golden root fields' );
 		foreach ( Slider_Schema::fields() as $name => $definition ) {
 			$this->compare_golden( $name, $definition, isset( $golden[ $name ] ) ? $golden[ $name ] : array( 'registered' => false ) );
-			if ( class_exists( '\Carbon_Fields\Helper\Helper' ) ) {
-				$this->compare( $name, $definition, \Carbon_Fields\Helper\Helper::get_field( 'post_meta', '', $name ) );
-			}
 		}
 	}
 
@@ -103,40 +100,6 @@ class Schema_Test extends Test_Case {
 		}
 		$default = isset( $definition['default'] ) ? $definition['default'] : '';
 		$this->assert_same( $default, (string) Golden_Codec::decode( $golden['default'] ), $path . ' default (golden)' );
-	}
-
-	/**
-	 * Compare one schema definition with a Carbon Fields field (recursing into repeaters).
-	 *
-	 * @param string $path       Field path for labels.
-	 * @param array  $definition Schema definition.
-	 * @param object $field      Carbon Fields field.
-	 *
-	 * @return void
-	 */
-	private function compare( $path, array $definition, $field ) {
-		$this->assert_true( null !== $field, $path . ' registered' );
-		if ( null === $field ) {
-			return;
-		}
-		$this->assert_same( $definition['type'], isset( self::TYPES[ $field->get_type() ] ) ? self::TYPES[ $field->get_type() ] : $field->get_type(), $path . ' type' );
-
-		if ( Slider_Schema::TYPE_SELECT === $definition['type'] ) {
-			$this->assert_same( array_keys( $field->get_options() ), array_keys( Slider_Schema::options( $definition['options'] ) ), $path . ' options' );
-		}
-		if ( Slider_Schema::TYPE_COMPLEX === $definition['type'] ) {
-			$children = array();
-			foreach ( $field->get_group_by_name( Slider_Schema::GROUP_NAME )->get_fields() as $child ) {
-				$children[ $child->get_base_name() ] = $child;
-			}
-			$this->assert_same( array_keys( $definition['fields'] ), array_keys( $children ), $path . ' children' );
-			foreach ( $definition['fields'] as $child_name => $child_definition ) {
-				$this->compare( $path . '.' . $child_name, $child_definition, isset( $children[ $child_name ] ) ? $children[ $child_name ] : null );
-			}
-			return;
-		}
-		$default = isset( $definition['default'] ) ? $definition['default'] : '';
-		$this->assert_same( $default, (string) $field->get_default_value(), $path . ' default' );
 	}
 
 	/**

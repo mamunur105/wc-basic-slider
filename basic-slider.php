@@ -36,8 +36,6 @@ define( 'BSFW_PLUGIN_FILE', __FILE__ );
 
 define( 'BSFW_URL', plugins_url( '', BSFW_PLUGIN_FILE ) );
 
-define( 'Carbon_Fields\URL', BSFW_URL . '/vendor/htmlburger/carbon-fields/' );
-
 define( 'BSFW_ASSETS', BSFW_URL . '/assets' );
 
 define( 'BSFW_BASENAME', plugin_basename( __FILE__ ) );

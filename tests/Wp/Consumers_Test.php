@@ -13,29 +13,9 @@ use BSFW\Slider\Admin\Metabox;
 use BSFW\Slider\Tests\Test_Case;
 
 /**
- * Consumers read through the repository (no Carbon Fields datastore reads) and keep their output.
+ * Consumers read through the repository (no Carbon Fields getters) and keep their output.
  */
 class Consumers_Test extends Test_Case {
-
-	/**
-	 * Number of Carbon Fields datastore loads observed.
-	 *
-	 * @var int
-	 */
-	private $carbon_loads = 0;
-
-	/**
-	 * Count Carbon Fields datastore loads (filter callback; returns the rows unchanged).
-	 *
-	 * @param array $rows Storage rows.
-	 *
-	 * @return array
-	 */
-	public function count_carbon_load( $rows ) {
-		++$this->carbon_loads;
-
-		return $rows;
-	}
 
 	/**
 	 * A category slider with available and unavailable rows.
@@ -83,23 +63,19 @@ class Consumers_Test extends Test_Case {
 	}
 
 	/**
-	 * Shortcodes render from the repository without any Carbon Fields read.
+	 * Shortcodes render from the repository.
 	 *
 	 * @return void
 	 */
-	public function test_shortcodes_without_carbon_reads() {
+	public function test_shortcodes_render() {
 		$cat  = $this->category_slider();
 		$main = $this->main_slider();
 		wp_publish_post( $cat );
 		wp_publish_post( $main );
 
-		add_filter( 'carbon_fields_datastore_storage_array', array( $this, 'count_carbon_load' ) );
-		$this->carbon_loads = 0;
-		$cat_html           = do_shortcode( '[woocategory_slider slider_id="' . $cat . '"]' );
-		$main_html          = do_shortcode( '[bs_slider slider_id="' . $main . '"]' );
-		remove_filter( 'carbon_fields_datastore_storage_array', array( $this, 'count_carbon_load' ) );
+		$cat_html  = do_shortcode( '[woocategory_slider slider_id="' . $cat . '"]' );
+		$main_html = do_shortcode( '[bs_slider slider_id="' . $main . '"]' );
 
-		$this->assert_same( 0, $this->carbon_loads, 'no Carbon Fields datastore reads while rendering' );
 		$this->assert_same( 1, substr_count( $cat_html, 'class="swiper-slide ' ), 'only the available category renders' );
 		$this->assert_true( false !== strpos( $cat_html, 'category_slider_2' ), 'grid layout class' );
 		$this->assert_true( false !== strpos( $cat_html, 'data-slidesPerView="5"' ), 'per view' );
@@ -127,20 +103,16 @@ class Consumers_Test extends Test_Case {
 		$box    = new Metabox();
 		foreach ( $cases as $label => $case ) {
 			list( $id, $format ) = $case;
-			add_filter( 'carbon_fields_datastore_storage_array', array( $this, 'count_carbon_load' ) );
-			$this->carbon_loads = 0;
 			ob_start();
 			$column->shortocode_column_data( 'shortcode', $id );
 			$column_html = ob_get_clean();
 			ob_start();
 			$box->shortcode_meta_box_callback( get_post( $id ) );
 			$box_html = ob_get_clean();
-			remove_filter( 'carbon_fields_datastore_storage_array', array( $this, 'count_carbon_load' ) );
 
 			$expected = sprintf( $format, $id );
 			$this->assert_true( false !== strpos( $column_html, $expected ), $label . ' column' );
 			$this->assert_true( false !== strpos( $box_html, $expected ), $label . ' side box' );
-			$this->assert_same( 0, $this->carbon_loads, $label . ' no Carbon reads' );
 		}
 	}
 

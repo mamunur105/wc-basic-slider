@@ -1,6 +1,6 @@
 <?php
 /**
- * Parity gate: Slider_Repository versus Carbon Fields 3.6.9 (golden fixtures, plus carbon_get_post_meta() while loaded).
+ * Parity gate: Slider_Repository versus Carbon Fields 3.6.9 (golden fixtures).
  *
  * @package bsfw_Plugin
  * @subpackage bsfw_Plugin/tests
@@ -13,7 +13,7 @@ use BSFW\Slider\Data\Slider_Schema;
 use BSFW\Slider\Tests\Test_Case;
 
 /**
- * Compares complete returned structures (strict ===) for every read case and, optionally, every existing slider post.
+ * Compares complete returned structures (strict ===) for every read case with the golden Carbon Fields values.
  */
 class Parity_Test extends Test_Case {
 
@@ -68,8 +68,8 @@ class Parity_Test extends Test_Case {
 	);
 
 	/**
-	 * Crafted read cases: get_compat() === the Carbon Fields 3.6.9 golden value (and === carbon_get_post_meta()
-	 * while Carbon Fields is loaded); get() differs only by kept unavailable slugs.
+	 * Crafted read cases: get_compat() === the Carbon Fields 3.6.9 golden value; get() differs only by kept
+	 * unavailable slugs.
 	 *
 	 * @return void
 	 */
@@ -93,9 +93,6 @@ class Parity_Test extends Test_Case {
 			$id     = Fixtures::slider( $case[1] );
 			$carbon = Golden_Codec::decode( $golden[ $label ]['carbon'] );
 			$this->assert_same( $this->pairs( $case[1] ), $golden[ $label ]['meta_in'], $label . ' golden rows match the case' );
-			if ( function_exists( 'carbon_get_post_meta' ) ) {
-				$this->assert_same( $carbon, $this->carbon( $id, $case[0] ), $label . ' live Carbon Fields matches golden' );
-			}
 			$compat = $repo->get_compat( $id, $case[0] );
 			if ( in_array( $label, self::MALFORMED_KEYS, true ) ) {
 				$this->assert_same( array(), $carbon, $label . ' Carbon Fields rejects the repeater' );
@@ -174,61 +171,12 @@ class Parity_Test extends Test_Case {
 	}
 
 	/**
-	 * Every existing bs_slider post on this site, all fields (set BSFW_PARITY_ALL=1).
-	 *
-	 * @return void
-	 */
-	public function test_existing_posts() {
-		if ( ! getenv( 'BSFW_PARITY_ALL' ) || ! function_exists( 'carbon_get_post_meta' ) ) {
-			$this->assert_true( true, 'skipped: BSFW_PARITY_ALL not set' );
-			return;
-		}
-		$repo  = new Slider_Repository();
-		$posts = get_posts(
-			array(
-				'post_type'   => 'bs_slider',
-				'post_status' => 'any',
-				'numberposts' => -1,
-				'fields'      => 'ids',
-			)
-		);
-		$total = 0;
-		foreach ( $posts as $id ) {
-			foreach ( array_keys( Slider_Schema::fields() ) as $name ) {
-				$carbon = $this->carbon( $id, $name );
-				$this->assert_same( $carbon, $repo->get_compat( $id, $name ), "post {$id} {$name} compat" );
-				$got = $repo->get( $id, $name );
-				$this->assert_same( $this->expected_preserving( $carbon, $got, $name, "post {$id}" ), $got, "post {$id} {$name} get" );
-				++$total;
-			}
-		}
-		$this->assert_true( $total > 0, 'compared ' . count( $posts ) . ' posts / ' . $total . ' field reads' );
-	}
-
-	/**
-	 * Remove crafted sliders so the existing-posts scan only covers real fixtures.
+	 * Remove the crafted sliders.
 	 *
 	 * @return void
 	 */
 	protected function tear_down() {
 		Fixtures::tear_down();
-	}
-
-	/**
-	 * Carbon Fields value with Carbon's own warnings silenced (they are legacy behaviour, not ours).
-	 *
-	 * @param int    $id   Post ID.
-	 * @param string $name Field name.
-	 *
-	 * @return mixed
-	 */
-	private function carbon( $id, $name ) {
-		$ignored = array();
-		set_error_handler( array( new Warning_Collector( $ignored ), 'collect' ), E_WARNING | E_NOTICE | E_DEPRECATED ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_set_error_handler
-		$value = carbon_get_post_meta( $id, $name );
-		restore_error_handler();
-
-		return $value;
 	}
 
 	/**

@@ -225,18 +225,12 @@ class Editor_Test extends Test_Case {
 	}
 
 	/**
-	 * Carbon Fields "Slider Settings" container is detached; other containers are untouched; the editor box is ours.
+	 * The editor meta box is registered on sliders only.
 	 *
 	 * @return void
 	 */
-	public function test_carbon_fields_detached() {
+	public function test_editor_meta_box() {
 		$editor = new Slider_Editor();
-		$ours   = new Container_Stub( 'carbon_fields_container_slider_settings' );
-		$other  = new Container_Stub( 'carbon_fields_container_theme_options' );
-		$this->assert_same( false, $editor->detach_carbon_container( true, $ours ), 'slider container never attaches' );
-		$this->assert_same( true, $editor->detach_carbon_container( true, $other ), 'other containers unchanged' );
-		$this->assert_same( false, $editor->detach_carbon_container( false, $other ), 'other containers unchanged (false)' );
-		$this->assert_true( false !== has_filter( 'carbon_fields_container_is_valid_attach' ), 'filter registered by the plugin' );
 
 		global $wp_meta_boxes;
 		$saved = $wp_meta_boxes;

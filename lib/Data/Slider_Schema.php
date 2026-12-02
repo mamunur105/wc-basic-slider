@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Describes every stored slider field: type, options, default and repeater structure.
  *
- * Mirrors the field definitions registered in Admin\Metabox (Carbon Fields container "Slider Settings").
+ * Mirrors the field definitions of the former Carbon Fields container "Slider Settings" (golden fixture: tests/fixtures/golden/schema.json).
  * Field names and storage formats are unchanged; unused legacy fields stay readable.
  */
 class Slider_Schema {
@@ -250,12 +250,11 @@ class Slider_Schema {
 	}
 
 	/**
-	 * Capture the site-dependent option lists at the moment the editor fields are registered.
+	 * Capture the site-dependent option lists on `init` (priority 0).
 	 *
-	 * Carbon Fields validates stored values against the options built during `carbon_fields_register_fields`
-	 * (init, priority 0); image sizes or category counts added later in the request are not valid there.
-	 * Capturing at the same moment keeps reads identical. Without a capture, the lists are built on first use
-	 * and reused for the rest of the request.
+	 * Carbon Fields 3.6.9 validated stored values against the options it built at that moment; image sizes or
+	 * category counts added later in the request were not valid there. Capturing at the same moment keeps reads
+	 * identical. Without a capture, the lists are built on first use and reused for the rest of the request.
 	 *
 	 * @return void
 	 */
@@ -277,7 +276,7 @@ class Slider_Schema {
 	/**
 	 * Selectable product categories: `'' => placeholder` followed by every product_cat slug whose count is above zero.
 	 *
-	 * Same rule as the editor's option list (Admin\Metabox::slider_items()).
+	 * Same rule as the former Carbon Fields category option list.
 	 *
 	 * @return array
 	 */
