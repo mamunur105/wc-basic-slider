@@ -35,7 +35,9 @@ $bsfw-ease: 0.15s ease;
 		box-sizing: border-box;
 	}
 
+	// WordPress styles `.inline` as `display: inline`, which splits the notice box around its <p>.
 	.bsfw-result {
+		display: block;
 		margin: 0 0 12px;
 		border-radius: $bsfw-radius-sm;
 		&:focus {
