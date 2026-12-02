@@ -2,7 +2,7 @@
  * Field controls and repeaters, rendered from the layout and the schema.
  */
 import { createElement, Fragment } from '@wordpress/element';
-import { __, sprintf } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { controlId } from '../context';
 import type { EditorContext } from '../context';
 import { duplicateRow, formatMismatch, moveRow, moveToParent, newRow, removeRow, replaceRow } from '../model';
@@ -93,30 +93,39 @@ export function FieldControl(props: ControlProps) {
 
 	if (schema.type === 'checkbox') {
 		return (
-			<div className={`bsfw-field bsfw-field--checkbox${errors.length ? ' has-error' : ''}`}>
-				<label htmlFor={id}>
-					<input id={id} type="checkbox" checked={value === true} onChange={(e) => onChange(e.target.checked)} aria-describedby={describedBy || undefined} aria-invalid={invalid || undefined} />{' '}
-					{label}
-				</label>
-				<Notes id={id} help={item.help} errors={errors} />
+			<div className={`bsfw-field bsfw-field--inline bsfw-field--checkbox${errors.length ? ' has-error' : ''}`}>
+				<div className="bsfw-field__head">
+					<label className="bsfw-label" htmlFor={id}>
+						{label}
+					</label>
+					<Notes id={id} help={item.help} errors={[]} />
+				</div>
+				<div className="bsfw-field__control">
+					<input id={id} className="bsfw-switch" type="checkbox" checked={value === true} onChange={(e) => onChange(e.target.checked)} aria-describedby={describedBy || undefined} aria-invalid={invalid || undefined} />
+				</div>
+				<Notes id={id} errors={errors} />
 			</div>
 		);
 	}
 
 	if (schema.type === 'select' && item.optionImages) {
 		return (
-			<fieldset className={`bsfw-field bsfw-field--choices${errors.length ? ' has-error' : ''}`} aria-describedby={describedBy || undefined}>
+			<fieldset className={`bsfw-field bsfw-field--wide bsfw-field--choices${errors.length ? ' has-error' : ''}`} aria-describedby={describedBy || undefined}>
 				<legend className="bsfw-label">{label}</legend>
+				<Notes id={id} help={item.help} errors={[]} />
 				<div className="bsfw-choices">
 					{(schema.options || []).map((option) => (
 						<label key={option.value} className={`bsfw-choice${value === option.value ? ' is-selected' : ''}`}>
-							<input type="radio" name={id} value={option.value} checked={value === option.value} onChange={() => onChange(option.value)} />
-							<img src={item.optionImages && item.optionImages[option.value]} alt="" />
-							<span>{option.label}</span>
+							<input className="bsfw-choice__input" type="radio" name={id} value={option.value} checked={value === option.value} onChange={() => onChange(option.value)} />
+							<span className="bsfw-choice__media">
+								<img src={item.optionImages && item.optionImages[option.value]} alt="" />
+							</span>
+							<span className="bsfw-choice__label">{option.label}</span>
+							<span className="bsfw-choice__check dashicons dashicons-yes" aria-hidden="true" />
 						</label>
 					))}
 				</div>
-				<Notes id={id} help={item.help} errors={errors} />
+				<Notes id={id} errors={errors} />
 			</fieldset>
 		);
 	}
@@ -148,24 +157,28 @@ export function FieldControl(props: ControlProps) {
 	} else if (schema.type === 'image') {
 		control = <ImageField id={id} label={label} value={value as string} describedBy={describedBy} ctx={ctx} onChange={onChange} />;
 	} else if (schema.type === 'textarea') {
-		control = <textarea id={id} className="large-text" rows={3} value={value as string} onChange={(e) => onChange(e.target.value)} aria-describedby={describedBy || undefined} aria-invalid={invalid || undefined} />;
+		control = <textarea id={id} rows={3} value={value as string} onChange={(e) => onChange(e.target.value)} aria-describedby={describedBy || undefined} aria-invalid={invalid || undefined} />;
 	} else {
-		control = <input id={id} type="text" className="regular-text" value={value as string} onChange={(e) => onChange(e.target.value)} aria-describedby={describedBy || undefined} aria-invalid={invalid || undefined} />;
+		control = <input id={id} type="text" value={value as string} onChange={(e) => onChange(e.target.value)} aria-describedby={describedBy || undefined} aria-invalid={invalid || undefined} />;
 	}
 
+	const wide = schema.type === 'image' || schema.type === 'textarea';
 	return (
-		<div className={`bsfw-field${errors.length ? ' has-error' : ''}`}>
-			{schema.type === 'image' ? (
-				<span className="bsfw-label" id={`${id}-label`}>
-					{label}
-				</span>
-			) : (
-				<label className="bsfw-label" htmlFor={id}>
-					{label}
-				</label>
-			)}
-			{control}
-			<Notes id={id} help={item.help} hint={hint} errors={errors} />
+		<div className={`bsfw-field ${wide ? 'bsfw-field--wide' : 'bsfw-field--inline'}${schema.type === 'image' ? ' bsfw-field--image' : ''}${errors.length ? ' has-error' : ''}`}>
+			<div className="bsfw-field__head">
+				{schema.type === 'image' ? (
+					<span className="bsfw-label" id={`${id}-label`}>
+						{label}
+					</span>
+				) : (
+					<label className="bsfw-label" htmlFor={id}>
+						{label}
+					</label>
+				)}
+				<Notes id={id} help={item.help} errors={[]} />
+			</div>
+			<div className="bsfw-field__control">{control}</div>
+			<Notes id={id} hint={hint} errors={errors} />
 		</div>
 	);
 }
@@ -187,10 +200,16 @@ function Repeater({ item, schema, rows, path, ctx, onChange, moveTargets, onMove
 	const id = controlId(path);
 	/* translators: %s: type of row to add, e.g. "Slide". @preserve */
 	const addLabel = sprintf(__('Add %s', 'wc-basic-slider'), rowLabel);
+	/* translators: %d: number of rows in a repeater. @preserve */
+	const countLabel = sprintf(_n('%d item', '%d items', rows.length, 'wc-basic-slider'), rows.length);
+	const nested = path.indexOf('.') !== -1;
 
 	return (
-		<fieldset className={`bsfw-repeater${errors.length ? ' has-error' : ''}`} id={id} aria-describedby={errors.length ? `${id}-error` : undefined}>
-			<legend className="bsfw-label">{item.label}</legend>
+		<fieldset className={`bsfw-repeater${nested ? ' bsfw-repeater--nested' : ''}${errors.length ? ' has-error' : ''}`} id={id} aria-describedby={errors.length ? `${id}-error` : undefined}>
+			<legend className="bsfw-repeater__legend">
+				<span className="bsfw-repeater__title">{item.label}</span>
+				<span className="bsfw-repeater__count">{countLabel}</span>
+			</legend>
 			<Notes id={id} errors={errors} />
 			{rows.length === 0 ? <p className="bsfw-repeater__empty">{__('No items yet.', 'wc-basic-slider')}</p> : null}
 			<ol className="bsfw-repeater__rows">
@@ -210,17 +229,21 @@ function Repeater({ item, schema, rows, path, ctx, onChange, moveTargets, onMove
 					return (
 						<li key={row.key} className="bsfw-row" aria-label={title}>
 							<div className="bsfw-row__header">
+								<span className="bsfw-row__index" aria-hidden="true">
+									{index + 1}
+								</span>
 								<strong className="bsfw-row__title">{title}</strong>
-								<span className="bsfw-row__badge">{row.source === null ? __('new', 'wc-basic-slider') : ''}</span>
+								{row.source === null ? <span className="bsfw-row__badge">{__('new', 'wc-basic-slider')}</span> : null}
 								<span className="bsfw-row__actions">
-									<button type="button" className="button button-small" onClick={() => onChange(moveRow(rows, row.key, -1))} disabled={ctx.blocked || index === 0} aria-label={moveUpLabel}>
-										↑
+									<button type="button" className="bsfw-icon-button" onClick={() => onChange(moveRow(rows, row.key, -1))} disabled={ctx.blocked || index === 0} aria-label={moveUpLabel} title={moveUpLabel}>
+										<span className="dashicons dashicons-arrow-up-alt2" aria-hidden="true" />
 									</button>
-									<button type="button" className="button button-small" onClick={() => onChange(moveRow(rows, row.key, 1))} disabled={ctx.blocked || index === rows.length - 1} aria-label={moveDownLabel}>
-										↓
+									<button type="button" className="bsfw-icon-button" onClick={() => onChange(moveRow(rows, row.key, 1))} disabled={ctx.blocked || index === rows.length - 1} aria-label={moveDownLabel} title={moveDownLabel}>
+										<span className="dashicons dashicons-arrow-down-alt2" aria-hidden="true" />
 									</button>
-									<button type="button" className="button button-small" onClick={() => onChange(duplicateRow(rows, row.key))} disabled={ctx.blocked}>
-										{__('Duplicate', 'wc-basic-slider')}
+									<button type="button" className="bsfw-icon-button" onClick={() => onChange(duplicateRow(rows, row.key))} disabled={ctx.blocked} title={__('Duplicate', 'wc-basic-slider')}>
+										<span className="dashicons dashicons-admin-page" aria-hidden="true" />
+										<span className="screen-reader-text">{__('Duplicate', 'wc-basic-slider')}</span>
 									</button>
 									{moveTargets && onMoveTo && moveTargets.length ? (
 										<select
@@ -238,8 +261,9 @@ function Repeater({ item, schema, rows, path, ctx, onChange, moveTargets, onMove
 											))}
 										</select>
 									) : null}
-									<button type="button" className="button button-small button-link-delete" onClick={() => onChange(removeRow(rows, row.key))} disabled={ctx.blocked}>
-										{removeLabel}
+									<button type="button" className="bsfw-icon-button bsfw-icon-button--danger" onClick={() => onChange(removeRow(rows, row.key))} disabled={ctx.blocked} title={removeLabel}>
+										<span className="dashicons dashicons-trash" aria-hidden="true" />
+										<span className="screen-reader-text">{removeLabel}</span>
 									</button>
 								</span>
 							</div>
@@ -269,7 +293,8 @@ function Repeater({ item, schema, rows, path, ctx, onChange, moveTargets, onMove
 					);
 				})}
 			</ol>
-			<button type="button" className="button" onClick={() => onChange([...rows, newRow(schema)])} disabled={ctx.blocked}>
+			<button type="button" className="bsfw-add" onClick={() => onChange([...rows, newRow(schema)])} disabled={ctx.blocked}>
+				<span className="dashicons dashicons-plus-alt2" aria-hidden="true" />
 				{addLabel}
 			</button>
 		</fieldset>

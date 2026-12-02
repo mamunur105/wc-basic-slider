@@ -24,12 +24,13 @@ export interface ShowIf {
 	compare?: '=' | '!=';
 }
 
-/** Layout entry: a field, or a heading. */
+/** Layout entry: a field, or a heading that starts a new card. */
 export interface LayoutItem {
 	name?: string;
 	label?: string;
 	help?: string;
 	heading?: string;
+	description?: string;
 	showIf?: ShowIf;
 	optionImages?: Record<string, string>;
 	rowLabel?: string;

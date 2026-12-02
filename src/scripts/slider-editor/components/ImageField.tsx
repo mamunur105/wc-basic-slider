@@ -48,7 +48,7 @@ export function ImageField({ id, label, value, describedBy, ctx, onChange }: Pro
 		frame.open();
 	};
 
-	let preview = null;
+	let preview = <span className="bsfw-image__placeholder dashicons dashicons-format-image" aria-hidden="true" />;
 	if (value && info && info.status === 'ok') {
 		preview = <img className="bsfw-image__preview" src={info.url} alt={info.alt || info.title || ''} />;
 	} else if (value && info && info.status === 'restricted') {
@@ -64,10 +64,10 @@ export function ImageField({ id, label, value, describedBy, ctx, onChange }: Pro
 
 	return (
 		<div className="bsfw-image" id={id} role="group" aria-labelledby={`${id}-label`} aria-describedby={describedBy || undefined}>
-			{preview}
+			<div className={`bsfw-image__frame${value ? '' : ' is-empty'}`}>{preview}</div>
 			<div className="bsfw-image__actions">
 				{window.wp && window.wp.media ? (
-					<button type="button" className="button" onClick={open} disabled={ctx.blocked}>
+					<button type="button" className="button button-secondary" onClick={open} disabled={ctx.blocked}>
 						{value ? __('Replace image', 'wc-basic-slider') : __('Select image', 'wc-basic-slider')}
 					</button>
 				) : (
@@ -76,7 +76,7 @@ export function ImageField({ id, label, value, describedBy, ctx, onChange }: Pro
 				{value ? (
 					<Fragment>
 						{' '}
-						<button type="button" className="button button-link-delete" onClick={() => onChange('')} disabled={ctx.blocked}>
+						<button type="button" className="button-link bsfw-link-danger" onClick={() => onChange('')} disabled={ctx.blocked}>
 							{__('Remove image', 'wc-basic-slider')}
 						</button>
 					</Fragment>

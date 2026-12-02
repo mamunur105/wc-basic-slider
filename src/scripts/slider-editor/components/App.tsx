@@ -124,32 +124,78 @@ function ResultNotice({ data, blocked }: { data: Bootstrap; blocked: boolean }) 
 	);
 }
 
+/** Dashicon (without the `dashicons-` prefix) shown for each tab in the sidebar and panel title. */
+const TAB_ICONS: Record<string, string> = {
+	settings: 'admin-generic',
+	items: 'images-alt2',
+	additional: 'admin-settings',
+	responsive: 'smartphone',
+};
+
+/** Card of a tab: an optional heading item and the fields up to the next heading. */
+interface CardGroup {
+	heading: LayoutItem | null;
+	items: LayoutItem[];
+}
+
 /**
- * Fields of a tab, with headings and display conditions.
+ * Split layout items into cards: every heading starts a new card.
+ *
+ * @param items Layout items.
+ */
+function cardGroups(items: LayoutItem[]): CardGroup[] {
+	const groups: CardGroup[] = [{ heading: null, items: [] }];
+	items.forEach((item) => {
+		if (item.heading) {
+			groups.push({ heading: item, items: [] });
+		} else {
+			groups[groups.length - 1].items.push(item);
+		}
+	});
+	return groups.filter((group) => group.heading || group.items.length);
+}
+
+/**
+ * Fields of a tab as cards, with display conditions (a hidden heading hides its card; a card whose fields are
+ * all hidden is not shown unless it is a notice without fields).
  *
  * @param props          Props.
+ * @param props.tabId    Tab ID (for heading IDs).
  * @param props.items    Layout items.
  * @param props.data     Bootstrap.
  * @param props.fields   Current values.
  * @param props.ctx      Context.
  * @param props.onChange Change handler.
  */
-function TabFields({ items, data, fields, ctx, onChange }: { items: LayoutItem[]; data: Bootstrap; fields: Fields; ctx: EditorContext; onChange: (name: string, value: Value) => void }) {
+function TabFields({ tabId, items, data, fields, ctx, onChange }: { tabId: string; items: LayoutItem[]; data: Bootstrap; fields: Fields; ctx: EditorContext; onChange: (name: string, value: Value) => void }) {
 	return (
 		<Fragment>
-			{items.map((item, i) => {
-				if (!visible(item.showIf, fields)) {
+			{cardGroups(items).map((group, g) => {
+				const shown = group.items.filter((item) => visible(item.showIf, fields));
+				if ((group.heading && !visible(group.heading.showIf, fields)) || (group.items.length && !shown.length)) {
 					return null;
 				}
-				if (item.heading) {
+				const controls = shown.map((item) => {
+					const name = item.name as string;
+					return <FieldControl key={name} item={item} schema={data.schema[name]} value={fields[name]} path={name} ctx={ctx} onChange={(value) => onChange(name, value)} />;
+				});
+				if (!group.heading) {
 					return (
-						<h3 key={`h${i}`} className="bsfw-heading">
-							{item.heading}
-						</h3>
+						<div key={`g${g}`} className="bsfw-stack">
+							{controls}
+						</div>
 					);
 				}
-				const name = item.name as string;
-				return <FieldControl key={name} item={item} schema={data.schema[name]} value={fields[name]} path={name} ctx={ctx} onChange={(value) => onChange(name, value)} />;
+				const titleId = `bsfw-card-${tabId}-${g}`;
+				return (
+					<section key={`g${g}`} className="bsfw-section" aria-labelledby={titleId}>
+						<h3 className="bsfw-section__title" id={titleId}>
+							{group.heading.heading}
+						</h3>
+						{group.heading.description ? <p className="bsfw-section__description">{group.heading.description}</p> : null}
+						{controls.length ? <div className="bsfw-card">{controls}</div> : null}
+					</section>
+				);
 			})}
 		</Fragment>
 	);
@@ -224,7 +270,13 @@ export function App({ data }: { data: Bootstrap }) {
 	return (
 		<div className="bsfw-editor__inner">
 			<ResultNotice data={data} blocked={blocked} />
-			<div className="bsfw-tabs" role="tablist" aria-label={__('Slider settings', 'wc-basic-slider')}>
+			<div className="bsfw-shell">
+				<nav className="bsfw-sidebar">
+					<p className="bsfw-brand">
+						<strong>{__('Slider', 'wc-basic-slider')}</strong>
+						{__('Settings', 'wc-basic-slider')}
+					</p>
+					<div className="bsfw-tabs" role="tablist" aria-orientation="vertical" aria-label={__('Slider settings', 'wc-basic-slider')}>
 				{data.tabs.map((item, index) => {
 					const count = tabErrors(item.fields);
 					/* translators: %d: number of fields with errors on this tab. @preserve */
@@ -245,19 +297,26 @@ export function App({ data }: { data: Bootstrap }) {
 							onClick={() => setTab(item.id)}
 							onKeyDown={(event) => onTabKey(event, index)}
 						>
-							{item.label}
-							{count ? <span className="bsfw-tab__errors"> ({errorLabel})</span> : null}
+							<span className={`bsfw-tab__icon dashicons dashicons-${TAB_ICONS[item.id] || 'admin-generic'}`} aria-hidden="true" />
+							<span className="bsfw-tab__label">{item.label}</span>
+							{count ? <span className="bsfw-tab__errors">{errorLabel}</span> : null}
 						</button>
 					);
 				})}
-			</div>
-			<fieldset className="bsfw-panels" disabled={blocked}>
-				{data.tabs.map((item) => (
-					<div key={item.id} role="tabpanel" id={`bsfw-panel-${item.id}`} aria-labelledby={`bsfw-tab-${item.id}`} hidden={tab !== item.id} className="bsfw-panel">
-						<TabFields items={item.fields} data={data} fields={fields} ctx={ctx} onChange={(name, value) => setFields((all) => ({ ...all, [name]: value }))} />
 					</div>
-				))}
-			</fieldset>
+				</nav>
+				<fieldset className="bsfw-panels" disabled={blocked}>
+					{data.tabs.map((item) => (
+						<div key={item.id} role="tabpanel" id={`bsfw-panel-${item.id}`} aria-labelledby={`bsfw-tab-${item.id}`} hidden={tab !== item.id} className="bsfw-panel">
+							<h2 className="bsfw-panel__title" id={`bsfw-panel-title-${item.id}`}>
+								<span className={`bsfw-panel__icon dashicons dashicons-${TAB_ICONS[item.id] || 'admin-generic'}`} aria-hidden="true" />
+								{item.label}
+							</h2>
+							<TabFields tabId={item.id} items={item.fields} data={data} fields={fields} ctx={ctx} onChange={(name, value) => setFields((all) => ({ ...all, [name]: value }))} />
+						</div>
+					))}
+				</fieldset>
+			</div>
 			{blocked ? null : <input type="hidden" name={data.payloadName} value={JSON.stringify(payload)} />}
 		</div>
 	);

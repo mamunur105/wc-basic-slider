@@ -1,149 +1,677 @@
-// Slider Settings editor (React).
+// Slider Settings editor (React): sidebar navigation and settings panel with list cards.
+$bsfw-blue: #1a8fe3;
+$bsfw-blue-soft: #eef6ff;
+$bsfw-navy: #1d2a4d;
+$bsfw-text: #2c3a5a;
+$bsfw-muted: #8a97ab;
+$bsfw-orange: #ff7a00;
+$bsfw-panel: #f2f7fd;
+$bsfw-line: #edf1f6;
+$bsfw-border: #d8e0ec;
+$bsfw-surface: #fff;
+$bsfw-danger: #d63638;
+$bsfw-radius-lg: 14px;
+$bsfw-radius: 8px;
+$bsfw-radius-sm: 6px;
+$bsfw-shadow: 0 1px 3px rgba(29, 42, 77, 0.06);
+$bsfw-focus: 0 0 0 2px $bsfw-surface, 0 0 0 4px $bsfw-blue;
+$bsfw-ease: 0.15s ease;
+
+// The meta box hosting the editor.
+#bsfw-slider-settings > .inside {
+	margin: 0;
+	padding: 0;
+}
+
 .bsfw-editor {
+	padding: 12px;
+	background: $bsfw-surface;
+	color: $bsfw-text;
+	font-size: 13px;
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	.bsfw-result {
+		margin: 0 0 12px;
+		border-radius: $bsfw-radius-sm;
+		&:focus {
+			outline: 2px solid $bsfw-blue;
+		}
+	}
+
+	// Layout: sidebar + panel.
+	.bsfw-shell {
+		display: grid;
+		grid-template-columns: 230px minmax(0, 1fr);
+		gap: 12px;
+	}
+
+	// Sidebar.
+	.bsfw-sidebar {
+		padding: 16px 12px;
+	}
+	.bsfw-brand {
+		margin: 4px 12px 24px;
+		color: $bsfw-text;
+		font-size: 22px;
+		line-height: 1.2;
+		strong {
+			color: $bsfw-orange;
+			font-weight: 700;
+		}
+	}
 	.bsfw-tabs {
 		display: flex;
-		flex-wrap: wrap;
-		gap: 4px;
-		border-bottom: 1px solid #c3c4c7;
-		margin: 0 0 12px;
+		flex-direction: column;
+		gap: 6px;
 	}
 	.bsfw-tab {
-		background: #f6f7f7;
-		border: 1px solid #c3c4c7;
-		border-bottom: 0;
-		padding: 8px 14px;
-		cursor: pointer;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		width: 100%;
+		margin: 0;
+		padding: 11px 14px;
+		background: transparent;
+		border: 0;
+		border-radius: 10px;
+		color: $bsfw-navy;
 		font-size: 14px;
-		margin-bottom: -1px;
+		line-height: 1.4;
+		text-align: left;
+		cursor: pointer;
+		transition: background-color $bsfw-ease, color $bsfw-ease;
+		&:hover {
+			background: $bsfw-panel;
+		}
 		&.is-active {
-			background: #fff;
-			font-weight: 600;
-			border-bottom: 1px solid #fff;
+			background: $bsfw-blue-soft;
+			color: $bsfw-blue;
 		}
-		&:focus {
-			outline: 2px solid #2271b1;
-			outline-offset: -2px;
+		&:focus-visible {
+			outline: none;
+			box-shadow: $bsfw-focus;
 		}
+	}
+	.bsfw-tab__icon {
+		flex: none;
+		color: inherit;
+	}
+	.bsfw-tab__label {
+		flex: 1 1 auto;
 	}
 	.bsfw-tab__errors {
-		color: #b32d2e;
+		padding: 1px 7px;
+		border-radius: 10px;
+		background: $bsfw-danger;
+		color: #fff;
+		font-size: 11px;
+		font-weight: 600;
 	}
+
+	// Panel.
 	.bsfw-panels {
-		border: 0;
-		margin: 0;
-		padding: 0;
 		min-width: 0;
+		margin: 0;
+		padding: 24px 24px 28px;
+		border: 0;
+		border-radius: $bsfw-radius-lg;
+		background: $bsfw-panel;
 	}
+	.bsfw-panel[hidden] {
+		display: none;
+	}
+	// Scoped to the meta box ID so WordPress' `.postbox .inside h2` rules do not shrink it.
+	#bsfw-slider-settings & .bsfw-panel__title,
+	.bsfw-panel__title {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin: 0 0 20px;
+		padding: 0;
+		color: $bsfw-navy;
+		font-size: 28px;
+		font-weight: 400;
+		line-height: 1.2;
+	}
+	.bsfw-panel__icon {
+		width: 28px;
+		height: 28px;
+		font-size: 28px;
+	}
+	.bsfw-section,
+	.bsfw-stack > .bsfw-repeater {
+		margin: 0 0 28px;
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+	.bsfw-section__title {
+		margin: 0 0 4px;
+		padding: 0;
+		color: $bsfw-blue;
+		font-size: 18px;
+		font-weight: 500;
+		line-height: 1.4;
+	}
+	.bsfw-section__description {
+		margin: 0 0 12px;
+		color: $bsfw-muted;
+	}
+	.bsfw-section__title + .bsfw-card {
+		margin-top: 12px;
+	}
+
+	// Card: a list of setting rows.
+	.bsfw-card,
+	.bsfw-row {
+		border-radius: $bsfw-radius-sm;
+		background: $bsfw-surface;
+		box-shadow: $bsfw-shadow;
+	}
+
+	// Setting row.
 	.bsfw-field {
-		margin: 0 0 16px;
-		max-width: 760px;
+		min-width: 0;
+		margin: 0;
+		padding: 16px 20px;
+		border: 0;
+		border-top: 1px solid $bsfw-line;
+		&:first-child {
+			border-top: 0;
+		}
+		.description {
+			margin: 2px 0 0;
+			color: $bsfw-muted;
+			font-size: 12px;
+			font-style: normal;
+		}
 		select,
 		input[type="text"],
 		textarea {
 			display: block;
+			width: 100%;
 			max-width: 100%;
+			min-height: 38px;
+			margin: 0;
+			padding: 6px 12px;
+			border: 1px solid $bsfw-border;
+			border-radius: $bsfw-radius-sm;
+			background-color: $bsfw-surface;
+			color: $bsfw-navy;
+			box-shadow: none;
+			transition: border-color $bsfw-ease, box-shadow $bsfw-ease;
+			&:focus {
+				border-color: $bsfw-blue;
+				box-shadow: 0 0 0 1px $bsfw-blue;
+				outline: none;
+			}
+		}
+		select {
+			padding-right: 30px;
+		}
+	}
+	// Fieldset rows (image choices) need the legend to behave like a title.
+	fieldset.bsfw-field > legend {
+		float: left;
+		width: 100%;
+		+ * {
+			clear: both;
 		}
 	}
 	.bsfw-label {
 		display: block;
-		font-weight: 600;
-		margin: 0 0 6px;
+		margin: 0;
 		padding: 0;
+		color: $bsfw-navy;
+		font-size: 14px;
+		font-weight: 400;
+		line-height: 1.5;
 	}
+	// Title left, control right.
+	.bsfw-field--inline {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
+		align-items: center;
+		column-gap: 24px;
+		> .bsfw-warning,
+		> .bsfw-error {
+			grid-column: 1 / -1;
+		}
+	}
+	.bsfw-field--checkbox {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+	// Title above, control full width.
+	.bsfw-field--wide .bsfw-field__control,
+	.bsfw-field--choices .bsfw-choices {
+		margin-top: 12px;
+	}
+
+	// Switch (native checkbox).
+	.bsfw-switch {
+		appearance: none;
+		position: relative;
+		display: block;
+		width: 36px;
+		height: 20px;
+		margin: 0;
+		padding: 0;
+		border: 1.5px solid #7d8ba1;
+		border-radius: 10px;
+		background: $bsfw-surface;
+		box-shadow: none;
+		cursor: pointer;
+		transition: background-color $bsfw-ease, border-color $bsfw-ease;
+		&::before {
+			content: "";
+			position: absolute;
+			top: 2.5px;
+			left: 3px;
+			width: 12px;
+			height: 12px;
+			margin: 0;
+			border-radius: 50%;
+			background: #7d8ba1;
+			transition: transform $bsfw-ease, background-color $bsfw-ease;
+		}
+		&:checked {
+			border-color: $bsfw-blue;
+			background: $bsfw-blue;
+			&::before {
+				content: "";
+				width: 12px;
+				height: 12px;
+				margin: 0;
+				background: #fff;
+				transform: translateX(15px);
+			}
+		}
+		&:focus-visible {
+			outline: none;
+			box-shadow: $bsfw-focus;
+		}
+		&:disabled {
+			opacity: 0.5;
+			cursor: default;
+		}
+	}
+
+	// Image choices.
 	.bsfw-choices {
-		display: flex;
-		flex-wrap: wrap;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(150px, 190px));
 		gap: 12px;
 	}
 	.bsfw-choice {
+		position: relative;
 		display: flex;
 		flex-direction: column;
-		align-items: center;
-		gap: 4px;
-		padding: 6px;
-		border: 2px solid transparent;
+		gap: 8px;
+		padding: 8px;
+		border: 1px solid $bsfw-border;
+		border-radius: $bsfw-radius;
+		background: $bsfw-surface;
+		color: $bsfw-navy;
 		cursor: pointer;
-		img {
-			max-width: 160px;
-			height: auto;
+		transition: border-color $bsfw-ease, background-color $bsfw-ease;
+		&:hover {
+			border-color: $bsfw-blue;
 		}
 		&.is-selected {
-			border-color: #2271b1;
+			border-color: $bsfw-blue;
+			background: $bsfw-blue-soft;
+			color: $bsfw-blue;
 		}
-		input:focus-visible + img {
-			outline: 2px solid #2271b1;
+		&:focus-within {
+			box-shadow: $bsfw-focus;
 		}
 	}
+	.bsfw-choice__input {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: 0;
+		opacity: 0;
+	}
+	.bsfw-choice__media {
+		display: block;
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		border-radius: $bsfw-radius-sm;
+		background: $bsfw-panel;
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+	.bsfw-choice__label {
+		text-align: center;
+	}
+	.bsfw-choice__check {
+		position: absolute;
+		top: 12px;
+		right: 12px;
+		width: 20px;
+		height: 20px;
+		border-radius: 50%;
+		background: $bsfw-blue;
+		color: #fff;
+		font-size: 16px;
+		line-height: 20px;
+		text-align: center;
+		opacity: 0;
+		transition: opacity $bsfw-ease;
+	}
+	.bsfw-choice.is-selected .bsfw-choice__check {
+		opacity: 1;
+	}
+
+	// Image picker.
+	.bsfw-image__frame {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		max-width: 320px;
+		aspect-ratio: 16 / 9;
+		margin: 0 0 12px;
+		overflow: hidden;
+		border: 1px solid $bsfw-border;
+		border-radius: $bsfw-radius;
+		background: $bsfw-panel;
+		&.is-empty {
+			border: 1.5px dashed #c5d3e6;
+		}
+	}
+	.bsfw-image__preview {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.bsfw-image__placeholder {
+		width: 36px;
+		height: 36px;
+		color: #a9b7cb;
+		font-size: 36px;
+	}
+	.bsfw-image__note {
+		margin: 0;
+		padding: 10px;
+		font-size: 12px;
+		text-align: center;
+	}
+	.bsfw-image__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px;
+	}
+	.bsfw-link-danger {
+		color: $bsfw-danger;
+		&:hover,
+		&:focus {
+			color: #a72a2c;
+		}
+	}
+
+	// Repeaters: the root list is a section; each item is a card of setting rows.
 	.bsfw-repeater {
-		border: 1px solid #dcdcde;
-		padding: 12px;
-		margin: 0 0 16px;
 		min-width: 0;
-		> legend {
-			padding: 0 4px;
-		}
+		margin: 0;
+		padding: 0;
+		border: 0;
 	}
-	.bsfw-repeater__rows {
-		list-style: none;
+	.bsfw-repeater__legend {
+		float: left;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		width: 100%;
 		margin: 0 0 12px;
 		padding: 0;
+		+ * {
+			clear: both;
+		}
+	}
+	.bsfw-repeater__title {
+		color: $bsfw-blue;
+		font-size: 18px;
+		font-weight: 500;
+		line-height: 1.4;
+	}
+	.bsfw-repeater__count {
+		padding: 1px 9px;
+		border-radius: 10px;
+		background: $bsfw-blue-soft;
+		color: $bsfw-blue;
+		font-size: 12px;
+	}
+	.bsfw-repeater__empty {
+		clear: both;
+		margin: 0 0 12px;
+		padding: 20px;
+		border: 1.5px dashed #c5d3e6;
+		border-radius: $bsfw-radius;
+		color: $bsfw-muted;
+		text-align: center;
+	}
+	.bsfw-repeater__rows {
+		clear: both;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		margin: 0 0 12px;
+		padding: 0;
+		list-style: none;
+		&:empty {
+			display: none;
+		}
 	}
 	.bsfw-row {
-		border: 1px solid #c3c4c7;
-		background: #fff;
-		margin: 0 0 10px;
+		margin: 0;
 	}
 	.bsfw-row__header {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 8px;
-		padding: 8px 10px;
-		background: #f6f7f7;
-		border-bottom: 1px solid #dcdcde;
+		gap: 10px;
+		padding: 10px 12px 10px 20px;
+		border-bottom: 1px solid $bsfw-line;
+	}
+	.bsfw-row__index {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 24px;
+		height: 24px;
+		padding: 0 6px;
+		border-radius: 12px;
+		background: $bsfw-blue-soft;
+		color: $bsfw-blue;
+		font-size: 12px;
+		font-weight: 600;
+	}
+	.bsfw-row__title {
+		color: $bsfw-navy;
+		font-size: 14px;
+		font-weight: 500;
 	}
 	.bsfw-row__badge {
-		font-style: italic;
-		color: #50575e;
+		padding: 1px 8px;
+		border-radius: 10px;
+		background: #fff4e5;
+		color: #b25e00;
+		font-size: 11px;
+		font-weight: 600;
+		text-transform: uppercase;
 	}
 	.bsfw-row__actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 4px;
+		align-items: center;
+		gap: 2px;
 		margin-left: auto;
 	}
-	.bsfw-row__body {
-		padding: 10px;
+	.bsfw-row__move {
+		min-height: 30px;
+		margin-right: 4px;
+		border-color: $bsfw-border;
+		border-radius: $bsfw-radius-sm;
+		color: $bsfw-navy;
+		font-size: 12px;
 	}
-	.bsfw-image__preview {
-		display: block;
-		max-width: 220px;
-		max-height: 160px;
-		margin: 0 0 8px;
+
+	// Nested list (layers of a slide): a setting row holding lighter item cards.
+	.bsfw-repeater--nested {
+		padding: 16px 20px;
+		border-top: 1px solid $bsfw-line;
+		.bsfw-repeater__title {
+			color: $bsfw-navy;
+			font-size: 14px;
+			font-weight: 400;
+		}
+		.bsfw-row {
+			background: #f8fbff;
+			box-shadow: none;
+			outline: 1px solid $bsfw-line;
+		}
 	}
+
+	// Buttons.
+	.bsfw-icon-button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 30px;
+		height: 30px;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: $bsfw-radius-sm;
+		background: transparent;
+		color: $bsfw-muted;
+		cursor: pointer;
+		transition: background-color $bsfw-ease, color $bsfw-ease;
+		.dashicons {
+			width: 18px;
+			height: 18px;
+			font-size: 18px;
+		}
+		&:hover:not(:disabled) {
+			background: $bsfw-blue-soft;
+			color: $bsfw-blue;
+		}
+		&:focus-visible {
+			outline: none;
+			box-shadow: $bsfw-focus;
+		}
+		&:disabled {
+			opacity: 0.35;
+			cursor: default;
+		}
+	}
+	.bsfw-icon-button--danger:hover:not(:disabled) {
+		background: #fcf0f1;
+		color: $bsfw-danger;
+	}
+	.bsfw-add {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		width: 100%;
+		min-height: 42px;
+		margin: 0;
+		padding: 8px 16px;
+		border: 1.5px dashed #b9cde6;
+		border-radius: $bsfw-radius;
+		background: transparent;
+		color: $bsfw-blue;
+		font-size: 13px;
+		font-weight: 500;
+		cursor: pointer;
+		transition: background-color $bsfw-ease, border-color $bsfw-ease;
+		&:hover:not(:disabled) {
+			border-color: $bsfw-blue;
+			background: $bsfw-surface;
+		}
+		&:focus-visible {
+			outline: none;
+			box-shadow: $bsfw-focus;
+		}
+		&:disabled {
+			opacity: 0.5;
+			cursor: default;
+		}
+	}
+
+	// Messages.
 	.bsfw-warning {
-		color: #8a4b00;
+		margin: 8px 0 0;
+		color: #996800;
+		font-size: 12px;
 	}
 	.bsfw-error {
-		color: #b32d2e;
+		margin: 8px 0 0;
+		color: $bsfw-danger;
+		font-size: 12px;
 		p {
-			margin: 4px 0;
+			margin: 2px 0;
 		}
 	}
-	.has-error {
-		> select,
-		> input[type="text"],
-		> textarea {
-			border-color: #b32d2e;
+	.has-error .bsfw-field__control {
+		select,
+		input[type="text"],
+		textarea {
+			border-color: $bsfw-danger;
 		}
 	}
-	.bsfw-result {
-		margin: 0 0 12px;
-		&:focus {
-			outline: 2px solid #2271b1;
+
+	// Narrow screens: navigation on top, controls under their titles.
+	@media (max-width: 960px) {
+		.bsfw-shell {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.bsfw-sidebar {
+			padding: 4px 0 0;
+		}
+		.bsfw-brand {
+			display: none;
+		}
+		.bsfw-tabs {
+			flex-direction: row;
+			flex-wrap: wrap;
+		}
+		.bsfw-tab {
+			flex: none;
+			width: auto;
 		}
 	}
-	.bsfw-heading {
-		margin: 0 0 12px;
+	@media (max-width: 600px) {
+		.bsfw-panels {
+			padding: 16px 12px 20px;
+		}
+		.bsfw-panel__title {
+			font-size: 22px;
+		}
+		.bsfw-field,
+		.bsfw-repeater--nested {
+			padding-left: 14px;
+			padding-right: 14px;
+		}
+		.bsfw-field--inline:not(.bsfw-field--checkbox) {
+			grid-template-columns: minmax(0, 1fr);
+			.bsfw-field__control {
+				margin-top: 8px;
+			}
+		}
 	}
 }
