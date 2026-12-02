@@ -29,6 +29,8 @@ class Consumers_Test extends Test_Case {
 				'_category_layout'           => 'grid',
 				'_category_content_position' => 'overlay-content',
 				'_select_perview'            => '5',
+				'_perview_for_min_768'       => '3',
+				'_perview_for_min_320'       => '1',
 				'_slider_arrow'              => 'yes',
 				'_category_button_text'      => 'Buy now',
 				'_category_slider|||0|value' => '_',
@@ -79,6 +81,7 @@ class Consumers_Test extends Test_Case {
 		$this->assert_same( 1, substr_count( $cat_html, 'class="swiper-slide ' ), 'only the available category renders' );
 		$this->assert_true( false !== strpos( $cat_html, 'category_slider_2' ), 'grid layout class' );
 		$this->assert_true( false !== strpos( $cat_html, 'data-slidesPerView="5"' ), 'per view' );
+		$this->assert_true( false !== strpos( $cat_html, 'data-perview-768="3" data-perview-450="" data-perview-320="1"' ), 'per-screen items per view (450 automatic)' );
 		$this->assert_true( false !== strpos( $cat_html, 'overlay-content' ), 'content position' );
 		$this->assert_true( false !== strpos( $cat_html, 'Buy now' ), 'button text' );
 		$this->assert_true( false !== strpos( $cat_html, 'swiper-arrow next' ) && false === strpos( $cat_html, 'swiper-pagination' ), 'arrows on, pagination off' );

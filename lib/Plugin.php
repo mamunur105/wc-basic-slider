@@ -21,6 +21,7 @@ use BSFW\Slider\Frontend\Shortcodes;
 use BSFW\Slider\Admin\Custom_Post_Type;
 use BSFW\Slider\Admin\Slider_Save_Handler;
 use BSFW\Slider\Admin\Slider_Editor;
+use BSFW\Slider\Admin\Shortcode_Field;
 use BSFW\Slider\Common\Vite_Assets;
 use BSFW\Slider\Data\Slider_Schema;
 
@@ -105,6 +106,7 @@ class Plugin {
 		$post_type    = new Custom_Post_Type();
 		$save_handler = new Slider_Save_Handler();
 		$editor       = new Slider_Editor();
+		$shortcode    = new Shortcode_Field();
 		$this->loader->add_filter( 'plugin_action_links_' . BSFW_BASENAME, $plugin_admin, 'plugins_setting_links' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue' );
 		$this->loader->add_action( 'admin_footer', $notice, 'deactivation_popup' );
@@ -115,6 +117,7 @@ class Plugin {
 		$this->loader->add_action( 'manage_' . $post_type->slug . '_posts_custom_column', $post_type, 'shortocode_column_data', 10, 2 );
 		$this->loader->add_action( 'init', Slider_Schema::class, 'capture_options', 0 );
 		$this->loader->add_action( 'add_meta_boxes', $metabox, 'shortcode_register_meta_box' );
+		$this->loader->add_action( 'edit_form_after_title', $shortcode, 'after_title' );
 		$this->loader->add_action( 'save_post_' . $post_type->slug, $save_handler, 'save' );
 		$this->loader->add_filter( 'redirect_post_location', $save_handler, 'redirect_location', 10, 2 );
 		$this->loader->add_filter( 'script_loader_tag', Vite_Assets::class, 'module_tag', 10, 2 );

@@ -28,6 +28,7 @@ class ComposerStaticInit37c005a903a26758e32c54d5254f3763
         'BSFW\\Slider\\Admin\\Metabox' => __DIR__ . '/../..' . '/lib/Admin/Metabox.php',
         'BSFW\\Slider\\Admin\\Notice' => __DIR__ . '/../..' . '/lib/Admin/Notice.php',
         'BSFW\\Slider\\Admin\\Settings' => __DIR__ . '/../..' . '/lib/Admin/Settings.php',
+        'BSFW\\Slider\\Admin\\Shortcode_Field' => __DIR__ . '/../..' . '/lib/Admin/Shortcode_Field.php',
         'BSFW\\Slider\\Admin\\Slider_Editor' => __DIR__ . '/../..' . '/lib/Admin/Slider_Editor.php',
         'BSFW\\Slider\\Admin\\Slider_Save_Handler' => __DIR__ . '/../..' . '/lib/Admin/Slider_Save_Handler.php',
         'BSFW\\Slider\\Common\\Helpers' => __DIR__ . '/../..' . '/lib/Common/Helpers.php',

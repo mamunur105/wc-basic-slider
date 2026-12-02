@@ -25,6 +25,11 @@ class Schema_Test extends Test_Case {
 	);
 
 	/**
+	 * Fields added after Carbon Fields was removed (not part of the golden container): per-screen items per view.
+	 */
+	const PLUGIN_FIELDS = array( 'perview_for_min_768', 'perview_for_min_450', 'perview_for_min_320' );
+
+	/**
 	 * Carbon Fields types and the schema type each maps to.
 	 */
 	const TYPES = array(
@@ -55,14 +60,30 @@ class Schema_Test extends Test_Case {
 		$extra = isset( $golden['@container_extra_fields']['fields'] ) ? $golden['@container_extra_fields']['fields'] : null;
 		unset( $golden['@container_extra_fields'] );
 		$this->assert_same( self::NON_DATA_FIELDS, $extra, 'container fields outside the schema hold no data' );
-		$names = array_keys( Slider_Schema::fields() );
-		$keys  = array_keys( $golden );
+		$legacy = array_diff_key( Slider_Schema::fields(), array_flip( self::PLUGIN_FIELDS ) );
+		$names  = array_keys( $legacy );
+		$keys   = array_keys( $golden );
 		sort( $names, SORT_STRING );
 		sort( $keys, SORT_STRING );
 		$this->assert_same( $names, $keys, 'golden root fields' );
-		foreach ( Slider_Schema::fields() as $name => $definition ) {
+		foreach ( $legacy as $name => $definition ) {
 			$this->compare_golden( $name, $definition, isset( $golden[ $name ] ) ? $golden[ $name ] : array( 'registered' => false ) );
 		}
+	}
+
+	/**
+	 * Per-screen items per view: optional selects ('' = automatic, then 1-6), stored as plain root fields.
+	 *
+	 * @return void
+	 */
+	public function test_responsive_per_view_fields() {
+		foreach ( self::PLUGIN_FIELDS as $name ) {
+			$definition = Slider_Schema::field( $name );
+			$this->assert_same( Slider_Schema::TYPE_SELECT, isset( $definition['type'] ) ? $definition['type'] : null, $name . ' type' );
+			$this->assert_same( array( '', 1, 2, 3, 4, 5, 6 ), array_keys( Slider_Schema::options( 'perview_responsive' ) ), $name . ' options' );
+		}
+		$this->assert_same( '', Slider_Schema::match_option( '', Slider_Schema::options( 'perview_responsive' ) ), 'automatic matches' );
+		$this->assert_same( null, Slider_Schema::match_option( '7', Slider_Schema::options( 'perview_responsive' ) ), 'out of range rejected' );
 	}
 
 	/**
@@ -129,6 +150,6 @@ class Schema_Test extends Test_Case {
 		$this->assert_same( null, Slider_Schema::match_option( array( '4' ), Slider_Schema::options( 'perview' ) ), 'array rejected' );
 		$this->assert_same( 'none', array_keys( Slider_Schema::options( 'animation' ) )[0], 'animation fallback' );
 		$this->assert_same( null, Slider_Schema::field( 'missing' ), 'unknown field' );
-		$this->assert_same( 20, count( Slider_Schema::fields() ), 'root field count' );
+		$this->assert_same( 23, count( Slider_Schema::fields() ), 'root field count (20 legacy + 3 per-screen items per view)' );
 	}
 }

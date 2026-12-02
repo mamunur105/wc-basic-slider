@@ -1133,7 +1133,7 @@ class Contract_Test extends Test_Case {
 		);
 		$state = ( new Slider_Repository() )->form_state( $id );
 		$this->assert_same( array( 'category_slider', 'slider_item' ), array_keys( $state['fingerprints'] ), 'root fingerprints' );
-		$this->assert_same( 20, count( $state['fields'] ), 'all root fields' );
+		$this->assert_same( 23, count( $state['fields'] ), 'all root fields' );
 		$this->assert_same(
 			array(
 				'_source'         => 0,

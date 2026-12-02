@@ -494,6 +494,24 @@ class Writer_Test extends Test_Case {
 	}
 
 	/**
+	 * Per-screen items per view: stored like the other selects; '' (automatic) is a valid value; others are rejected.
+	 *
+	 * @return void
+	 */
+	public function test_responsive_per_view_storage() {
+		$id = Fixtures::slider( array() );
+		$this->assert_same( array(), $this->save( $id, array( 'perview_for_min_768' => '3', 'perview_for_min_450' => '' ) ), 'no errors' );
+		$meta = Fixtures::meta( $id );
+		$this->assert_same( '3', $meta['_perview_for_min_768'], 'tablet value stored' );
+		$this->assert_same( '', $meta['_perview_for_min_450'], 'automatic stored as empty' );
+		$repo = new Slider_Repository();
+		$this->assert_same( 3, $repo->get_compat( $id, 'perview_for_min_768' ), 'read back as option key' );
+		$this->assert_same( '', $repo->get_compat( $id, 'perview_for_min_320' ), 'missing reads as automatic' );
+		$this->assert_true( array() !== $this->save( $id, array( 'perview_for_min_768' => '7' ) ), 'out-of-range value rejected' );
+		$this->assert_same( '3', Fixtures::meta( $id )['_perview_for_min_768'], 'rejected value keeps the stored one' );
+	}
+
+	/**
 	 * Remove fixtures.
 	 *
 	 * @return void

@@ -13,6 +13,7 @@ return array(
     'BSFW\\Slider\\Admin\\Metabox' => $baseDir . '/lib/Admin/Metabox.php',
     'BSFW\\Slider\\Admin\\Notice' => $baseDir . '/lib/Admin/Notice.php',
     'BSFW\\Slider\\Admin\\Settings' => $baseDir . '/lib/Admin/Settings.php',
+    'BSFW\\Slider\\Admin\\Shortcode_Field' => $baseDir . '/lib/Admin/Shortcode_Field.php',
     'BSFW\\Slider\\Admin\\Slider_Editor' => $baseDir . '/lib/Admin/Slider_Editor.php',
     'BSFW\\Slider\\Admin\\Slider_Save_Handler' => $baseDir . '/lib/Admin/Slider_Save_Handler.php',
     'BSFW\\Slider\\Common\\Helpers' => $baseDir . '/lib/Common/Helpers.php',

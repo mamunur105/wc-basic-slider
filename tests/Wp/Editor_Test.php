@@ -64,7 +64,7 @@ class Editor_Test extends Test_Case {
 	}
 
 	/**
-	 * Every schema field (20 roots and every repeater child) appears exactly once, in the 4 former tabs.
+	 * Every schema field (23 roots and every repeater child) appears exactly once, in the 4 former tabs.
 	 *
 	 * @return void
 	 */
@@ -80,7 +80,7 @@ class Editor_Test extends Test_Case {
 		ksort( $names );
 		ksort( $expected );
 		$this->assert_same( $expected, $names, 'each schema field exactly once' );
-		$this->assert_same( 20, count( Slider_Schema::fields() ), '20 root fields' );
+		$this->assert_same( 23, count( Slider_Schema::fields() ), '23 root fields' );
 		$this->assert_same( array( 'settings', 'items', 'additional', 'responsive' ), wp_list_pluck( $data['tabs'], 'id' ), 'four tabs' );
 		$this->assert_same( array_keys( Slider_Schema::fields() ), array_keys( $data['schema'] ), 'schema for every root field' );
 		$this->assert_same( '^\d+(\.\d+)?(px|vh|vw|em|rem|%)$', $data['schema']['height_for_min_320']['pattern'], 'height pattern for hints' );

@@ -6,46 +6,54 @@
 		$.fn.elExists = function() {
 			return this.length > 0;
 		};
-		/*global bs_slider */
-		$('.post-type-bs_slider #titlediv').find('#title').after(
-			// eslint-disable-next-line camelcase
-			`<h3 style="margin-bottom:0;">ShortCode</h3><div class="tooltip"><span class="copy-button" ><span class="tooltiptext" >Copy to clipboard</span><input class="copy_shortcode" type="text" value="[woocategory_slider slider_id='${bsfw_script.post_id}']" readonly></span></div>`
-		);
+		/**
+		 * Copy a slider shortcode (Clipboard API, with a hidden-textarea fallback) and confirm it for two seconds.
+		 */
+		$(document).on('click', '.bsfw-shortcode__copy', function() {
+			const button = this;
+			const text = button.getAttribute('data-shortcode') || '';
+			const label = button.querySelector('.bsfw-shortcode__label');
+			const status = button.parentNode.querySelector('[role="status"]');
+			const copied = button.getAttribute('data-copied') || '';
+			const done = function() {
+				const original = label ? label.textContent : '';
+				button.classList.add('is-copied');
+				if (label) {
+					label.textContent = copied;
+				}
+				if (status) {
+					status.textContent = copied;
+				}
+				window.clearTimeout(button.bsfwTimer);
+				button.bsfwTimer = window.setTimeout(function() {
+					button.classList.remove('is-copied');
+					if (label) {
+						label.textContent = original;
+					}
+					if (status) {
+						status.textContent = '';
+					}
+				}, 2000);
+			};
+			const fallback = function() {
+				const field = document.createElement('textarea');
+				field.value = text;
+				field.setAttribute('readonly', '');
+				field.style.position = 'absolute';
+				field.style.left = '-9999px';
+				document.body.appendChild(field);
+				field.select();
+				document.execCommand('copy');
+				document.body.removeChild(field);
+				done();
+			};
+			if (navigator.clipboard && window.isSecureContext) {
+				navigator.clipboard.writeText(text).then(done, fallback);
+			} else {
+				fallback();
+			}
+		});
 
-		function copyToClipboard(selector) {
-			const str = selector.value;
-			const tooltip = selector.previousElementSibling;
-			const el = document.createElement('textarea');
-			el.value = str;
-			el.setAttribute('readonly', '');
-			el.style.position = 'absolute';
-			el.style.left = '-9999px';
-			document.body.appendChild(el);
-			el.select();
-			document.execCommand('copy');
-			tooltip.innerHTML = "Copied!";
-			document.body.removeChild(el);
-		}
-
-		// Click button
-		var copyButton = document.querySelectorAll(".copy_shortcode");
-		if(copyButton){
-			console.log('ok')
-			copyButton.forEach(function(item){
-				item.addEventListener('click', function(){
-					item.style.color = '#0073aa';
-					item.style.borderColor = '#0073aa';
-					copyToClipboard(item);
-					console.log('click');
-				});
-				item.addEventListener('mouseout', function(){
-					var tooltip = item.previousElementSibling;
-					tooltip.innerHTML = "Copy to clipboard";
-					item.style.color = '';
-					item.style.borderColor = '';
-				});
-			});
-		}
 		/**
 		 * Admin code for dismissing notifications.
 		 *

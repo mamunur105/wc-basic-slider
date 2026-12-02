@@ -183,6 +183,19 @@ class Slider_Schema {
 				'type'   => self::TYPE_TEXT,
 				'format' => self::FORMAT_CSS_LENGTH,
 			),
+			// Category slider items per view below desktop widths ('' = automatic, the former fixed breakpoints).
+			'perview_for_min_768'       => array(
+				'type'    => self::TYPE_SELECT,
+				'options' => 'perview_responsive',
+			),
+			'perview_for_min_450'       => array(
+				'type'    => self::TYPE_SELECT,
+				'options' => 'perview_responsive',
+			),
+			'perview_for_min_320'       => array(
+				'type'    => self::TYPE_SELECT,
+				'options' => 'perview_responsive',
+			),
 		);
 	}
 
@@ -231,6 +244,16 @@ class Slider_Schema {
 				);
 			case 'perview':
 				return array(
+					'3' => '3',
+					'4' => '4',
+					'5' => '5',
+					'6' => '6',
+				);
+			case 'perview_responsive':
+				return array(
+					''  => '',
+					'1' => '1',
+					'2' => '2',
 					'3' => '3',
 					'4' => '4',
 					'5' => '5',

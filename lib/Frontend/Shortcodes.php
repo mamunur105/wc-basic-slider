@@ -245,6 +245,9 @@ class Shortcodes {
 				$data['show_arrow']             = $this->meta( 'slider_arrow' );
 				$data['category_layout']        = $this->meta( 'category_layout' );
 				$data['category_slidesperview'] = $this->meta( 'select_perview' );
+				$data['perview_768']            = $this->meta( 'perview_for_min_768' );
+				$data['perview_450']            = $this->meta( 'perview_for_min_450' );
+				$data['perview_320']            = $this->meta( 'perview_for_min_320' );
 				$data['content_position']       = $this->meta( 'category_content_position' );
 				$data['hide_title']             = $this->meta( 'hide_title' );
 				$data['hide_button']            = $this->meta( 'hide_button' );
@@ -264,7 +267,7 @@ class Shortcodes {
 
 				$class = implode( ' ', $classes );
 				?>
-					<div class="<?php echo esc_attr( $class ); ?> swiper swiper-container content-align " data-slidesPerView="<?php echo esc_attr( $data['category_slidesperview'] ); ?>"  >
+					<div class="<?php echo esc_attr( $class ); ?> swiper swiper-container content-align " data-slidesPerView="<?php echo esc_attr( $data['category_slidesperview'] ); ?>" data-perview-768="<?php echo esc_attr( $data['perview_768'] ); ?>" data-perview-450="<?php echo esc_attr( $data['perview_450'] ); ?>" data-perview-320="<?php echo esc_attr( $data['perview_320'] ); ?>" >
 
 						<div class="swiper-wrapper">
 							<?php

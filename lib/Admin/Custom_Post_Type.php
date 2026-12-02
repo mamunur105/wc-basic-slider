@@ -11,8 +11,6 @@
 
 namespace BSFW\Slider\Admin;
 
-use BSFW\Slider\Data\Slider_Repository;
-
 /**
  * The admin class
  */
@@ -104,39 +102,9 @@ class Custom_Post_Type {
 	 * @param int    $post_id post id.
 	 */
 	public function shortocode_column_data( $column, $post_id ) {
-		$slider_type  = ( new Slider_Repository() )->get_compat( $post_id, 'select_slider_type' );
-		$shortcode_id = '';
-		if ( 'main_slider' === $slider_type ) {
-			$shortcode_id = '[bs_slider slider_id="' . $post_id . '"]';
-		}
-		if ( 'category_slider' === $slider_type ) {
-			$shortcode_id = '[woocategory_slider slider_id="' . $post_id . '"]';
-		}
-		$shortcode = '<div class="tooltip"><span class="copy-button"  ><span class="tooltiptext" >Copy to clipboard</span><input class="copy_shortcode" type="text" value="' . esc_html( $shortcode_id ) . '" readonly></span></div>';
-		switch ( $column ) {
-			case 'shortcode':
-				echo wp_kses(
-					$shortcode,
-					array(
-						'input' => array(
-							'class'    => array(),
-							'type'     => 'text',
-							'value'    => array(),
-							'disabled' => true,
-							'readonly' => true,
-						),
-						'div'   => array(
-							'class' => array(),
-						),
-						'span'  => array(
-							'class' => array(),
-						),
-
-					)
-				);
-				break;
+		if ( 'shortcode' === $column ) {
+			Shortcode_Field::render( $post_id, 'column' );
 		}
 	}
-
 }
 

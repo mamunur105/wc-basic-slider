@@ -193,6 +193,15 @@ class Slider_Editor {
 				'below-content'   => __( 'Below the image', 'wc-basic-slider' ),
 				'overlay-content' => __( 'Over the image', 'wc-basic-slider' ),
 			),
+			'perview_responsive' => array(
+				''  => __( 'Automatic', 'wc-basic-slider' ),
+				'1' => __( '1 Item', 'wc-basic-slider' ),
+				'2' => __( '2 Items', 'wc-basic-slider' ),
+				'3' => __( '3 Items', 'wc-basic-slider' ),
+				'4' => __( '4 Items', 'wc-basic-slider' ),
+				'5' => __( '5 Items', 'wc-basic-slider' ),
+				'6' => __( '6 Items', 'wc-basic-slider' ),
+			),
 			'perview'          => array(
 				'3' => __( '3 Items', 'wc-basic-slider' ),
 				'4' => __( '4 Items', 'wc-basic-slider' ),
@@ -339,7 +348,6 @@ class Slider_Editor {
 				'label'  => __( 'Additional', 'wc-basic-slider' ),
 				'fields' => array(
 					$this->heading( __( 'Display', 'wc-basic-slider' ), __( 'Navigation and content shown on the slider.', 'wc-basic-slider' ) ),
-					$this->item( 'select_perview', __( 'Items per view', 'wc-basic-slider' ), __( 'Number of categories visible at once.', 'wc-basic-slider' ), $category ),
 					$this->item( 'slider_pagination', __( 'Show pagination', 'wc-basic-slider' ), __( 'Dots below the slider.', 'wc-basic-slider' ) ),
 					$this->item( 'slider_arrow', __( 'Show arrows', 'wc-basic-slider' ), __( 'Previous and next buttons.', 'wc-basic-slider' ) ),
 					$this->item( 'hide_title', __( 'Hide category title', 'wc-basic-slider' ), '', $category ),
@@ -386,7 +394,11 @@ class Slider_Editor {
 					$this->item( 'height_for_min_768', __( 'Tablets', 'wc-basic-slider' ), __( 'Screens 768px and wider.', 'wc-basic-slider' ), $main ),
 					$this->item( 'height_for_min_600', __( 'Large phones', 'wc-basic-slider' ), __( 'Screens 600px and wider.', 'wc-basic-slider' ), $main ),
 					$this->item( 'height_for_min_320', __( 'Small phones', 'wc-basic-slider' ), __( 'Screens narrower than 600px.', 'wc-basic-slider' ), $main ),
-					$this->heading( __( 'Slider height', 'wc-basic-slider' ), __( 'Height settings apply to promotional sliders only.', 'wc-basic-slider' ), $category ),
+					$this->heading( __( 'Items per view', 'wc-basic-slider' ), __( 'Number of categories visible at once on each screen size. Automatic uses one less than desktops on tablets and 2 or 1 on phones.', 'wc-basic-slider' ), $category ),
+					$this->item( 'select_perview', __( 'Desktops', 'wc-basic-slider' ), __( 'Screens 992px and wider.', 'wc-basic-slider' ), $category ),
+					$this->item( 'perview_for_min_768', __( 'Tablets', 'wc-basic-slider' ), __( 'Screens 768px and wider.', 'wc-basic-slider' ), $category ),
+					$this->item( 'perview_for_min_450', __( 'Large phones', 'wc-basic-slider' ), __( 'Screens 450px and wider.', 'wc-basic-slider' ), $category ),
+					$this->item( 'perview_for_min_320', __( 'Small phones', 'wc-basic-slider' ), __( 'Screens narrower than 450px.', 'wc-basic-slider' ), $category ),
 				),
 			),
 		);

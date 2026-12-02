@@ -11,8 +11,6 @@
 
 namespace BSFW\Slider\Admin;
 
-use BSFW\Slider\Data\Slider_Repository;
-
 /**
  * Shortcode side box on the slider edit screen (slider settings are edited by Slider_Editor).
  */
@@ -45,34 +43,6 @@ class Metabox {
 	 * @return void
 	 */
 	public function shortcode_meta_box_callback( $post ) {
-
-		$slider_type     = ( new Slider_Repository() )->get_compat( $post->ID, 'select_slider_type' );
-		$shortcode_by_id = '';
-		if ( 'main_slider' === $slider_type ) {
-			$shortcode_by_id = '[bs_slider slider_id="' . $post->ID . '"]';
-		}
-		if ( 'category_slider' === $slider_type ) {
-			$shortcode_by_id = '[woocategory_slider slider_id="' . $post->ID . '"]';
-		}
-		$shortcode = '<div class="tooltip"><span class="copy-button"  ><span class="tooltiptext" >Copy to clipboard</span><input class="copy_shortcode" type="text" value="' . esc_html( $shortcode_by_id ) . '" readonly></span></div>';
-		echo wp_kses(
-			$shortcode,
-			array(
-				'input' => array(
-					'class'    => array(),
-					'type'     => 'text',
-					'value'    => array(),
-					'disabled' => true,
-					'readonly' => true,
-				),
-				'div'   => array(
-					'class' => array(),
-				),
-				'span'  => array(
-					'class' => array(),
-				),
-
-			)
-		);
+		Shortcode_Field::render( $post->ID, 'box' );
 	}
 }

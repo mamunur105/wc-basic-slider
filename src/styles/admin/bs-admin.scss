@@ -5,7 +5,6 @@ $color_offset: #f1f1f1;
 
 
 //-------------------- Admin Variables --------------------//
-$admin_shortcode_bg : #f1f1f1;
 $field_select_color : #007cba;
 $field_select_color_hover: #0071a1;
 
@@ -18,54 +17,95 @@ $cx-md-screen: 					992px !default;
 $cx-sm-screen:					768px !default;
 $cx-vsm-screen:					576px !default;
 
-.tooltip {
-	position: relative;
-	display: inline-block;
-	margin: 10px 0;
-	#copy_shortcode,
-	.copy_shortcode {
-		padding: 0 5px;
-		background: $admin_shortcode_bg;
-		color: $text_color;
-		text-align: center;
-		min-width: 250px;
+// Copyable slider shortcode (list column, side box, below the title).
+.bsfw-shortcode {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	max-width: 100%;
+	padding: 4px 4px 4px 12px;
+	border: 1px solid #d8e0ec;
+	border-radius: 8px;
+	background: #f2f7fd;
+}
+.bsfw-shortcode__code {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: 0;
+	background: none;
+	color: #1d2a4d;
+	font-size: 12px;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+	user-select: all;
+}
+.bsfw-shortcode__copy {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 4px;
+	min-height: 30px;
+	margin: 0;
+	padding: 0 10px;
+	border: 1px solid #d8e0ec;
+	border-radius: 6px;
+	background: #fff;
+	color: #1a8fe3;
+	font-size: 12px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+	.dashicons {
+		width: 16px;
+		height: 16px;
+		font-size: 16px;
 	}
-	.copy-button{
-		position: relative;
-		cursor: pointer;
+	&:hover {
+		border-color: #1a8fe3;
+		background: #eef6ff;
 	}
-	.tooltiptext {
-		visibility: hidden;
-		width: 140px;
-		background-color: $text_color;
-		color: $color-white;
-		text-align: center;
-		border-radius: 6px;
-		padding: 5px;
-		position: absolute;
-		z-index: 1;
-		bottom: 150%;
-		left: 50%;
-		margin-left: -75px;
-		opacity: 0;
-		transition: opacity 0.3s;
+	&:focus-visible {
+		outline: none;
+		box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1a8fe3;
 	}
-	.tooltiptext::after {
-		content: "";
-		position: absolute;
-		top: 100%;
-		left: 50%;
-		margin-left: -5px;
-		border-width: 5px;
-		border-style: solid;
-		border-color: $text_color transparent transparent transparent;
+	&.is-copied {
+		border-color: #00a32a;
+		background: #edfaef;
+		color: #008a20;
 	}
-	&:hover{
-		.tooltiptext {
-			visibility: visible;
-			opacity: 1;
-		}
+}
+// Side box: the shortcode on its own line, the button below.
+.bsfw-shortcode--box {
+	flex-wrap: wrap;
+	padding: 10px 12px;
+	.bsfw-shortcode__code {
+		flex-basis: 100%;
 	}
+	.bsfw-shortcode__copy {
+		justify-content: center;
+		width: 100%;
+		margin-top: 4px;
+	}
+}
+// Below the title.
+.bsfw-shortcode-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin: 14px 0 0;
+	.bsfw-shortcode {
+		flex: 0 1 460px;
+	}
+}
+.bsfw-shortcode-title__label {
+	color: #1d2a4d;
+	font-size: 13px;
+	font-weight: 600;
+}
+// List table column.
+.bsfw-shortcode--column {
+	max-width: 340px;
 }
 
 // Tab css 
