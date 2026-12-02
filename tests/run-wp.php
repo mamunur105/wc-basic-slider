@@ -19,6 +19,7 @@ require __DIR__ . '/Test_Case.php';
 require __DIR__ . '/Reporter.php';
 require __DIR__ . '/Wp/Warning_Collector.php';
 require __DIR__ . '/Wp/Fixtures.php';
+require __DIR__ . '/Wp/Golden_Codec.php';
 require __DIR__ . '/Wp/Schema_Test.php';
 require __DIR__ . '/Wp/Repository_Test.php';
 require __DIR__ . '/Wp/Parity_Test.php';

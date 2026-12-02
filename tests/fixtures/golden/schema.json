@@ -1,0 +1,1474 @@
+{
+    "header": {
+        "format": 1,
+        "commit": "511fb44",
+        "carbon_fields": "3.6.9",
+        "environment": {
+            "wordpress": "7.1.5",
+            "woocommerce": "11.3.1",
+            "php": "8.5.13",
+            "locale": "en_US"
+        }
+    },
+    "cases": {
+        "@container_extra_fields": {
+            "fields": {
+                "bs_slider_pro": "html",
+                "bs_slider_pro_category": "html"
+            }
+        },
+        "category_button_text": {
+            "registered": true,
+            "type": "text",
+            "default": {
+                "t": "str",
+                "v": "Shop"
+            }
+        },
+        "category_content_position": {
+            "registered": true,
+            "type": "radio_image",
+            "default": {
+                "t": "str",
+                "v": ""
+            },
+            "options": {
+                "t": "map",
+                "v": [
+                    [
+                        {
+                            "t": "str",
+                            "v": "below-content"
+                        },
+                        {
+                            "t": "str",
+                            "v": "{plugin_url}/assets/images/below-content.png"
+                        }
+                    ],
+                    [
+                        {
+                            "t": "str",
+                            "v": "overlay-content"
+                        },
+                        {
+                            "t": "str",
+                            "v": "{plugin_url}/assets/images/overlay-content.png"
+                        }
+                    ]
+                ]
+            }
+        },
+        "category_layout": {
+            "registered": true,
+            "type": "radio_image",
+            "default": {
+                "t": "str",
+                "v": ""
+            },
+            "options": {
+                "t": "map",
+                "v": [
+                    [
+                        {
+                            "t": "str",
+                            "v": "slider"
+                        },
+                        {
+                            "t": "str",
+                            "v": "{plugin_url}/assets/images/slider.png"
+                        }
+                    ],
+                    [
+                        {
+                            "t": "str",
+                            "v": "grid"
+                        },
+                        {
+                            "t": "str",
+                            "v": "{plugin_url}/assets/images/grid.png"
+                        }
+                    ]
+                ]
+            }
+        },
+        "category_slider": {
+            "registered": true,
+            "type": "complex",
+            "default": {
+                "t": "list",
+                "v": []
+            },
+            "children": [
+                {
+                    "name": "select_category",
+                    "registered": true,
+                    "type": "select",
+                    "default": {
+                        "t": "str",
+                        "v": ""
+                    },
+                    "options": {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "--Select One--"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "bsfw-test-available"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "BSFW test bsfw-test-available (1)"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "int",
+                                    "v": 20240
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "BSFW test 20240 (3)"
+                                }
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "name": "category_image",
+                    "registered": true,
+                    "type": "image",
+                    "default": {
+                        "t": "str",
+                        "v": ""
+                    }
+                }
+            ]
+        },
+        "height_for_min_1200": {
+            "registered": true,
+            "type": "text",
+            "default": {
+                "t": "str",
+                "v": ""
+            }
+        },
+        "height_for_min_320": {
+            "registered": true,
+            "type": "text",
+            "default": {
+                "t": "str",
+                "v": ""
+            }
+        },
+        "height_for_min_600": {
+            "registered": true,
+            "type": "text",
+            "default": {
+                "t": "str",
+                "v": ""
+            }
+        },
+        "height_for_min_768": {
+            "registered": true,
+            "type": "text",
+            "default": {
+                "t": "str",
+                "v": ""
+            }
+        },
+        "height_for_min_992": {
+            "registered": true,
+            "type": "text",
+            "default": {
+                "t": "str",
+                "v": ""
+            }
+        },
+        "hide_button": {
+            "registered": true,
+            "type": "checkbox",
+            "default": {
+                "t": "bool",
+                "v": false
+            }
+        },
+        "hide_title": {
+            "registered": true,
+            "type": "checkbox",
+            "default": {
+                "t": "bool",
+                "v": false
+            }
+        },
+        "image_height": {
+            "registered": true,
+            "type": "text",
+            "default": {
+                "t": "str",
+                "v": ""
+            }
+        },
+        "image_width": {
+            "registered": true,
+            "type": "text",
+            "default": {
+                "t": "str",
+                "v": ""
+            }
+        },
+        "select_image_size": {
+            "registered": true,
+            "type": "select",
+            "default": {
+                "t": "str",
+                "v": ""
+            },
+            "options": {
+                "t": "map",
+                "v": [
+                    [
+                        {
+                            "t": "str",
+                            "v": "thumbnail"
+                        },
+                        {
+                            "t": "str",
+                            "v": "thumbnail 150x150"
+                        }
+                    ],
+                    [
+                        {
+                            "t": "str",
+                            "v": "medium"
+                        },
+                        {
+                            "t": "str",
+                            "v": "medium 300x300"
+                        }
+                    ],
+                    [
+                        {
+                            "t": "str",
+                            "v": "medium_large"
+                        },
+                        {
+                            "t": "str",
+                            "v": "medium_large 768x0"
+                        }
+                    ],
+                    [
+                        {
+                            "t": "str",
+                            "v": "large"
+                        },
+                        {
+                            "t": "str",
+                            "v": "large 1024x1024"
+                        }
+                    ],
+                    [
+                        {
+                            "t": "str",
+                            "v": "1536x1536"
+                        },
+                        {
+                            "t": "str",
+                            "v": "1536x1536 1536x1536"
+                        }
+                    ],
+                    [
+                        {
+                            "t": "str",
+                            "v": "2048x2048"
+                        },
+                        {
+                            "t": "str",
+                            "v": "2048x2048 2048x2048"
+                        }
+                    ]
+                ]
+            }
+        },
+        "select_perview": {
+            "registered": true,
+            "type": "select",
+            "default": {
+                "t": "str",
+                "v": ""
+            },
+            "options": {
+                "t": "map",
+                "v": [
+                    [
+                        {
+                            "t": "int",
+                            "v": 3
+                        },
+                        {
+                            "t": "str",
+                            "v": "3 Items"
+                        }
+                    ],
+                    [
+                        {
+                            "t": "int",
+                            "v": 4
+                        },
+                        {
+                            "t": "str",
+                            "v": "4 Items"
+                        }
+                    ],
+                    [
+                        {
+                            "t": "int",
+                            "v": 5
+                        },
+                        {
+                            "t": "str",
+                            "v": "5 Items"
+                        }
+                    ],
+                    [
+                        {
+                            "t": "int",
+                            "v": 6
+                        },
+                        {
+                            "t": "str",
+                            "v": "6 Items"
+                        }
+                    ]
+                ]
+            }
+        },
+        "select_slider_type": {
+            "registered": true,
+            "type": "radio_image",
+            "default": {
+                "t": "str",
+                "v": ""
+            },
+            "options": {
+                "t": "map",
+                "v": [
+                    [
+                        {
+                            "t": "str",
+                            "v": "category_slider"
+                        },
+                        {
+                            "t": "str",
+                            "v": "{plugin_url}/assets/images/Category-slider.jpg"
+                        }
+                    ],
+                    [
+                        {
+                            "t": "str",
+                            "v": "main_slider"
+                        },
+                        {
+                            "t": "str",
+                            "v": "{plugin_url}/assets/images/Promotional-Slider.jpg"
+                        }
+                    ]
+                ]
+            }
+        },
+        "slider_arrow": {
+            "registered": true,
+            "type": "checkbox",
+            "default": {
+                "t": "bool",
+                "v": false
+            }
+        },
+        "slider_item": {
+            "registered": true,
+            "type": "complex",
+            "default": {
+                "t": "list",
+                "v": []
+            },
+            "children": [
+                {
+                    "name": "main_slider_image",
+                    "registered": true,
+                    "type": "image",
+                    "default": {
+                        "t": "str",
+                        "v": ""
+                    }
+                },
+                {
+                    "name": "slider_title",
+                    "registered": true,
+                    "type": "complex",
+                    "default": {
+                        "t": "list",
+                        "v": []
+                    },
+                    "children": [
+                        {
+                            "name": "main_slider_title",
+                            "registered": true,
+                            "type": "textarea",
+                            "default": {
+                                "t": "str",
+                                "v": ""
+                            }
+                        },
+                        {
+                            "name": "animation_duration",
+                            "registered": true,
+                            "type": "text",
+                            "default": {
+                                "t": "str",
+                                "v": ""
+                            }
+                        },
+                        {
+                            "name": "animation_delay",
+                            "registered": true,
+                            "type": "text",
+                            "default": {
+                                "t": "str",
+                                "v": ""
+                            }
+                        },
+                        {
+                            "name": "select_slider_animation",
+                            "registered": true,
+                            "type": "select",
+                            "default": {
+                                "t": "str",
+                                "v": ""
+                            },
+                            "options": {
+                                "t": "map",
+                                "v": [
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "none"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "--Select One--"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "bounce"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "bounce"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "flash"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "flash"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "pulse"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "pulse"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "rubberBand"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "rubberBand"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "shakeX"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "shakeX"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "shakeY"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "shakeY"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "headShake"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "headShake"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "swing"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "swing"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "tada"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "tada"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "wobble"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "wobble"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "jello"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "jello"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "heartBeat"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "heartBeat"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "backInDown"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "backInDown"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "backInLeft"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "backInLeft"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "backInRight"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "backInRight"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "backInUp"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "backInUp"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "backOutDown"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "backOutDown"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "backOutLeft"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "backOutLeft"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "backOutRight"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "backOutRight"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "backOutUp"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "backOutUp"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "bounceIn"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "bounceIn"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "bounceInDown"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "bounceInDown"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "bounceInLeft"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "bounceInLeft"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "bounceInRight"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "bounceInRight"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "bounceInUp"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "bounceInUp"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "bounceOut"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "bounceOut"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "bounceOutDown"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "bounceOutDown"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "bounceOutLeft"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "bounceOutLeft"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "bounceOutRight"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "bounceOutRight"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "bounceOutUp"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "bounceOutUp"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeIn"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeIn"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInDown"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInDown"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInDownBig"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInDownBig"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInLeft"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInLeft"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInLeftBig"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInLeftBig"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInRight"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInRight"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInRightBig"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInRightBig"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInUp"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInUp"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInUpBig"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInUpBig"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInTopLeft"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInTopLeft"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInTopRight"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInTopRight"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInBottomLeft"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInBottomLeft"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInBottomRight"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeInBottomRight"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOut"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOut"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutDown"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutDown"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutDownBig"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutDownBig"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutLeft"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutLeft"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutLeftBig"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutLeftBig"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutRight"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutRight"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutRightBig"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutRightBig"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutUp"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutUp"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutUpBig"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutUpBig"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutTopLeft"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutTopLeft"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutTopRight"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutTopRight"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutBottomRight"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutBottomRight"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutBottomLeft"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "fadeOutBottomLeft"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "flip"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "flip"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "flipInX"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "flipInX"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "flipInY"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "flipInY"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "flipOutX"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "flipOutX"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "flipOutY"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "flipOutY"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "Lightspeed"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "Lightspeed"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "lightSpeedInRight"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "lightSpeedInRight"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "lightSpeedInLeft"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "lightSpeedInLeft"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "lightSpeedOutRight"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "lightSpeedOutRight"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "lightSpeedOutLeft"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "lightSpeedOutLeft"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "rotateIn"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "rotateIn"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "rotateInDownLeft"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "rotateInDownLeft"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "rotateInDownRight"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "rotateInDownRight"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "rotateInUpLeft"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "rotateInUpLeft"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "rotateInUpRight"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "rotateInUpRight"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "rotateOut"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "rotateOut"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "rotateOutDownLeft"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "rotateOutDownLeft"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "rotateOutDownRight"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "rotateOutDownRight"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "rotateOutUpLeft"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "rotateOutUpLeft"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "rotateOutUpRight"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "rotateOutUpRight"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "hinge"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "hinge"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "jackInTheBox"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "jackInTheBox"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "rollIn"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "rollIn"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "rollOut"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "rollOut"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "zoomIn"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "zoomIn"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "zoomInDown"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "zoomInDown"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "zoomInLeft"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "zoomInLeft"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "zoomInRight"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "zoomInRight"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "zoomInUp"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "zoomInUp"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "zoomOut"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "zoomOut"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "zoomOutDown"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "zoomOutDown"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "zoomOutLeft"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "zoomOutLeft"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "zoomOutRight"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "zoomOutRight"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "zoomOutUp"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "zoomOutUp"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "slideInDown"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "slideInDown"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "slideInLeft"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "slideInLeft"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "slideInRight"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "slideInRight"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "slideInUp"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "slideInUp"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "slideOutDown"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "slideOutDown"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "slideOutLeft"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "slideOutLeft"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "slideOutRight"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "slideOutRight"
+                                        }
+                                    ],
+                                    [
+                                        {
+                                            "t": "str",
+                                            "v": "slideOutUp"
+                                        },
+                                        {
+                                            "t": "str",
+                                            "v": "slideOutUp"
+                                        }
+                                    ]
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        "slider_pagination": {
+            "registered": true,
+            "type": "checkbox",
+            "default": {
+                "t": "bool",
+                "v": false
+            }
+        },
+        "use_default_image_size": {
+            "registered": true,
+            "type": "checkbox",
+            "default": {
+                "t": "bool",
+                "v": false
+            }
+        }
+    }
+}

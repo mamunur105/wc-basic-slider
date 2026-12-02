@@ -1,6 +1,6 @@
 <?php
 /**
- * Parity gate: Slider_Repository versus carbon_get_post_meta().
+ * Parity gate: Slider_Repository versus Carbon Fields 3.6.9 (golden fixtures, plus carbon_get_post_meta() while loaded).
  *
  * @package bsfw_Plugin
  * @subpackage bsfw_Plugin/tests
@@ -27,6 +27,28 @@ class Parity_Test extends Test_Case {
 	const UPPERCASE_DEFAULT = array( 'uppercase text key only' );
 
 	/**
+	 * Intentional difference: a repeater child key with the wrong segment count (4 or 6 instead of 5) is
+	 * malformed metadata. Carbon Fields 3.6.9 rejects the whole repeater value (returns []); the repository
+	 * ignores the unparsable key, keeps the valid group marker and returns that row with blank children.
+	 *
+	 * @var array
+	 */
+	const MALFORMED_KEYS = array( 'golden repeater 4-segment child key', 'golden repeater 6-segment child key' );
+
+	/**
+	 * Repository value for the MALFORMED_KEYS cases.
+	 *
+	 * @var array
+	 */
+	const MALFORMED_BLANK_ROW = array(
+		array(
+			'_type'           => '_',
+			'select_category' => '',
+			'category_image'  => '',
+		),
+	);
+
+	/**
 	 * Known, intentional differences recorded during the run.
 	 *
 	 * @var array
@@ -34,20 +56,54 @@ class Parity_Test extends Test_Case {
 	public static $differences = array();
 
 	/**
-	 * Crafted read cases: get_compat() === carbon_get_post_meta(); get() differs only by kept unavailable slugs.
+	 * Reads that need no meta rows: `golden id => [ field, post ('fixture', 'zero' or 'missing') ]`.
+	 *
+	 * @var array
+	 */
+	const SPECIAL_READS = array(
+		'special unknown field'         => array( 'not_a_field', 'fixture' ),
+		'special post 0 text default'   => array( 'category_button_text', 'zero' ),
+		'special missing post repeater' => array( 'category_slider', 'missing' ),
+		'special missing post text'     => array( 'category_button_text', 'missing' ),
+	);
+
+	/**
+	 * Crafted read cases: get_compat() === the Carbon Fields 3.6.9 golden value (and === carbon_get_post_meta()
+	 * while Carbon Fields is loaded); get() differs only by kept unavailable slugs.
 	 *
 	 * @return void
 	 */
 	public function test_read_cases() {
-		if ( ! function_exists( 'carbon_get_post_meta' ) ) {
-			$this->assert_true( false, 'Carbon Fields not loaded' );
+		$golden = $this->golden();
+		if ( null === $golden ) {
 			return;
 		}
+		$cases = array_merge( Fixtures::read_cases(), Fixtures::golden_cases() );
+		$expected = array_merge( array_keys( $cases ), array_keys( self::SPECIAL_READS ) );
+		$actual   = array_keys( $golden );
+		sort( $expected, SORT_STRING );
+		sort( $actual, SORT_STRING );
+		$this->assert_same( $expected, $actual, 'golden case set matches Fixtures' );
 		$repo = new Slider_Repository();
-		foreach ( Fixtures::read_cases() as $label => $case ) {
+		foreach ( $cases as $label => $case ) {
+			if ( ! isset( $golden[ $label ]['carbon'] ) ) {
+				$this->assert_true( false, $label . ' has no golden value' );
+				continue;
+			}
 			$id     = Fixtures::slider( $case[1] );
-			$carbon = $this->carbon( $id, $case[0] );
+			$carbon = Golden_Codec::decode( $golden[ $label ]['carbon'] );
+			$this->assert_same( $this->pairs( $case[1] ), $golden[ $label ]['meta_in'], $label . ' golden rows match the case' );
+			if ( function_exists( 'carbon_get_post_meta' ) ) {
+				$this->assert_same( $carbon, $this->carbon( $id, $case[0] ), $label . ' live Carbon Fields matches golden' );
+			}
 			$compat = $repo->get_compat( $id, $case[0] );
+			if ( in_array( $label, self::MALFORMED_KEYS, true ) ) {
+				$this->assert_same( array(), $carbon, $label . ' Carbon Fields rejects the repeater' );
+				$this->assert_same( self::MALFORMED_BLANK_ROW, $compat, $label . ' compat keeps one blank row' );
+				$this->assert_same( self::MALFORMED_BLANK_ROW, $repo->get( $id, $case[0] ), $label . ' get keeps one blank row' );
+				self::$differences[] = array( $label, 'malformed child key: Carbon rejects the repeater, repository keeps a blank row', $carbon, $compat );
+				continue;
+			}
 			if ( in_array( $label, self::UPPERCASE_DEFAULT, true ) && $compat !== $carbon ) {
 				self::$differences[] = array( $label, 'uppercase-only key: Carbon suppresses default, repository ignores the key', $carbon, $compat );
 				$this->assert_same( 'Shop', $compat, $label . ' (repository ignores uppercase key)' );
@@ -56,6 +112,65 @@ class Parity_Test extends Test_Case {
 			$this->assert_same( $carbon, $compat, $label . ' compat' );
 			$this->assert_same( $this->expected_preserving( $carbon, $repo->get( $id, $case[0] ), $case[0], $label ), $repo->get( $id, $case[0] ), $label . ' get' );
 		}
+		$this->special_reads( $golden, $repo );
+	}
+
+	/**
+	 * Unknown field, post 0 and a missing post: get_compat() === golden.
+	 *
+	 * @param array             $golden Golden read cases.
+	 * @param Slider_Repository $repo   Repository.
+	 *
+	 * @return void
+	 */
+	private function special_reads( array $golden, Slider_Repository $repo ) {
+		global $wpdb;
+		$missing = (int) $wpdb->get_var( "SELECT MAX(ID) FROM {$wpdb->posts}" ) + 100000; // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$fixture = Fixtures::slider( array( '_select_perview' => '6' ) );
+		$posts   = array(
+			'fixture' => $fixture,
+			'zero'    => 0,
+			'missing' => $missing,
+		);
+		foreach ( self::SPECIAL_READS as $label => $special ) {
+			if ( ! isset( $golden[ $label ]['carbon'] ) ) {
+				$this->assert_true( false, $label . ' has no golden value' );
+				continue;
+			}
+			$this->assert_same( Golden_Codec::decode( $golden[ $label ]['carbon'] ), $repo->get_compat( $posts[ $special[1] ], $special[0] ), $label . ' compat' );
+		}
+	}
+
+	/**
+	 * Golden read cases, or null after recording a failure when they cannot be loaded.
+	 *
+	 * @return array|null
+	 */
+	private function golden() {
+		try {
+			return Golden_Codec::load( 'reads' );
+		} catch ( \RuntimeException $e ) {
+			$this->assert_true( false, $e->getMessage() );
+			return null;
+		}
+	}
+
+	/**
+	 * Meta rows in insertion order as `[ key, value ]` pairs (as stored in the golden file).
+	 *
+	 * @param array $meta `meta_key => value|values`.
+	 *
+	 * @return array
+	 */
+	private function pairs( array $meta ) {
+		$pairs = array();
+		foreach ( $meta as $key => $value ) {
+			foreach ( (array) $value as $one ) {
+				$pairs[] = array( (string) $key, (string) $one );
+			}
+		}
+
+		return $pairs;
 	}
 
 	/**

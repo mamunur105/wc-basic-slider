@@ -1,6 +1,6 @@
 <?php
 /**
- * Normalizer + writer tests: Carbon Fields storage compatibility and preservation rules.
+ * Normalizer + writer tests: Carbon Fields 3.6.9 storage compatibility (golden fixtures) and preservation rules.
  *
  * @package bsfw_Plugin
  * @subpackage bsfw_Plugin/tests
@@ -53,82 +53,55 @@ class Writer_Test extends Test_Case {
 	}
 
 	/**
-	 * Every root field written by the new writer produces exactly the rows Carbon Fields writes.
+	 * Every write case produces exactly the rows Carbon Fields 3.6.9 writes (golden fixtures, plus a live
+	 * carbon_set_post_meta() comparison while Carbon Fields is loaded), and reads back as Carbon Fields read them.
 	 *
 	 * @return void
 	 */
 	public function test_matches_carbon_fields_storage() {
-		if ( ! function_exists( 'carbon_set_post_meta' ) ) {
-			$this->assert_true( false, 'Carbon Fields not loaded' );
+		try {
+			$golden = Golden_Codec::load( 'writes' );
+		} catch ( \RuntimeException $e ) {
+			$this->assert_true( false, $e->getMessage() );
 			return;
 		}
-		$img1   = (string) Fixtures::attachment();
-		$img2   = (string) Fixtures::attachment();
-		$layer  = array(
-			'main_slider_title'       => "Line \"q\" & 'x'\nsecond",
-			'animation_duration'      => '0.5s',
-			'animation_delay'         => '',
-			'select_slider_animation' => 'fadeIn',
+		$img1  = (string) Fixtures::attachment();
+		$img2  = (string) Fixtures::attachment();
+		$ids   = array(
+			1 => (int) $img1,
+			2 => (int) $img2,
 		);
-		$fields = array(
-			'select_slider_type'        => 'main_slider',
-			'category_layout'           => 'grid',
-			'category_content_position' => 'overlay-content',
-			'category_slider'           => array(
-				array(
-					'select_category' => Fixtures::CAT_AVAILABLE,
-					'category_image'  => $img1,
-				),
-				array(
-					'select_category' => Fixtures::CAT_NUMERIC,
-					'category_image'  => '',
-				),
-			),
-			'slider_item'               => array(
-				array(
-					'main_slider_image' => $img2,
-					'slider_title'      => array( $layer, array_merge( $layer, array( 'select_slider_animation' => 'none' ) ) ),
-				),
-				array(
-					'main_slider_image' => $img1,
-					'slider_title'      => array(),
-				),
-			),
-			'select_perview'            => '5',
-			'use_default_image_size'    => 'yes',
-			'select_image_size'         => 'medium',
-			'image_width'               => '300',
-			'image_height'              => '200',
-			'slider_pagination'         => 'yes',
-			'slider_arrow'              => '',
-			'hide_title'                => 'yes',
-			'hide_button'               => '',
-			'category_button_text'      => 'Buy now',
-			'height_for_min_1200'       => '750px',
-			'height_for_min_992'        => '',
-			'height_for_min_768'        => '600px',
-			'height_for_min_600'        => '',
-			'height_for_min_320'        => '400px',
-		);
-
-		$carbon = Fixtures::slider( array() );
-		foreach ( $fields as $name => $value ) {
-			$cf_value = in_array( $name, array( 'use_default_image_size', 'slider_pagination', 'slider_arrow', 'hide_title', 'hide_button' ), true ) ? ( 'yes' === $value ) : $value;
-			carbon_set_post_meta( $carbon, $name, $cf_value );
+		$cases = Fixtures::write_cases( $img1, $img2 );
+		$names = array_keys( $cases );
+		$keys  = array_keys( $golden );
+		sort( $names, SORT_STRING );
+		sort( $keys, SORT_STRING );
+		$this->assert_same( $names, $keys, 'golden case set matches Fixtures' );
+		$repo = new Slider_Repository();
+		foreach ( $cases as $label => $fields ) {
+			if ( ! isset( $golden[ $label ]['rows'], $golden[ $label ]['read_after'] ) ) {
+				$this->assert_true( false, $label . ' has no golden value' );
+				continue;
+			}
+			$rows = Golden_Codec::unmask_rows( Golden_Codec::decode( $golden[ $label ]['rows'] ), $ids );
+			$ours = Fixtures::slider( array() );
+			$this->assert_same( array(), $this->save( $ours, $fields ), $label . ' no errors' );
+			$this->assert_same( $rows, Fixtures::meta( $ours ), $label . ' raw rows identical to Carbon Fields' );
+			foreach ( $golden[ $label ]['read_after'] as $name => $value ) {
+				$expected = Golden_Codec::unmask_value( array( $name => Golden_Codec::decode( $value ) ), $ids )[ $name ];
+				$this->assert_same( $expected, $repo->get_compat( $ours, $name ), $label . ' ' . $name . ' reads back like Carbon Fields' );
+			}
+			if ( function_exists( 'carbon_set_post_meta' ) ) {
+				$carbon = Fixtures::slider( array() );
+				foreach ( $fields as $name => $value ) {
+					carbon_set_post_meta( $carbon, $name, Fixtures::carbon_value( $name, $value ) );
+				}
+				$this->assert_same( $rows, Fixtures::meta( $carbon ), $label . ' live Carbon Fields matches golden' );
+			}
 		}
-		$ours   = Fixtures::slider( array() );
-		$errors = $this->save( $ours, $fields );
-
-		$this->assert_same( array(), $errors, 'no errors' );
-		$this->assert_same( Fixtures::meta( $carbon ), Fixtures::meta( $ours ), 'raw rows identical to Carbon Fields' );
-		$this->assert_same( count( Fixtures::meta( $carbon ) ), count( Fixtures::meta( $ours ) ), 'row count' );
-
-		$empty_cf = Fixtures::slider( array() );
-		carbon_set_post_meta( $empty_cf, 'category_slider', array() );
-		$empty_ours = Fixtures::slider( array() );
-		$this->save( $empty_ours, array( 'category_slider' => array() ) );
-		$this->assert_same( Fixtures::meta( $empty_cf ), Fixtures::meta( $empty_ours ), 'empty repeater marker identical' );
-		$this->assert_same( array( '_category_slider|||0|_empty' => '' ), Fixtures::meta( $empty_ours ), 'empty marker row' );
+		$empty = Fixtures::slider( array() );
+		$this->save( $empty, array( 'category_slider' => array() ) );
+		$this->assert_same( array( '_category_slider|||0|_empty' => '' ), Fixtures::meta( $empty ), 'empty marker row' );
 	}
 
 	/**

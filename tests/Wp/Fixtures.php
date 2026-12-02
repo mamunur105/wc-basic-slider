@@ -497,4 +497,225 @@ class Fixtures {
 			),
 		);
 	}
+
+	/**
+	 * Additional read cases covered only by the golden fixtures (Carbon Fields behaviours the codec and
+	 * repository reimplement): `label => [ field, meta rows ]`.
+	 *
+	 * @return array
+	 */
+	public static function golden_cases() {
+		$a     = self::CAT_AVAILABLE;
+		$n     = self::CAT_NUMERIC;
+		$m     = '_category_slider|||0|value';
+		$c     = '_category_slider|select_category|0|0|value';
+		$many  = array();
+		$slugs = array( $a, $n, self::CAT_EMPTY, '' );
+		for ( $i = 0; $i < 12; $i++ ) {
+			$many[ "_category_slider|||{$i}|value" ]                 = '_';
+			$many[ "_category_slider|select_category|{$i}|0|value" ] = $slugs[ $i % 4 ];
+			$many[ "_category_slider|category_image|{$i}|0|value" ]  = (string) ( 100 + $i );
+		}
+
+		return array(
+			'golden simple root stored as 5-segment key'  => array( 'select_perview', array( '_select_perview|||0|value' => '6' ) ),
+			'golden repeater empty index segment'         => array(
+				'category_slider',
+				array(
+					$m                                        => '_',
+					'_category_slider|select_category||0|value' => $a,
+				),
+			),
+			'golden repeater value_index 1 only'          => array(
+				'category_slider',
+				array(
+					$m                                         => '_',
+					'_category_slider|select_category|0|1|value' => $a,
+				),
+			),
+			'golden repeater value_index 0 and 1'         => array(
+				'category_slider',
+				array(
+					$m                                         => '_',
+					'_category_slider|select_category|0|1|value' => $n,
+					$c                                         => $a,
+				),
+			),
+			'golden repeater 4-segment child key'         => array(
+				'category_slider',
+				array(
+					$m                                       => '_',
+					'_category_slider|select_category|0|value' => $a,
+				),
+			),
+			'golden repeater 6-segment child key'         => array(
+				'category_slider',
+				array(
+					$m                                             => '_',
+					'_category_slider|select_category|0|0|value|x' => $a,
+				),
+			),
+			'golden root _empty marker plus rows'         => array(
+				'category_slider',
+				array(
+					'_category_slider|||0|_empty' => '',
+					$m                            => '_',
+					$c                            => $a,
+				),
+			),
+			'golden unknown property name'                => array(
+				'category_slider',
+				array(
+					$m                                         => '_',
+					'_category_slider|select_category|0|0|foo' => $a,
+				),
+			),
+			'golden duplicate child rows (last wins?)'    => array(
+				'category_slider',
+				array(
+					$m => '_',
+					$c => array( $n, $a ),
+				),
+			),
+			'golden duplicate marker rows'                => array(
+				'category_slider',
+				array(
+					$m => array( '_', 'other' ),
+					$c => $a,
+				),
+			),
+			"golden group marker '0'"                     => array(
+				'category_slider',
+				array(
+					$m => '0',
+					$c => $a,
+				),
+			),
+			"golden group marker ''"                      => array(
+				'category_slider',
+				array(
+					$m => '',
+					$c => $a,
+				),
+			),
+			'golden category 12 rows (index 10+ order)'   => array( 'category_slider', $many ),
+			'golden uppercase repeater plus real'         => array(
+				'category_slider',
+				array(
+					'_CATEGORY_SLIDER|||0|value'                 => '_',
+					'_CATEGORY_SLIDER|select_category|0|0|value' => $a,
+					$m                                           => '_',
+					$c                                           => $n,
+				),
+			),
+			"golden layout 'grid'"                        => array( 'category_layout', array( '_category_layout' => 'grid' ) ),
+			'golden layout invalid'                       => array( 'category_layout', array( '_category_layout' => 'nope' ) ),
+			"golden position 'overlay-content'"           => array( 'category_content_position', array( '_category_content_position' => 'overlay-content' ) ),
+			'golden position invalid'                     => array( 'category_content_position', array( '_category_content_position' => 'nope' ) ),
+			"golden checkbox 'Yes'"                       => array( 'hide_title', array( '_hide_title' => 'Yes' ) ),
+			"golden checkbox 'on'"                        => array( 'hide_title', array( '_hide_title' => 'on' ) ),
+			"golden checkbox 'true'"                      => array( 'hide_title', array( '_hide_title' => 'true' ) ),
+			"golden perview '04'"                         => array( 'select_perview', array( '_select_perview' => '04' ) ),
+			"golden perview ' 5'"                         => array( 'select_perview', array( '_select_perview' => ' 5' ) ),
+			'golden text serialized array'                => array( 'category_button_text', array( '_category_button_text' => 'a:1:{i:0;s:1:"x";}' ) ),
+			'golden text unicode'                         => array( 'category_button_text', array( '_category_button_text' => "Caf\u{e9} \u{2615} \u{65e5}\u{672c}" ) ),
+			'golden text control characters'              => array( 'category_button_text', array( '_category_button_text' => "a\tb\rc\x01d" ) ),
+			'golden text html'                            => array( 'category_button_text', array( '_category_button_text' => '<b>x</b> &amp; "q"' ) ),
+			'golden layer invalid duration kept raw'      => array(
+				'slider_item',
+				array(
+					'_slider_item|||0|value' => '_',
+					'_slider_item|main_slider_image|0|0|value' => '',
+					'_slider_item|slider_title|0|0|value' => '_',
+					'_slider_item|slider_title:main_slider_title|0:0|0|value' => 'T',
+					'_slider_item|slider_title:animation_duration|0:0|0|value' => 'abc',
+					'_slider_item|slider_title:select_slider_animation|0:0|0|value' => 'zoomIn',
+				),
+			),
+		);
+	}
+
+	/**
+	 * Write datasets shared by the golden capture and Writer_Test: `label => fields` (form values; checkboxes 'yes'/'').
+	 *
+	 * @param string $img1 First attachment ID.
+	 * @param string $img2 Second attachment ID.
+	 *
+	 * @return array
+	 */
+	public static function write_cases( $img1, $img2 ) {
+		$layer = array(
+			'main_slider_title'       => "Line \"q\" & 'x'\nsecond",
+			'animation_duration'      => '0.5s',
+			'animation_delay'         => '',
+			'select_slider_animation' => 'fadeIn',
+		);
+		$rows  = array();
+		for ( $i = 0; $i < 12; $i++ ) {
+			$rows[] = array(
+				'select_category' => 0 === $i % 2 ? self::CAT_AVAILABLE : self::CAT_NUMERIC,
+				'category_image'  => 0 === $i % 3 ? $img1 : '',
+			);
+		}
+
+		return array(
+			'all root fields'         => array(
+				'select_slider_type'        => 'main_slider',
+				'category_layout'           => 'grid',
+				'category_content_position' => 'overlay-content',
+				'category_slider'           => array(
+					array(
+						'select_category' => self::CAT_AVAILABLE,
+						'category_image'  => $img1,
+					),
+					array(
+						'select_category' => self::CAT_NUMERIC,
+						'category_image'  => '',
+					),
+				),
+				'slider_item'               => array(
+					array(
+						'main_slider_image' => $img2,
+						'slider_title'      => array( $layer, array_merge( $layer, array( 'select_slider_animation' => 'none' ) ) ),
+					),
+					array(
+						'main_slider_image' => $img1,
+						'slider_title'      => array(),
+					),
+				),
+				'select_perview'            => '5',
+				'use_default_image_size'    => 'yes',
+				'select_image_size'         => 'medium',
+				'image_width'               => '300',
+				'image_height'              => '200',
+				'slider_pagination'         => 'yes',
+				'slider_arrow'              => '',
+				'hide_title'                => 'yes',
+				'hide_button'               => '',
+				'category_button_text'      => 'Buy now',
+				'height_for_min_1200'       => '750px',
+				'height_for_min_992'        => '',
+				'height_for_min_768'        => '600px',
+				'height_for_min_600'        => '',
+				'height_for_min_320'        => '400px',
+			),
+			'empty category_slider'   => array( 'category_slider' => array() ),
+			'empty slider_item'       => array( 'slider_item' => array() ),
+			'category_slider 12 rows' => array( 'category_slider' => $rows ),
+		);
+	}
+
+	/**
+	 * Value Carbon Fields expects for a form value (checkboxes are booleans).
+	 *
+	 * @param string $name  Field name.
+	 * @param mixed  $value Form value.
+	 *
+	 * @return mixed
+	 */
+	public static function carbon_value( $name, $value ) {
+		$definition = Slider_Schema::field( $name );
+
+		return null !== $definition && Slider_Schema::TYPE_CHECKBOX === $definition['type'] ? 'yes' === $value : $value;
+	}
 }

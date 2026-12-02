@@ -1,0 +1,3212 @@
+{
+    "header": {
+        "format": 1,
+        "commit": "511fb44",
+        "carbon_fields": "3.6.9",
+        "environment": {
+            "wordpress": "7.1.5",
+            "woocommerce": "11.3.1",
+            "php": "8.5.13",
+            "locale": "en_US"
+        }
+    },
+    "cases": {
+        "button text duplicate rows": {
+            "field": "category_button_text",
+            "meta_in": [
+                [
+                    "_category_button_text",
+                    "first"
+                ],
+                [
+                    "_category_button_text",
+                    "second"
+                ]
+            ],
+            "carbon": {
+                "t": "str",
+                "v": "second"
+            },
+            "warnings": []
+        },
+        "button text missing (default Shop)": {
+            "field": "category_button_text",
+            "meta_in": [],
+            "carbon": {
+                "t": "str",
+                "v": "Shop"
+            },
+            "warnings": []
+        },
+        "button text serialized-looking": {
+            "field": "category_button_text",
+            "meta_in": [
+                [
+                    "_category_button_text",
+                    "b:1;"
+                ]
+            ],
+            "carbon": {
+                "t": "str",
+                "v": "s:4:\"b:1;\";"
+            },
+            "warnings": []
+        },
+        "button text stored ''": {
+            "field": "category_button_text",
+            "meta_in": [
+                [
+                    "_category_button_text",
+                    ""
+                ]
+            ],
+            "carbon": {
+                "t": "str",
+                "v": ""
+            },
+            "warnings": []
+        },
+        "category numeric slug": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|0|0|value",
+                    "20240"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "int",
+                                    "v": 20240
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": []
+        },
+        "category unavailable (empty)": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|0|0|value",
+                    "bsfw-test-empty"
+                ],
+                [
+                    "_category_slider|category_image|0|0|value",
+                    "11"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "11"
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": []
+        },
+        "category unavailable (unknown slug)": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|0|0|value",
+                    "ghost-slug"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": []
+        },
+        "checkbox ''": {
+            "field": "slider_arrow",
+            "meta_in": [
+                [
+                    "_slider_arrow",
+                    ""
+                ]
+            ],
+            "carbon": {
+                "t": "bool",
+                "v": false
+            },
+            "warnings": []
+        },
+        "checkbox '1'": {
+            "field": "slider_arrow",
+            "meta_in": [
+                [
+                    "_slider_arrow",
+                    "1"
+                ]
+            ],
+            "carbon": {
+                "t": "bool",
+                "v": false
+            },
+            "warnings": []
+        },
+        "checkbox 'yes'": {
+            "field": "slider_arrow",
+            "meta_in": [
+                [
+                    "_slider_arrow",
+                    "yes"
+                ]
+            ],
+            "carbon": {
+                "t": "bool",
+                "v": true
+            },
+            "warnings": []
+        },
+        "checkbox missing": {
+            "field": "slider_arrow",
+            "meta_in": [],
+            "carbon": {
+                "t": "bool",
+                "v": false
+            },
+            "warnings": []
+        },
+        "golden category 12 rows (index 10+ order)": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|0|0|value",
+                    "bsfw-test-available"
+                ],
+                [
+                    "_category_slider|category_image|0|0|value",
+                    "100"
+                ],
+                [
+                    "_category_slider|||1|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|1|0|value",
+                    "20240"
+                ],
+                [
+                    "_category_slider|category_image|1|0|value",
+                    "101"
+                ],
+                [
+                    "_category_slider|||2|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|2|0|value",
+                    "bsfw-test-empty"
+                ],
+                [
+                    "_category_slider|category_image|2|0|value",
+                    "102"
+                ],
+                [
+                    "_category_slider|||3|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|3|0|value",
+                    ""
+                ],
+                [
+                    "_category_slider|category_image|3|0|value",
+                    "103"
+                ],
+                [
+                    "_category_slider|||4|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|4|0|value",
+                    "bsfw-test-available"
+                ],
+                [
+                    "_category_slider|category_image|4|0|value",
+                    "104"
+                ],
+                [
+                    "_category_slider|||5|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|5|0|value",
+                    "20240"
+                ],
+                [
+                    "_category_slider|category_image|5|0|value",
+                    "105"
+                ],
+                [
+                    "_category_slider|||6|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|6|0|value",
+                    "bsfw-test-empty"
+                ],
+                [
+                    "_category_slider|category_image|6|0|value",
+                    "106"
+                ],
+                [
+                    "_category_slider|||7|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|7|0|value",
+                    ""
+                ],
+                [
+                    "_category_slider|category_image|7|0|value",
+                    "107"
+                ],
+                [
+                    "_category_slider|||8|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|8|0|value",
+                    "bsfw-test-available"
+                ],
+                [
+                    "_category_slider|category_image|8|0|value",
+                    "108"
+                ],
+                [
+                    "_category_slider|||9|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|9|0|value",
+                    "20240"
+                ],
+                [
+                    "_category_slider|category_image|9|0|value",
+                    "109"
+                ],
+                [
+                    "_category_slider|||10|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|10|0|value",
+                    "bsfw-test-empty"
+                ],
+                [
+                    "_category_slider|category_image|10|0|value",
+                    "110"
+                ],
+                [
+                    "_category_slider|||11|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|11|0|value",
+                    ""
+                ],
+                [
+                    "_category_slider|category_image|11|0|value",
+                    "111"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "bsfw-test-available"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "100"
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "int",
+                                    "v": 20240
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "101"
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "102"
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "103"
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "bsfw-test-available"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "104"
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "int",
+                                    "v": 20240
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "105"
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "106"
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "107"
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "bsfw-test-available"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "108"
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "int",
+                                    "v": 20240
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "109"
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "110"
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "111"
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": []
+        },
+        "golden checkbox 'Yes'": {
+            "field": "hide_title",
+            "meta_in": [
+                [
+                    "_hide_title",
+                    "Yes"
+                ]
+            ],
+            "carbon": {
+                "t": "bool",
+                "v": false
+            },
+            "warnings": []
+        },
+        "golden checkbox 'on'": {
+            "field": "hide_title",
+            "meta_in": [
+                [
+                    "_hide_title",
+                    "on"
+                ]
+            ],
+            "carbon": {
+                "t": "bool",
+                "v": false
+            },
+            "warnings": []
+        },
+        "golden checkbox 'true'": {
+            "field": "hide_title",
+            "meta_in": [
+                [
+                    "_hide_title",
+                    "true"
+                ]
+            ],
+            "carbon": {
+                "t": "bool",
+                "v": false
+            },
+            "warnings": []
+        },
+        "golden duplicate child rows (last wins?)": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|0|0|value",
+                    "20240"
+                ],
+                [
+                    "_category_slider|select_category|0|0|value",
+                    "bsfw-test-available"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "bsfw-test-available"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": []
+        },
+        "golden duplicate marker rows": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|||0|value",
+                    "other"
+                ],
+                [
+                    "_category_slider|select_category|0|0|value",
+                    "bsfw-test-available"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": []
+            },
+            "warnings": []
+        },
+        "golden group marker ''": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|value",
+                    ""
+                ],
+                [
+                    "_category_slider|select_category|0|0|value",
+                    "bsfw-test-available"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": []
+            },
+            "warnings": []
+        },
+        "golden group marker '0'": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|value",
+                    "0"
+                ],
+                [
+                    "_category_slider|select_category|0|0|value",
+                    "bsfw-test-available"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": []
+            },
+            "warnings": []
+        },
+        "golden layer invalid duration kept raw": {
+            "field": "slider_item",
+            "meta_in": [
+                [
+                    "_slider_item|||0|value",
+                    "_"
+                ],
+                [
+                    "_slider_item|main_slider_image|0|0|value",
+                    ""
+                ],
+                [
+                    "_slider_item|slider_title|0|0|value",
+                    "_"
+                ],
+                [
+                    "_slider_item|slider_title:main_slider_title|0:0|0|value",
+                    "T"
+                ],
+                [
+                    "_slider_item|slider_title:animation_duration|0:0|0|value",
+                    "abc"
+                ],
+                [
+                    "_slider_item|slider_title:select_slider_animation|0:0|0|value",
+                    "zoomIn"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "main_slider_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "slider_title"
+                                },
+                                {
+                                    "t": "list",
+                                    "v": [
+                                        {
+                                            "t": "map",
+                                            "v": [
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "_type"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": "_"
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "main_slider_title"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": "T"
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "animation_duration"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": "abc"
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "animation_delay"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": ""
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "select_slider_animation"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": "zoomIn"
+                                                    }
+                                                ]
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": []
+        },
+        "golden layout 'grid'": {
+            "field": "category_layout",
+            "meta_in": [
+                [
+                    "_category_layout",
+                    "grid"
+                ]
+            ],
+            "carbon": {
+                "t": "str",
+                "v": "grid"
+            },
+            "warnings": []
+        },
+        "golden layout invalid": {
+            "field": "category_layout",
+            "meta_in": [
+                [
+                    "_category_layout",
+                    "nope"
+                ]
+            ],
+            "carbon": {
+                "t": "str",
+                "v": "slider"
+            },
+            "warnings": []
+        },
+        "golden perview ' 5'": {
+            "field": "select_perview",
+            "meta_in": [
+                [
+                    "_select_perview",
+                    " 5"
+                ]
+            ],
+            "carbon": {
+                "t": "int",
+                "v": 3
+            },
+            "warnings": []
+        },
+        "golden perview '04'": {
+            "field": "select_perview",
+            "meta_in": [
+                [
+                    "_select_perview",
+                    "04"
+                ]
+            ],
+            "carbon": {
+                "t": "int",
+                "v": 3
+            },
+            "warnings": []
+        },
+        "golden position 'overlay-content'": {
+            "field": "category_content_position",
+            "meta_in": [
+                [
+                    "_category_content_position",
+                    "overlay-content"
+                ]
+            ],
+            "carbon": {
+                "t": "str",
+                "v": "overlay-content"
+            },
+            "warnings": []
+        },
+        "golden position invalid": {
+            "field": "category_content_position",
+            "meta_in": [
+                [
+                    "_category_content_position",
+                    "nope"
+                ]
+            ],
+            "carbon": {
+                "t": "str",
+                "v": "below-content"
+            },
+            "warnings": []
+        },
+        "golden repeater 4-segment child key": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|0|value",
+                    "bsfw-test-available"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": []
+            },
+            "warnings": []
+        },
+        "golden repeater 6-segment child key": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|0|0|value|x",
+                    "bsfw-test-available"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": []
+            },
+            "warnings": []
+        },
+        "golden repeater empty index segment": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category||0|value",
+                    "bsfw-test-available"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "bsfw-test-available"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": []
+        },
+        "golden repeater value_index 0 and 1": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|0|1|value",
+                    "20240"
+                ],
+                [
+                    "_category_slider|select_category|0|0|value",
+                    "bsfw-test-available"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "bsfw-test-available"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": []
+        },
+        "golden repeater value_index 1 only": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|0|1|value",
+                    "bsfw-test-available"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "bsfw-test-available"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": []
+        },
+        "golden root _empty marker plus rows": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|_empty",
+                    ""
+                ],
+                [
+                    "_category_slider|||0|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|0|0|value",
+                    "bsfw-test-available"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "bsfw-test-available"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": []
+        },
+        "golden simple root stored as 5-segment key": {
+            "field": "select_perview",
+            "meta_in": [
+                [
+                    "_select_perview|||0|value",
+                    "6"
+                ]
+            ],
+            "carbon": {
+                "t": "int",
+                "v": 6
+            },
+            "warnings": []
+        },
+        "golden text control characters": {
+            "field": "category_button_text",
+            "meta_in": [
+                [
+                    "_category_button_text",
+                    "a\tb\rc\u0001d"
+                ]
+            ],
+            "carbon": {
+                "t": "str",
+                "v": "a\tb\rc\u0001d"
+            },
+            "warnings": []
+        },
+        "golden text html": {
+            "field": "category_button_text",
+            "meta_in": [
+                [
+                    "_category_button_text",
+                    "<b>x</b> &amp; \"q\""
+                ]
+            ],
+            "carbon": {
+                "t": "str",
+                "v": "<b>x</b> &amp; \"q\""
+            },
+            "warnings": []
+        },
+        "golden text serialized array": {
+            "field": "category_button_text",
+            "meta_in": [
+                [
+                    "_category_button_text",
+                    "a:1:{i:0;s:1:\"x\";}"
+                ]
+            ],
+            "carbon": {
+                "t": "str",
+                "v": "s:18:\"a:1:{i:0;s:1:\"x\";}\";"
+            },
+            "warnings": []
+        },
+        "golden text unicode": {
+            "field": "category_button_text",
+            "meta_in": [
+                [
+                    "_category_button_text",
+                    "Café ☕ 日本"
+                ]
+            ],
+            "carbon": {
+                "t": "str",
+                "v": "Café ☕ 日本"
+            },
+            "warnings": []
+        },
+        "golden unknown property name": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|0|0|foo",
+                    "bsfw-test-available"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": []
+        },
+        "golden uppercase repeater plus real": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_CATEGORY_SLIDER|||0|value",
+                    "_"
+                ],
+                [
+                    "_CATEGORY_SLIDER|select_category|0|0|value",
+                    "bsfw-test-available"
+                ],
+                [
+                    "_category_slider|||0|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|0|0|value",
+                    "20240"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "int",
+                                    "v": 20240
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": []
+        },
+        "height '450px'": {
+            "field": "height_for_min_320",
+            "meta_in": [
+                [
+                    "_height_for_min_320",
+                    "450px"
+                ]
+            ],
+            "carbon": {
+                "t": "str",
+                "v": "450px"
+            },
+            "warnings": []
+        },
+        "height missing": {
+            "field": "height_for_min_320",
+            "meta_in": [],
+            "carbon": {
+                "t": "str",
+                "v": ""
+            },
+            "warnings": []
+        },
+        "image size 'medium'": {
+            "field": "select_image_size",
+            "meta_in": [
+                [
+                    "_select_image_size",
+                    "medium"
+                ]
+            ],
+            "carbon": {
+                "t": "str",
+                "v": "medium"
+            },
+            "warnings": []
+        },
+        "image size invalid": {
+            "field": "select_image_size",
+            "meta_in": [
+                [
+                    "_select_image_size",
+                    "bogus-size"
+                ]
+            ],
+            "carbon": {
+                "t": "str",
+                "v": "thumbnail"
+            },
+            "warnings": []
+        },
+        "image size missing": {
+            "field": "select_image_size",
+            "meta_in": [],
+            "carbon": {
+                "t": "str",
+                "v": "thumbnail"
+            },
+            "warnings": []
+        },
+        "image size woocommerce_thumbnail": {
+            "field": "select_image_size",
+            "meta_in": [
+                [
+                    "_select_image_size",
+                    "woocommerce_thumbnail"
+                ]
+            ],
+            "carbon": {
+                "t": "str",
+                "v": "thumbnail"
+            },
+            "warnings": []
+        },
+        "layer with only title": {
+            "field": "slider_item",
+            "meta_in": [
+                [
+                    "_slider_item|||0|value",
+                    "_"
+                ],
+                [
+                    "_slider_item|main_slider_image|0|0|value",
+                    "12"
+                ],
+                [
+                    "_slider_item|slider_title|0|0|value",
+                    "_"
+                ],
+                [
+                    "_slider_item|slider_title:main_slider_title|0:0|0|value",
+                    "T"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "main_slider_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "12"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "slider_title"
+                                },
+                                {
+                                    "t": "list",
+                                    "v": [
+                                        {
+                                            "t": "map",
+                                            "v": [
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "_type"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": "_"
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "main_slider_title"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": "T"
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "animation_duration"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": ""
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "animation_delay"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": ""
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "select_slider_animation"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": "none"
+                                                    }
+                                                ]
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": []
+        },
+        "layout missing": {
+            "field": "category_layout",
+            "meta_in": [],
+            "carbon": {
+                "t": "str",
+                "v": "slider"
+            },
+            "warnings": []
+        },
+        "legacy image_width": {
+            "field": "image_width",
+            "meta_in": [
+                [
+                    "_image_width",
+                    "300"
+                ]
+            ],
+            "carbon": {
+                "t": "str",
+                "v": "300"
+            },
+            "warnings": []
+        },
+        "legacy use_default_image_size": {
+            "field": "use_default_image_size",
+            "meta_in": [
+                [
+                    "_use_default_image_size",
+                    "yes"
+                ]
+            ],
+            "carbon": {
+                "t": "bool",
+                "v": true
+            },
+            "warnings": []
+        },
+        "lookalike % key only": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category%slider|||0|value",
+                    "_"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": []
+            },
+            "warnings": []
+        },
+        "lookalike _ wildcard key only": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "Xcategory_slider|||0|value",
+                    "_"
+                ],
+                [
+                    "Xcategory_slider|select_category|0|0|value",
+                    "bsfw-test-available"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": []
+            },
+            "warnings": []
+        },
+        "lookalike longer name only": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_sliders|||0|value",
+                    "_"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": []
+            },
+            "warnings": []
+        },
+        "nested layer gap": {
+            "field": "slider_item",
+            "meta_in": [
+                [
+                    "_slider_item|||0|value",
+                    "_"
+                ],
+                [
+                    "_slider_item|slider_title|0|0|value",
+                    "_"
+                ],
+                [
+                    "_slider_item|slider_title|0|2|value",
+                    "_"
+                ],
+                [
+                    "_slider_item|slider_title:main_slider_title|0:2|0|value",
+                    "lost?"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "main_slider_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "slider_title"
+                                },
+                                {
+                                    "t": "list",
+                                    "v": [
+                                        {
+                                            "t": "map",
+                                            "v": [
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "_type"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": "_"
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "main_slider_title"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": ""
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "animation_duration"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": ""
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "animation_delay"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": ""
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "select_slider_animation"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": "none"
+                                                    }
+                                                ]
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": [
+                "2: Undefined array key 2"
+            ]
+        },
+        "nested two slides, layers 2/1": {
+            "field": "slider_item",
+            "meta_in": [
+                [
+                    "_slider_item|||0|value",
+                    "_"
+                ],
+                [
+                    "_slider_item|||1|value",
+                    "_"
+                ],
+                [
+                    "_slider_item|main_slider_image|0|0|value",
+                    "12"
+                ],
+                [
+                    "_slider_item|main_slider_image|1|0|value",
+                    "13"
+                ],
+                [
+                    "_slider_item|slider_title|0|0|value",
+                    "_"
+                ],
+                [
+                    "_slider_item|slider_title|0|1|value",
+                    "_"
+                ],
+                [
+                    "_slider_item|slider_title|1|0|value",
+                    "_"
+                ],
+                [
+                    "_slider_item|slider_title:main_slider_title|0:0|0|value",
+                    "S0L0"
+                ],
+                [
+                    "_slider_item|slider_title:main_slider_title|0:1|0|value",
+                    "S0L1 \"q\" <b>x</b>"
+                ],
+                [
+                    "_slider_item|slider_title:main_slider_title|1:0|0|value",
+                    "S1L0\nline2"
+                ],
+                [
+                    "_slider_item|slider_title:select_slider_animation|0:0|0|value",
+                    "fadeIn"
+                ],
+                [
+                    "_slider_item|slider_title:select_slider_animation|0:1|0|value",
+                    "notAnAnimation"
+                ],
+                [
+                    "_slider_item|slider_title:animation_duration|1:0|0|value",
+                    "0.5s"
+                ],
+                [
+                    "_slider_item|slider_title:animation_delay|1:0|0|value",
+                    "0.2s"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "main_slider_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "12"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "slider_title"
+                                },
+                                {
+                                    "t": "list",
+                                    "v": [
+                                        {
+                                            "t": "map",
+                                            "v": [
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "_type"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": "_"
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "main_slider_title"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": "S0L0"
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "animation_duration"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": ""
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "animation_delay"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": ""
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "select_slider_animation"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": "fadeIn"
+                                                    }
+                                                ]
+                                            ]
+                                        },
+                                        {
+                                            "t": "map",
+                                            "v": [
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "_type"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": "_"
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "main_slider_title"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": "S0L1 \"q\" <b>x</b>"
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "animation_duration"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": ""
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "animation_delay"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": ""
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "select_slider_animation"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": "none"
+                                                    }
+                                                ]
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "main_slider_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "13"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "slider_title"
+                                },
+                                {
+                                    "t": "list",
+                                    "v": [
+                                        {
+                                            "t": "map",
+                                            "v": [
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "_type"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": "_"
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "main_slider_title"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": "S1L0\nline2"
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "animation_duration"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": "0.5s"
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "animation_delay"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": "0.2s"
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "t": "str",
+                                                        "v": "select_slider_animation"
+                                                    },
+                                                    {
+                                                        "t": "str",
+                                                        "v": "none"
+                                                    }
+                                                ]
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": []
+        },
+        "perview '6'": {
+            "field": "select_perview",
+            "meta_in": [
+                [
+                    "_select_perview",
+                    "6"
+                ]
+            ],
+            "carbon": {
+                "t": "int",
+                "v": 6
+            },
+            "warnings": []
+        },
+        "perview invalid '9'": {
+            "field": "select_perview",
+            "meta_in": [
+                [
+                    "_select_perview",
+                    "9"
+                ]
+            ],
+            "carbon": {
+                "t": "int",
+                "v": 3
+            },
+            "warnings": []
+        },
+        "perview missing": {
+            "field": "select_perview",
+            "meta_in": [],
+            "carbon": {
+                "t": "int",
+                "v": 3
+            },
+            "warnings": []
+        },
+        "position missing": {
+            "field": "category_content_position",
+            "meta_in": [],
+            "carbon": {
+                "t": "str",
+                "v": "below-content"
+            },
+            "warnings": []
+        },
+        "repeater _type child (corrupt)": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|_type|0|0|value",
+                    "x"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": []
+            },
+            "warnings": []
+        },
+        "repeater empty marker": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|_empty",
+                    ""
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": []
+            },
+            "warnings": []
+        },
+        "repeater foreign marker": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|value",
+                    "other"
+                ],
+                [
+                    "_category_slider|select_category|0|0|value",
+                    "bsfw-test-available"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": []
+            },
+            "warnings": []
+        },
+        "repeater gap 0,2": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|0|0|value",
+                    "bsfw-test-available"
+                ],
+                [
+                    "_category_slider|||2|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|2|0|value",
+                    "bsfw-test-available"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "bsfw-test-available"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": [
+                "2: Undefined array key 2"
+            ]
+        },
+        "repeater gap 1,2 (no 0)": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||1|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|1|0|value",
+                    "bsfw-test-available"
+                ],
+                [
+                    "_category_slider|||2|value",
+                    "_"
+                ]
+            ],
+            "carbon": {
+                "t": "map",
+                "v": [
+                    [
+                        {
+                            "t": "int",
+                            "v": 1
+                        },
+                        {
+                            "t": "map",
+                            "v": [
+                                [
+                                    {
+                                        "t": "str",
+                                        "v": "_type"
+                                    },
+                                    {
+                                        "t": "str",
+                                        "v": "_"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "t": "str",
+                                        "v": "select_category"
+                                    },
+                                    {
+                                        "t": "str",
+                                        "v": "bsfw-test-available"
+                                    }
+                                ],
+                                [
+                                    {
+                                        "t": "str",
+                                        "v": "category_image"
+                                    },
+                                    {
+                                        "t": "str",
+                                        "v": ""
+                                    }
+                                ]
+                            ]
+                        }
+                    ]
+                ]
+            },
+            "warnings": [
+                "2: Undefined array key 2"
+            ]
+        },
+        "repeater missing": {
+            "field": "category_slider",
+            "meta_in": [],
+            "carbon": {
+                "t": "list",
+                "v": []
+            },
+            "warnings": []
+        },
+        "repeater orphan legacy child": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|category_custom_url|0|0|value",
+                    "http://x"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": []
+        },
+        "repeater row, image missing": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|0|0|value",
+                    "bsfw-test-available"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "bsfw-test-available"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": []
+        },
+        "repeater row, image string": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|0|0|value",
+                    "bsfw-test-available"
+                ],
+                [
+                    "_category_slider|category_image|0|0|value",
+                    "12"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "bsfw-test-available"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "12"
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": []
+        },
+        "repeater rows without marker": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|select_category|0|0|value",
+                    "bsfw-test-available"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "bsfw-test-available"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": []
+        },
+        "repeater three rows ordered": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_category_slider|||0|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|||1|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|||2|value",
+                    "_"
+                ],
+                [
+                    "_category_slider|select_category|0|0|value",
+                    "bsfw-test-available"
+                ],
+                [
+                    "_category_slider|select_category|1|0|value",
+                    "20240"
+                ],
+                [
+                    "_category_slider|select_category|2|0|value",
+                    ""
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "bsfw-test-available"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "int",
+                                    "v": 20240
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ]
+                        ]
+                    },
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "select_category"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "category_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": ""
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": []
+        },
+        "slide with empty layer marker": {
+            "field": "slider_item",
+            "meta_in": [
+                [
+                    "_slider_item|||0|value",
+                    "_"
+                ],
+                [
+                    "_slider_item|main_slider_image|0|0|value",
+                    "12"
+                ],
+                [
+                    "_slider_item|slider_title|0|0|_empty",
+                    ""
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "main_slider_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "12"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "slider_title"
+                                },
+                                {
+                                    "t": "list",
+                                    "v": []
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": []
+        },
+        "slide without layers, no marker": {
+            "field": "slider_item",
+            "meta_in": [
+                [
+                    "_slider_item|||0|value",
+                    "_"
+                ],
+                [
+                    "_slider_item|main_slider_image|0|0|value",
+                    "12"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": [
+                    {
+                        "t": "map",
+                        "v": [
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "_type"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "_"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "main_slider_image"
+                                },
+                                {
+                                    "t": "str",
+                                    "v": "12"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "str",
+                                    "v": "slider_title"
+                                },
+                                {
+                                    "t": "list",
+                                    "v": []
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "warnings": []
+        },
+        "special missing post repeater": {
+            "field": "category_slider",
+            "carbon": {
+                "t": "list",
+                "v": []
+            },
+            "warnings": []
+        },
+        "special missing post text": {
+            "field": "category_button_text",
+            "carbon": {
+                "t": "str",
+                "v": "Shop"
+            },
+            "warnings": []
+        },
+        "special post 0 text default": {
+            "field": "category_button_text",
+            "carbon": {
+                "t": "str",
+                "v": "Shop"
+            },
+            "warnings": []
+        },
+        "special unknown field": {
+            "field": "not_a_field",
+            "carbon": {
+                "t": "null"
+            },
+            "warnings": []
+        },
+        "type 'main_slider'": {
+            "field": "select_slider_type",
+            "meta_in": [
+                [
+                    "_select_slider_type",
+                    "main_slider"
+                ]
+            ],
+            "carbon": {
+                "t": "str",
+                "v": "main_slider"
+            },
+            "warnings": []
+        },
+        "type invalid 'x'": {
+            "field": "select_slider_type",
+            "meta_in": [
+                [
+                    "_select_slider_type",
+                    "x"
+                ]
+            ],
+            "carbon": {
+                "t": "str",
+                "v": "category_slider"
+            },
+            "warnings": []
+        },
+        "type missing": {
+            "field": "select_slider_type",
+            "meta_in": [],
+            "carbon": {
+                "t": "str",
+                "v": "category_slider"
+            },
+            "warnings": []
+        },
+        "uppercase repeater keys only": {
+            "field": "category_slider",
+            "meta_in": [
+                [
+                    "_CATEGORY_SLIDER|||0|value",
+                    "_"
+                ],
+                [
+                    "_CATEGORY_SLIDER|select_category|0|0|value",
+                    "bsfw-test-available"
+                ]
+            ],
+            "carbon": {
+                "t": "list",
+                "v": []
+            },
+            "warnings": [
+                "2: Undefined array key \"CATEGORY_SLIDER\""
+            ]
+        },
+        "uppercase simple + real key": {
+            "field": "select_perview",
+            "meta_in": [
+                [
+                    "_SELECT_PERVIEW",
+                    "6"
+                ],
+                [
+                    "_select_perview",
+                    "5"
+                ]
+            ],
+            "carbon": {
+                "t": "int",
+                "v": 5
+            },
+            "warnings": []
+        },
+        "uppercase simple key only": {
+            "field": "select_perview",
+            "meta_in": [
+                [
+                    "_SELECT_PERVIEW",
+                    "6"
+                ]
+            ],
+            "carbon": {
+                "t": "int",
+                "v": 3
+            },
+            "warnings": []
+        },
+        "uppercase text key only": {
+            "field": "category_button_text",
+            "meta_in": [
+                [
+                    "_CATEGORY_BUTTON_TEXT",
+                    "Upper"
+                ]
+            ],
+            "carbon": {
+                "t": "str",
+                "v": ""
+            },
+            "warnings": []
+        }
+    }
+}
