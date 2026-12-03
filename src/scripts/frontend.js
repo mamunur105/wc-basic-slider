@@ -108,7 +108,11 @@
 			if (el.bsfwSwiper && 'function' === typeof el.bsfwSwiper.destroy) {
 				el.bsfwSwiper.destroy(true, true);
 			}
+			if ('function' === typeof el.bsfwUnwatchImages) {
+				el.bsfwUnwatchImages();
+			}
 			el.bsfwSwiper = null;
+			el.bsfwUnwatchImages = null;
 			return false;
 		});
 	}
@@ -167,12 +171,60 @@
 	 */
 	function double_row_height(scope) {
 		$(scope && scope.nodeType ? scope : document).find('.category_slider_2').each(function() {
-			var $slider = $(this);
-			var slideHeight = $slider.find('.swiper-slide').outerHeight();
-			if (slideHeight) {
-				$slider.height(30 + (slideHeight * 2));
+			fit_double_row(this);
+		});
+	}
+
+	/**
+	 * Size one double-row slider to two rows of its first slide (skipped while the slide has no height yet).
+	 *
+	 * @param {Element} el Slider element.
+	 */
+	function fit_double_row(el) {
+		var $slider = $(el);
+		var slideHeight = $slider.find('.swiper-slide').outerHeight();
+		if (slideHeight) {
+			$slider.height(30 + (slideHeight * 2));
+		}
+	}
+
+	/**
+	 * Re-fit a double-row slider when its images finish loading (a slider rendered by Elementor, or with lazy
+	 * images, is measured before they load). Images already loaded need nothing: the slider was just measured.
+	 * Bound once per slider; several loads in one frame cause one measurement; the listeners are removed when
+	 * the slider is removed from the page (see cleanup()).
+	 *
+	 * @param {Element} el Slider element.
+	 */
+	function watch_double_row_images(el) {
+		if (el.bsfwUnwatchImages) {
+			return;
+		}
+		var pending = [];
+		var frame = 0;
+		var schedule = window.requestAnimationFrame ? window.requestAnimationFrame.bind(window) : function(callback) {
+			return window.setTimeout(callback, 16);
+		};
+		var refit = function() {
+			if (!frame) {
+				frame = schedule(function() {
+					frame = 0;
+					fit_double_row(el);
+				});
+			}
+		};
+		$(el).find('img').each(function() {
+			if (!this.complete) {
+				this.addEventListener('load', refit);
+				pending.push(this);
 			}
 		});
+		el.bsfwUnwatchImages = function() {
+			pending.forEach(function(img) {
+				img.removeEventListener('load', refit);
+			});
+			pending = [];
+		};
 	}
 	$(window).on('load resize', function() {
 		double_row_height(document);
@@ -345,6 +397,11 @@
 		category_slider(scope);
 		related_product_slider(scope);
 		double_row_height(scope);
+		$(scope).find('.category_slider_2').each(function() {
+			if (this.bsfwSwiper) {
+				watch_double_row_images(this);
+			}
+		});
 	}
 
 	/**

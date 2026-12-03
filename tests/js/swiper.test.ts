@@ -62,8 +62,39 @@ interface Slider {
 	isConnected: boolean;
 	slideHeight?: number;
 	swiper?: unknown;
+	images: Img[];
 	getAttribute: (name: string) => string | null;
 	querySelector: (selector: string) => { id: string } | null;
+}
+
+/** Image stub: `complete` plus load listeners. */
+interface Img {
+	complete: boolean;
+	listeners: Array<() => void>;
+	addEventListener: (type: string, listener: () => void) => void;
+	removeEventListener: (type: string, listener: () => void) => void;
+}
+
+/** Per-slider overrides for rendered sliders: attributes, slide height, controls, images (`complete` flags). */
+interface Own {
+	attrs?: Record<string, string>;
+	slideHeight?: number;
+	arrows?: boolean;
+	dots?: boolean;
+	images?: boolean[];
+}
+
+/** An image stub whose load listeners can be fired. */
+function image(complete: boolean): Img {
+	const img: Img = {
+		complete,
+		listeners: [],
+		addEventListener: (type, listener) => 'load' === type && img.listeners.push(listener),
+		removeEventListener: (_type, listener) => {
+			img.listeners = img.listeners.filter((l) => l !== listener);
+		},
+	};
+	return img;
 }
 
 /** Container rendered later (e.g. an Elementor widget): sliders per selector. */
@@ -76,6 +107,8 @@ interface Scope {
 interface Env {
 	/** `present`: elementorFrontend exists when the script runs; `late`: it appears later (frontend/init event). */
 	elementor?: 'present' | 'late';
+	/** Image `complete` flags of the page sliders, per selector and element index. */
+	pageImages?: Record<string, boolean[][]>;
 }
 
 /**
@@ -99,15 +132,18 @@ function runFrontend(counts: Record<string, number>, perView: Record<string, str
 	const logs: unknown[][] = [];
 	const elementorActions: Record<string, Array<(...args: unknown[]) => void>> = {};
 	const elementorFrontend = { hooks: { addAction: (name: string, callback: (...args: unknown[]) => void) => (elementorActions[name] = elementorActions[name] || []).push(callback) } };
+	const frames: Array<() => void> = [];
 	const win: Record<string, unknown> = 'present' === env.elementor ? { elementorFrontend } : {};
+	win.requestAnimationFrame = (callback: () => void) => frames.push(callback);
 	const doc = { nodeType: 9 };
 	const scopes: Scope[] = [];
 	const elements: Record<string, Slider[]> = {};
-	const makeSlider = (selector: string, i: number, id: string, own: { attrs?: Record<string, string>; slideHeight?: number; arrows?: boolean; dots?: boolean } = {}): Slider => ({
+	const makeSlider = (selector: string, i: number, id: string, own: Own = {}): Slider => ({
 		id,
 		nodeType: 1,
 		isConnected: true,
 		slideHeight: own.slideHeight,
+		images: (own.images || []).map(image),
 		// Only direct-child lookups resolve: the script must never search the page or nested markup.
 		querySelector: (query: string) => {
 			const has = { arrows: true, dots: true, ...((controls[selector] || [])[i] || {}), ...('arrows' in own ? { arrows: own.arrows } : {}), ...('dots' in own ? { dots: own.dots } : {}) };
@@ -136,6 +172,9 @@ function runFrontend(counts: Record<string, number>, perView: Record<string, str
 		get: () => list,
 		on: () => undefined,
 		find: (child: string) => {
+			if (child === 'img') {
+				return wrap(list.flatMap((node) => node.images || []));
+			}
 			if (child === '.swiper-slide') {
 				return { outerHeight: () => (list.length ? list[0].slideHeight : undefined) };
 			}
@@ -159,7 +198,7 @@ function runFrontend(counts: Record<string, number>, perView: Record<string, str
 	};
 	jq.fn = {};
 	Object.entries(counts).forEach(([selector, n]) => {
-		elements[selector] = Array.from({ length: n }, (_, i) => makeSlider(selector, i, `${selector}#${i}`, { slideHeight: (slideHeights[selector] || [])[i] }));
+		elements[selector] = Array.from({ length: n }, (_, i) => makeSlider(selector, i, `${selector}#${i}`, { slideHeight: (slideHeights[selector] || [])[i], images: ((env.pageImages || {})[selector] || [])[i] }));
 	});
 	const context = createContext({
 		jQuery: jq,
@@ -186,7 +225,7 @@ function runFrontend(counts: Record<string, number>, perView: Record<string, str
 		logs,
 		elementorActions,
 		/** Add a container with new sliders to the page (not initialised until something asks). */
-		render: (name: string, sliders: Record<string, Array<{ attrs?: Record<string, string>; slideHeight?: number; arrows?: boolean; dots?: boolean }>>): Scope => {
+		render: (name: string, sliders: Record<string, Own[]>): Scope => {
 			const scope: Scope = { nodeType: 1, contents: {} };
 			Object.entries(sliders).forEach(([selector, list]) => {
 				scope.contents[selector] = list.map((own, i) => makeSlider(selector, i, `${name}${selector}#${i}`, own));
@@ -204,6 +243,13 @@ function runFrontend(counts: Record<string, number>, perView: Record<string, str
 			}
 		},
 		/** Elementor runReadyTrigger(): every element_ready/global callback with the jQuery-wrapped scope. */
+		/** Run the pending animation frames; returns how many ran. */
+		flushFrames: () => frames.splice(0).map((callback) => callback()).length,
+		/** An image finished loading: mark it complete and fire its load listeners. */
+		loadImage: (img: Img) => {
+			img.complete = true;
+			img.listeners.slice().forEach((listener) => listener());
+		},
 		elementReady: (scope: Scope) => (elementorActions['frontend/element_ready/global'] || []).forEach((callback) => callback(jq(scope), jq)),
 	};
 }
@@ -402,6 +448,56 @@ test('Elementor: several sliders in one page and widget keep their own controls 
 	assert.deepEqual(plain(byId['b.related_product#0'].navigation), { nextEl: { id: 'b.related_product#0>next' }, prevEl: { id: 'b.related_product#0>prev' } });
 	run.elementReady(a);
 	assert.equal(run.created.length, 5, 'scope re-run does not touch other widgets or duplicate');
+});
+
+test('two-row height: re-fit after images load (Elementor render), once per frame, per slider', () => {
+	const run = runFrontend({}, {}, undefined, {}, {}, {}, { elementor: 'present' });
+	const widget = run.render('w', { '.category_slider_2': [{ slideHeight: 0, images: [false, false, true] }, { slideHeight: 50, images: [true] }] });
+	run.elementReady(widget);
+	const [a, b] = widget.contents['.category_slider_2'];
+	assert.equal(run.heights['w.category_slider_2#0'], undefined, 'not measured while images load');
+	assert.equal(run.heights['w.category_slider_2#1'], 130, 'loaded slider measured at once');
+	assert.deepEqual(a.images.map((img) => img.listeners.length), [1, 1, 0], 'listeners only on images still loading');
+	assert.deepEqual(b.images.map((img) => img.listeners.length), [0], 'no listener when all images are loaded');
+	a.slideHeight = 100;
+	run.loadImage(a.images[0]);
+	run.loadImage(a.images[1]);
+	assert.equal(run.flushFrames(), 1, 'two loads in one frame: one measurement');
+	assert.equal(run.heights['w.category_slider_2#0'], 230, 'height fixed after images load');
+	assert.equal(run.heights['w.category_slider_2#1'], 130, 'other slider untouched');
+	run.elementReady(widget);
+	run.elementReady(widget);
+	assert.deepEqual(a.images.map((img) => img.listeners.length), [1, 1, 0], 'no duplicate listeners on repeated element_ready');
+});
+
+test('two-row height: resize still re-fits, and removed widgets drop their image listeners', () => {
+	const run = runFrontend({}, {}, undefined, {}, {}, {}, { elementor: 'present' });
+	const first = run.render('v1', { '.category_slider_2': [{ slideHeight: 40, images: [false] }] });
+	run.elementReady(first);
+	const img = first.contents['.category_slider_2'][0].images[0];
+	assert.equal(img.listeners.length, 1);
+	first.contents['.category_slider_2'][0].slideHeight = 60;
+	run.windowEvents.resize();
+	assert.equal(run.heights['v1.category_slider_2#0'], 150, 'resize behaviour kept');
+	run.remove(first);
+	run.elementReady(run.render('v2', { '.category_slider_2': [{ slideHeight: 40 }] }));
+	assert.equal(img.listeners.length, 0, 'listeners of the removed slider are gone');
+	assert.deepEqual(run.destroyed, ['v1.category_slider_2#0']);
+	run.loadImage(img);
+	assert.equal(run.flushFrames(), 0, 'late load of a removed image measures nothing');
+});
+
+test('two-row height on a normal page (no Elementor): images loading late re-fit only their own slider', () => {
+	const run = runFrontend({ '.category_slider_2': 2 }, {}, undefined, {}, { '.category_slider_2': [0, 80] }, {}, { pageImages: { '.category_slider_2': [[false], [true]] } });
+	const [a, b] = run.created.map((item) => item.el as Slider);
+	assert.equal(run.heights['.category_slider_2#1'], 190);
+	assert.equal(run.heights['.category_slider_2#0'], undefined, 'not measured yet');
+	assert.equal(b.images[0].listeners.length, 0);
+	a.slideHeight = 70;
+	run.loadImage(a.images[0]);
+	run.flushFrames();
+	assert.equal(run.heights['.category_slider_2#0'], 170);
+	assert.equal(run.heights['.category_slider_2#1'], 190, 'other slider unchanged');
 });
 
 test('a slider initialised by another script (el.swiper already set) is left alone', () => {
