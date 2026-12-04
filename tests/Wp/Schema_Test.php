@@ -106,6 +106,12 @@ class Schema_Test extends Test_Case {
 			if ( 'category' === $definition['options'] ) {
 				$ours = array_intersect_key( $ours, array_flip( Golden_Codec::KEPT_CATEGORIES ) );
 			}
+			if ( 'image_size' === $definition['options'] ) {
+				// `full` is offered by the plugin since 3.0.0, appended so the Carbon Fields read fallback is unchanged.
+				$keys = array_keys( $ours );
+				$this->assert_same( Slider_Schema::IMAGE_SIZE_FULL, end( $keys ), $path . ' full appended' );
+				unset( $ours[ Slider_Schema::IMAGE_SIZE_FULL ] );
+			}
 			$this->assert_same( array_keys( Golden_Codec::decode( $golden['options'] ) ), array_keys( $ours ), $path . ' option keys (golden)' );
 		}
 		if ( Slider_Schema::TYPE_COMPLEX === $definition['type'] ) {

@@ -74,6 +74,28 @@ class Slider_Repository {
 	}
 
 	/**
+	 * Image size the slider displays: the stored size when it is a valid option, otherwise `full`.
+	 *
+	 * get_compat() keeps the Carbon Fields fallback (the first registered size, usually `thumbnail`), which
+	 * stretched small images across the slider; this resolver is used for output and for the editor instead.
+	 *
+	 * @param int $post_id Slider post ID.
+	 *
+	 * @return string Image size name for wp_get_attachment_image_src().
+	 */
+	public function display_image_size( $post_id ) {
+		$tree = Carbon_Key_Codec::value_tree( $this->raw_meta( $post_id ), 'select_image_size' );
+		if ( null !== $tree ) {
+			$match = Slider_Schema::match_option( $this->first_value( (array) $tree ), Slider_Schema::options( 'image_size' ) );
+			if ( null !== $match ) {
+				return (string) $match;
+			}
+		}
+
+		return Slider_Schema::IMAGE_SIZE_FULL;
+	}
+
+	/**
 	 * Fingerprint of the stored data of a repeater, used to detect forms built from stale data.
 	 *
 	 * An HMAC (site salt) of the post ID, the repeater path and every exact-case raw meta row of that repeater
@@ -106,6 +128,8 @@ class Slider_Repository {
 	 * `fields`: every root field in get() format, except repeater rows carry `_source` (their stored index) instead
 	 * of `_type`, and rows with stored nested repeaters carry `_fingerprints` (`child => fingerprint`).
 	 * `fingerprints`: `root repeater => fingerprint`.
+	 * `select_image_size` is the size the slider displays (display_image_size()), so the editor shows `full`
+	 * when no valid size is stored and leaving it untouched keeps nothing stored.
 	 *
 	 * @param int $post_id Slider post ID.
 	 *
@@ -117,7 +141,7 @@ class Slider_Repository {
 			'fingerprints' => array(),
 		);
 		foreach ( Slider_Schema::fields() as $name => $definition ) {
-			$value = $this->get( $post_id, $name );
+			$value = 'select_image_size' === $name ? $this->display_image_size( $post_id ) : $this->get( $post_id, $name );
 			if ( Slider_Schema::TYPE_COMPLEX === $definition['type'] ) {
 				$state['fingerprints'][ $name ] = $this->fingerprint( $post_id, array( $name ) );
 				$value                          = $this->form_rows( $post_id, $definition, $value, array( $name ), array() );

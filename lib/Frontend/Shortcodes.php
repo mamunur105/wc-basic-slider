@@ -114,24 +114,68 @@ class Shortcodes {
 	}
 
 	/**
-	 * Shortcode handles class
+	 * `[bs_slider]` handler: renders the slider by its saved type (see render_slider()).
 	 *
-	 * @param  array $atts shortcodew attribute.
-	 * @param  mixed $content shortcode default content.
+	 * @param array|string $atts    Shortcode attributes (`slider_id`).
+	 * @param mixed        $content Enclosed content (unused).
 	 *
 	 * @return string
 	 */
-	public function bs_slider_shortcode( $atts, $content ) {
-		$data = shortcode_atts(
+	public function bs_slider_shortcode( $atts, $content = null ) {
+		return $this->render_slider( $atts );
+	}
+
+	/**
+	 * `[woocategory_slider]` handler: renders the slider by its saved type (see render_slider()).
+	 *
+	 * @param array|string $atts    Shortcode attributes (`slider_id`).
+	 * @param mixed        $content Enclosed content (unused).
+	 *
+	 * @return string
+	 */
+	public function woocategory_slider_shortcode( $atts, $content = null ) {
+		return $this->render_slider( $atts );
+	}
+
+	/**
+	 * Render a slider by the type saved on it, whichever of the two shortcode names was used.
+	 *
+	 * The editor offers `[bs_slider]` for promotional sliders and `[woocategory_slider]` for category sliders;
+	 * changing a slider's type must not leave an existing shortcode rendering the other layout. A missing type
+	 * reads as a category slider, as everywhere else.
+	 *
+	 * @param array|string $atts Shortcode attributes (`slider_id`).
+	 *
+	 * @return string Slider markup, or '' for a missing, invalid or non-slider ID.
+	 */
+	private function render_slider( $atts ) {
+		$data      = shortcode_atts(
 			array(
 				'slider_id' => '',
 			),
 			$atts
 		);
-		if ( ! $data['slider_id'] ) {
-			return;
+		$slider_id = is_scalar( $data['slider_id'] ) ? absint( $data['slider_id'] ) : 0;
+		if ( ! $slider_id || BSFW_POST_TYPE !== get_post_type( $slider_id ) ) {
+			return '';
 		}
-		$slider_id = $data['slider_id'];
+
+		if ( 'main_slider' === $this->repository->get_compat( $slider_id, 'select_slider_type' ) ) {
+			return $this->render_main_slider( $slider_id );
+		}
+
+		return $this->render_category_slider( $slider_id );
+	}
+
+	/**
+	 * Markup of a promotional (main) slider.
+	 *
+	 * @param int $slider_id Slider post ID.
+	 *
+	 * @return string
+	 */
+	private function render_main_slider( $slider_id ) {
+		$data = array( 'slider_id' => $slider_id );
 		$this->enqueue_assets();
 
 		$result = '';
@@ -150,7 +194,7 @@ class Shortcodes {
 				$slider_item       = $this->meta( 'slider_item' );
 				$show_pagination   = $this->meta( 'slider_pagination' );
 				$show_arrow        = $this->meta( 'slider_arrow' );
-				$select_image_size = $this->meta( 'select_image_size' );
+				$select_image_size = $this->repository->display_image_size( get_the_ID() );
 
 				$height_for_min_1200 = $this->meta( 'height_for_min_1200' );
 				$height_for_min_992  = $this->meta( 'height_for_min_992' );
@@ -223,23 +267,14 @@ class Shortcodes {
 		return $result;
 	}
 	/**
-	 * Woocommearce shortcode handler.
+	 * Markup of a WooCommerce category slider.
 	 *
-	 * @param array $atts shortcode attribute.
-	 * @param mixed $contant others content.
-	 * @return void
+	 * @param int $slider_id Slider post ID.
+	 *
+	 * @return string
 	 */
-	public function woocategory_slider_shortcode( $atts, $contant ) {
-		$data = shortcode_atts(
-			array(
-				'slider_id' => '',
-			),
-			$atts
-		);
-		$slider_id = $data['slider_id'];
-		if ( ! $slider_id ) {
-			return;
-		}
+	private function render_category_slider( $slider_id ) {
+		$data = array( 'slider_id' => $slider_id );
 
 		$result = '';
 		ob_start();
@@ -264,7 +299,7 @@ class Shortcodes {
 				$data['content_position']       = $this->meta( 'category_content_position' );
 				$data['hide_title']             = $this->meta( 'hide_title' );
 				$data['hide_button']            = $this->meta( 'hide_button' );
-				$data['select_image_size']      = $this->meta( 'select_image_size' );
+				$data['select_image_size']      = $this->repository->display_image_size( get_the_ID() );
 				$classes                = array();
 				if ( $data['show_pagination'] ) {
 					$classes[] = 'cat-slider-pagination';

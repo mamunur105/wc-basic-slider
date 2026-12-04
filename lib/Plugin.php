@@ -113,6 +113,7 @@ class Plugin {
 		$this->loader->add_action( 'wp_ajax_bsfw_rate_the_plugin', $notice, 'rate_the_plugin_action' );
 		$this->loader->add_action( 'admin_init', $dependencies, 'check' );
 		$this->loader->add_action( 'init', $post_type, 'register_bs_slider', 0 );
+		$this->loader->add_filter( 'use_block_editor_for_post_type', $post_type, 'disable_block_editor', 10, 2 );
 		$this->loader->add_filter( 'manage_' . $post_type->slug . '_posts_columns', $post_type, 'set_shortocode_column' );
 		$this->loader->add_action( 'manage_' . $post_type->slug . '_posts_custom_column', $post_type, 'shortocode_column_data', 10, 2 );
 		$this->loader->add_action( 'init', Slider_Schema::class, 'capture_options', 0 );

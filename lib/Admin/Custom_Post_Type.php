@@ -82,6 +82,27 @@ class Custom_Post_Type {
 	}
 
 	/**
+	 * `use_block_editor_for_post_type` callback: sliders use the classic edit screen.
+	 *
+	 * The Slider Settings meta box is built for the classic form: it is submitted with the post, the page reloads
+	 * with fresh form state and fingerprints, and the save result is shown. The block editor saves meta boxes in
+	 * the background without reloading them, so a second save could be rejected as stale without any notice.
+	 * Other post types keep whatever the site decided.
+	 *
+	 * @param bool   $use_block_editor Whether the post type uses the block editor.
+	 * @param string $post_type        Post type.
+	 *
+	 * @return bool
+	 */
+	public function disable_block_editor( $use_block_editor, $post_type ) {
+		if ( $this->slug === $post_type ) {
+			return false;
+		}
+
+		return $use_block_editor;
+	}
+
+	/**
 	 * Register shortcode column
 	 *
 	 * @param string $columns Table column.

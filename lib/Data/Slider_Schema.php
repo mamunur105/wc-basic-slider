@@ -82,6 +82,11 @@ class Slider_Schema {
 	const FORMAT_TIME = '/^\d+(\.\d+)?m?s$/D';
 
 	/**
+	 * Image size used when a slider has no valid image size stored (the original upload).
+	 */
+	const IMAGE_SIZE_FULL = 'full';
+
+	/**
 	 * Option lists captured at field-registration time, keyed by option source.
 	 *
 	 * @var array
@@ -260,7 +265,7 @@ class Slider_Schema {
 					'6' => '6',
 				);
 			case 'image_size':
-				self::$captured['image_size'] = Helpers::get_all_image_sizes();
+				self::$captured['image_size'] = self::image_size_options();
 
 				return self::$captured['image_size'];
 			case 'animation':
@@ -270,6 +275,23 @@ class Slider_Schema {
 		}
 
 		return array();
+	}
+
+	/**
+	 * Image size options: every registered size (the first stays the Carbon Fields read fallback), then `full`.
+	 *
+	 * `full` is appended rather than prepended so stored values read exactly as before; the editor and the
+	 * frontend use Slider_Repository::display_image_size() to default to it.
+	 *
+	 * @return array `size => label`.
+	 */
+	private static function image_size_options() {
+		$sizes = Helpers::get_all_image_sizes();
+		if ( ! isset( $sizes[ self::IMAGE_SIZE_FULL ] ) ) {
+			$sizes[ self::IMAGE_SIZE_FULL ] = self::IMAGE_SIZE_FULL;
+		}
+
+		return $sizes;
 	}
 
 	/**
