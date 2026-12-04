@@ -16,7 +16,7 @@ const distDir = path.join(root, 'dist');
 const target = path.join(distDir, slug);
 
 // Shipped files and folders; everything else (src, tests, node_modules, configs, lockfiles) stays out.
-const includes = ['assets', 'languages', 'lib', 'templates', 'vendor', 'basic-slider.php', 'index.php', 'LICENSE.txt', 'readme.txt', 'uninstall.php'];
+const includes = ['assets', 'languages', 'lib', 'templates', 'vendor', 'basic-slider.php', 'composer.json', 'index.php', 'LICENSE.txt', 'readme.txt', 'uninstall.php'];
 
 /**
  * Whether a path may be copied: no source maps.

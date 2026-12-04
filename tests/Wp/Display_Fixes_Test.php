@@ -207,12 +207,15 @@ class Display_Fixes_Test extends Test_Case {
 	public function test_image_size_defaults_to_full() {
 		$options = Slider_Schema::options( 'image_size' );
 		$keys    = array_keys( $options );
-		$first   = get_intermediate_image_sizes()[0];
+		$first   = $keys[0];
 		$this->assert_true( isset( $options['full'] ), 'full is offered' );
 		$this->assert_same( 'full', end( $keys ), 'full is appended after the registered sizes' );
-		foreach ( get_intermediate_image_sizes() as $size ) {
+		// The list is captured at init priority 0 (Carbon Fields parity), before plugins such as WooCommerce
+		// register their own sizes, so only the core sizes are checked here.
+		foreach ( array( 'thumbnail', 'medium', 'large', '2048x2048' ) as $size ) {
 			$this->assert_true( isset( $options[ $size ] ), $size . ' still offered' );
 		}
+		$this->assert_same( 'thumbnail', $first, 'first option (Carbon Fields read fallback) unchanged' );
 
 		$repo  = new Slider_Repository();
 		$cases = array(
