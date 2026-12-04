@@ -4,7 +4,7 @@
  * Plugin URI:        https://wordpress.org/plugins/wc-basic-slider
  * Description:       This is for woocommerce Category,Related product, And also For Promotional slider.
  * Version:           3.0.0
- * Requires at least: 5.0
+ * Requires at least: 6.0
  * Requires PHP:      7.4
  * WC tested up to:   11.3.1
  * Author:            Mamunur Rashid
