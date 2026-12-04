@@ -5,7 +5,7 @@ Donate link: #
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.2.1
+Stable tag: 3.0.0
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,7 +46,7 @@ Use Shortcode for display the slider.
 
 == Changelog ==
 
-= 2.2.1 =
+= 3.0.0 =
 Update: Update Packages
 Update: Carbon Fields removed; slider settings are read and saved by the plugin itself, existing slider data stays compatible
 Update: Swiper upgraded from 6.8.4 to 12.2.0
