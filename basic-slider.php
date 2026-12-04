@@ -6,7 +6,6 @@
  * Version:           3.0.0
  * Requires at least: 5.0
  * Requires PHP:      7.4
- * Tested up to:      7.1
  * WC tested up to:   11.3.1
  * Author:            Mamunur Rashid
  * Author URI:        https://profiles.wordpress.org/mamunur105/

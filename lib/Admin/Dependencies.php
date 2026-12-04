@@ -98,20 +98,22 @@ class Dependencies {
 	}
 
 	/**
-	 * Admin Notice For Required PHP Version
+	 * `admin_notices` callback: warn that the PHP version is below the plugin's minimum.
+	 *
+	 * WordPress itself refuses to activate the plugin below its `Requires PHP` header, so this only shows when
+	 * PHP was downgraded afterwards; the core "Plugin activated" message is left alone.
+	 *
+	 * @return void
 	 */
 	public function minimum_php_version() {
-		if ( isset( $_GET['activate'] ) ) {
-			unset( $_GET['activate'] );
-		}
 		$message = sprintf(
 		/* translators: 1: Plugin name 2: PHP 3: Required PHP version */
 			esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'wc-basic-slider' ),
-			'<strong>' . esc_html__( 'Custom Post Type Woocommerce Integration', 'wc-basic-slider' ) . '</strong>',
+			'<strong>' . esc_html( self::PLUGIN_NAME ) . '</strong>',
 			'<strong>' . esc_html__( 'PHP', 'wc-basic-slider' ) . '</strong>',
-			self::MINIMUM_PHP_VERSION
+			esc_html( self::MINIMUM_PHP_VERSION )
 		);
-		printf( '<div class="notice notice-warning is-dismissible"><p>%1$s</p></div>', $message );
+		echo '<div class="notice notice-warning is-dismissible"><p>' . wp_kses_post( $message ) . '</p></div>';
 	}
 
 

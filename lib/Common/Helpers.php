@@ -26,17 +26,16 @@ class Helpers {
 	}
 
 	/**
-	 * Error function
+	 * Report incorrect usage through _doing_it_wrong() (shown only when WP_DEBUG is on), with escaped parts.
 	 *
-	 * @param [type] $function function name.
-	 * @param [type] $message message.
-	 * @param [type] $version version.
+	 * @param string $function Function name.
+	 * @param string $message  Message; may contain basic HTML such as `<code>`.
+	 * @param string $version  Plugin version the message was added in.
 	 *
 	 * @return void
 	 */
 	public static function doing_it_wrong( $function, $message, $version ) {
-		$message .= ' Backtrace: ' . wp_debug_backtrace_summary();
-		_doing_it_wrong( $function, $message, $version );
+		_doing_it_wrong( esc_html( $function ), wp_kses_post( $message ), esc_html( $version ) );
 	}
 
 	/**
@@ -101,7 +100,7 @@ class Helpers {
 		$located = self::locate_template( $template_name, $template_path, $plugin_path );
 		if ( ! file_exists( $located ) ) {
 			// translators: %s template.
-			self::doing_it_wrong( __FUNCTION__, sprintf( __( '%s does not exist.', 'shopbuilder' ), '<code>' . $located . '</code>' ), '1.0' );
+			self::doing_it_wrong( __FUNCTION__, sprintf( __( '%s does not exist.', 'wc-basic-slider' ), '<code>' . $located . '</code>' ), '1.0' );
 			return;
 		}
 
