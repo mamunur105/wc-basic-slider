@@ -3,7 +3,7 @@
         'name' => 'mamun/plugin-boilerplate',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => 'a9ab9d4d855a8583c322067a08ade0cb1409845b',
+        'reference' => '9c860f4d65db931de251711769bf54952f3e9c10',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'mamun/plugin-boilerplate' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => 'a9ab9d4d855a8583c322067a08ade0cb1409845b',
+            'reference' => '9c860f4d65db931de251711769bf54952f3e9c10',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
